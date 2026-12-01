@@ -1,4 +1,5 @@
 .agents/
+.opencode/
 .taste-skill/
 shots/
 node_modules/

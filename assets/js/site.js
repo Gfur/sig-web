@@ -150,7 +150,13 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
+    // fixed stacking order: districts < coverage < facilities (labels stay above all)
+    map.createPane("districtsPane").style.zIndex = 420;
+    map.createPane("coveragePane").style.zIndex = 430;
+    map.createPane("faskesPane").style.zIndex = 440;
+
     districtLayer = L.geoJSON(data.kecamatan, {
+      pane: "districtsPane",
       style: f => districtStyle(f.properties),
       onEachFeature: (feature, layer) => {
         bindDistrictLayer(feature.properties, layer);
@@ -203,6 +209,7 @@
       const [lon, lat] = f.geometry.coordinates;
       const isHospital = p.type === "Rumah sakit";
       const marker = L.circleMarker([lat, lon], {
+        pane: "faskesPane",
         radius: isHospital ? 4.8 : 3.2,
         color: "#17150f",
         weight: isHospital ? 1.5 : 1.1,
@@ -223,6 +230,7 @@
 
     // coverage buffer
     coverageLayer = L.geoJSON(data.cakupan, {
+      pane: "coveragePane",
       style: {
         color: "#fffdf5",
         weight: 1.1,
