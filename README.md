@@ -15,16 +15,20 @@ python3 -m http.server 8000
 
 ## Deploy ke GitHub Pages
 
-1. Buat repositori GitHub, lalu push seluruh isi folder ini.
-2. Buka **Settings → Pages**.
-3. Pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-4. Tunggu beberapa menit; situs tersedia di `https://ghofurm.github.io/sig-web/`.
+Situs ini dideploy otomatis lewat GitHub Actions pada setiap push ke `main`.
 
-File `.nojekyll` sudah disertakan agar folder `data/` dan `assets/` disajikan apa adanya.
+1. Buka **Settings → Pages**.
+2. Di **Build and deployment → Source**, pilih **GitHub Actions** (bukan "Deploy from a branch").
+3. Push ke `main`, atau jalankan workflow **Deploy static content to Pages** sekali dari tab **Actions** agar situs langsung terbit.
+4. Pantau run di tab **Actions**; run hijau berarti situs terbit di `https://gfur.github.io/sig-web/`.
+5. Bila run gagal, buka run tersebut, baca log langkah yang merah, lalu **Re-run jobs**. Tidak perlu mengubah setting Pages lagi.
+
+Workflow ada di `.github/workflows/pages.yml` dan mengunggah isi repo apa adanya tanpa build step. File `.nojekyll` tetap disertakan agar folder `data/` dan `assets/` disajikan apa adanya.
 
 ## Struktur
 
 ```
+.github/workflows/pages.yml  deploy GitHub Pages lewat Actions
 index.html                 halaman tunggal
 assets/css/site.css        seluruh tampilan
 assets/js/site.js          peta, diagram, tabel, interaksi
@@ -56,7 +60,7 @@ qgis2web_.../              ekspor QGIS asli (sumber data)
 - Warna dan tipografi ada di blok `:root` pada `assets/css/site.css`.
 - Angka peta, diagram, dan tabel dibaca dari file di `data/`. Untuk memperbarui data, ganti GeoJSON dengan struktur properti yang sama (lihat `kecamatan.geojson`), lalu sesuaikan angka naratif di `index.html` bila berubah.
 - Indikator peta dan kelas warnanya ada di objek `METRICS` pada `assets/js/site.js`.
-- OG/canonical memakai `https://ghofurm.github.io/sig-web/`. Ganti bila nama repo atau domain berubah; gambar pratinjau ada di `assets/share.jpg` (1200 × 630).
+- OG/canonical memakai `https://gfur.github.io/sig-web/`. Ganti bila nama repo atau domain berubah; gambar pratinjau ada di `assets/share.jpg` (1200 × 630).
 
 ## Catatan metode
 
