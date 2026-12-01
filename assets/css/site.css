@@ -370,6 +370,10 @@ em { font-style: italic; }
 
 /* leaflet skin */
 .leaflet-container { font-family: var(--sans); background: #eee9dd; }
+/* custom panes sit outside leaflet's overlayPane max-width reset */
+.leaflet-districts-pane svg,
+.leaflet-coverage-pane svg,
+.leaflet-faskes-pane svg { max-width: none; max-height: none; }
 .leaflet-tile-pane { filter: grayscale(.72) sepia(.09) saturate(.62) brightness(1.06) contrast(.84); }
 .leaflet-container a { color: var(--accent); }
 .leaflet-control-zoom { border: 1px solid var(--line) !important; box-shadow: 0 4px 18px rgba(23,21,15,.08) !important; }
