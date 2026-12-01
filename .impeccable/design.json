@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T02:47:02Z",
+  "title": "Design System: Semarang Spasial",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Survey Signal",
+        "canonical": "#a83a12",
+        "tonalRamp": ["#3f1607", "#5c200c", "#7a2a11", "#982f12", "#a83a12", "#c76036", "#e09372", "#f3cfc0"]
+      },
+      "signal-bright": {
+        "role": "primary",
+        "displayName": "Signal Flag",
+        "canonical": "#e2622e",
+        "tonalRamp": ["#4a1a0a", "#742810", "#a83a12", "#c74a1b", "#e2622e", "#ef8a5f", "#f6b699", "#fce0d2"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Survey Paper",
+        "canonical": "#e9ece4",
+        "tonalRamp": ["#2f352e", "#4a5348", "#697566", "#8f9b8c", "#b9c3b7", "#d3dbd0", "#e9ece4", "#f8faf4"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet Surface",
+        "canonical": "#f3f5ef",
+        "tonalRamp": ["#343b35", "#4f5a51", "#707d72", "#94a096", "#b8c2b8", "#d8ded7", "#f3f5ef", "#ffffff"]
+      },
+      "surface-deep": {
+        "role": "neutral",
+        "displayName": "Deep Sheet",
+        "canonical": "#dfe4da",
+        "tonalRamp": ["#2b312c", "#444e46", "#5f6c61", "#7e8b80", "#a2ada2", "#c0c9c0", "#dfe4da", "#f5f7f2"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141a16",
+        "tonalRamp": ["#141a16", "#232c26", "#354039", "#4c5a50", "#6a776c", "#8e9a8e", "#bdc6bb", "#eef1e8"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#2f3a33",
+        "tonalRamp": ["#141a16", "#1d2621", "#2f3a33", "#46534a", "#657268", "#8b978c", "#bdc6bb", "#eef1e8"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Field Muted",
+        "canonical": "#536056",
+        "tonalRamp": ["#242b26", "#333e36", "#47554b", "#536056", "#6e7c70", "#94a094", "#c3cbc2", "#eef1e8"]
+      },
+      "muted-soft": {
+        "role": "neutral",
+        "displayName": "Soft Muted",
+        "canonical": "#5c675d",
+        "tonalRamp": ["#282f2a", "#3a453d", "#4c584f", "#5c675d", "#78847a", "#9da79e", "#c9d0c8", "#eef1e8"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#b8c2b8",
+        "tonalRamp": ["#3c453e", "#576258", "#738074", "#94a095", "#b8c2b8", "#d1d8d0", "#e6eae4", "#f8faf6"]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Field Sage",
+        "canonical": "#1f5a49",
+        "tonalRamp": ["#0b241d", "#12382d", "#1a4b3e", "#1f5a49", "#2f7a63", "#5fa189", "#9cc7b7", "#d9e9e1"]
+      },
+      "blueprint": {
+        "role": "tertiary",
+        "displayName": "Blueprint",
+        "canonical": "#3f6670",
+        "tonalRamp": ["#12242a", "#1d3a42", "#2b4f59", "#3f6670", "#5b8590", "#8aacb4", "#bfd3d7", "#e5eef0"]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Night Field",
+        "canonical": "#111814",
+        "tonalRamp": ["#111814", "#1a2420", "#27332d", "#37453d", "#4e5d53", "#748176", "#a9b5a9", "#eef1e8"]
+      },
+      "dark-raised": {
+        "role": "neutral",
+        "displayName": "Raised Night",
+        "canonical": "#1a2420",
+        "tonalRamp": ["#111814", "#1a2420", "#27332d", "#37453d", "#4e5d53", "#748176", "#a9b5a9", "#eef1e8"]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "On Night",
+        "canonical": "#eef1e8",
+        "tonalRamp": ["#2b312c", "#444e46", "#5f6c61", "#7e8b80", "#a2ada2", "#c0c9c0", "#eef1e8", "#ffffff"]
+      },
+      "on-dark-muted": {
+        "role": "neutral",
+        "displayName": "On Night Muted",
+        "canonical": "#a9b5a9",
+        "tonalRamp": ["#2b312c", "#444e46", "#5f6c61", "#7e8b80", "#a9b5a9", "#c0c9c0", "#dfe4da", "#f5f7f2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero thesis and plate-scale statements." },
+      "headline": { "displayName": "Headline", "purpose": "Section openers, sentence case." },
+      "body": { "displayName": "Reading", "purpose": "Lead, findings, method, notes; 46–68ch measure." },
+      "label": { "displayName": "Drafting Label", "purpose": "Navigation, figure numbers, table headers, map key." },
+      "figure": { "displayName": "Survey Figure", "purpose": "The three finding numbers and the estimate." }
+    },
+    "shadows": [
+      { "name": "floating-key", "value": "0 12px 30px rgba(20, 26, 22, .15)", "purpose": "Map legend over the map plate." },
+      { "name": "field-note", "value": "0 16px 40px rgba(20, 26, 22, .2)", "purpose": "Selected-district detail panel." },
+      { "name": "map-control", "value": "0 8px 22px rgba(20, 26, 22, .14)", "purpose": "Zoom controls and transient map notices." }
+    ],
+    "motion": [
+      { "name": "ease-survey", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Entrance, underline, and arrow transitions." },
+      { "name": "plate-in", "value": "clip-path inset(0 0 100% 0) to inset(0 0 0 0), .8s", "purpose": "Map plate reveal on first load." }
+    ],
+    "breakpoints": [
+      { "name": "desktop", "value": "1100px" },
+      { "name": "tablet", "value": "980px" },
+      { "name": "phone-large", "value": "760px" },
+      { "name": "phone", "value": "640px" },
+      { "name": "phone-small", "value": "420px" },
+      { "name": "phone-min", "value": "360px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Square ink action for the primary reading jump.",
+      "html": "<a class=\"ds-btn\" href=\"#temuan\">Baca temuan</a>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:48px; padding:0 20px; background:#141a16; color:#f3f5ef; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; border:0; border-radius:0; transition:background .18s ease,color .18s ease; } .ds-btn::after { content:\"\"; width:8px; height:8px; margin-top:-4px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); } .ds-btn:hover { background:#e2622e; color:#141a16; } .ds-btn:focus-visible { outline:2px solid #a83a12; outline-offset:3px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Drafting-label navigation with a rust registration square.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#peta\" aria-current=\"page\">Peta</a><a href=\"#temuan\">Temuan</a></nav>",
+      "css": ".ds-nav { display:flex; gap:28px; align-items:center; } .ds-nav a { position:relative; display:inline-flex; align-items:center; gap:7px; min-height:44px; color:#536056; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; } .ds-nav a::before { content:\"\"; width:5px; height:5px; background:#a83a12; transform:scale(0); transition:transform .2s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover, .ds-nav a[aria-current] { color:#141a16; } .ds-nav a:hover::before, .ds-nav a[aria-current]::before { transform:scale(1); } .ds-nav a:focus-visible { outline:2px solid #a83a12; outline-offset:3px; }"
+    },
+    {
+      "name": "Field Note",
+      "kind": "custom",
+      "description": "A finding row with a large survey figure and calm reading column.",
+      "html": "<article class=\"ds-note\"><p class=\"ds-note-figure\">7<span>×</span></p><div><h3>Selisih kepadatan tertinggi dan terendah.</h3><p>Semarang Timur mencapai 11.894 jiwa/km²; Tugu 1.640 jiwa/km².</p></div></article>",
+      "css": ".ds-note { display:grid; grid-template-columns:154px minmax(0,1fr); gap:44px; align-items:start; padding:32px 0; color:#141a16; } .ds-note-figure { margin:0; font-family:\"Barlow Condensed\",sans-serif; font-size:84px; font-weight:500; line-height:.82; letter-spacing:-.02em; font-variant-numeric:tabular-nums; } .ds-note-figure span { font-size:.42em; color:#a83a12; margin-left:1px; } .ds-note h3 { margin:0; max-width:34ch; font-family:\"Literata\",Georgia,serif; font-size:21px; font-weight:600; line-height:1.35; } .ds-note p { margin:8px 0 0; max-width:60ch; font-family:\"Literata\",Georgia,serif; font-size:14px; line-height:1.65; color:#536056; }"
+    },
+    {
+      "name": "Map Key",
+      "kind": "card",
+      "refersTo": "map-key",
+      "description": "Floating paper key for the choropleth and overlay toggles.",
+      "html": "<div class=\"ds-key\"><p class=\"ds-key-title\">Kepadatan penduduk</p><div class=\"ds-ramp\"><span></span><span></span><span></span><span></span><span></span></div><p class=\"ds-key-note\">jiwa/km² · makin gelap, makin tinggi</p><label class=\"ds-check\"><input type=\"checkbox\" checked><span>Fasilitas</span></label></div>",
+      "css": ".ds-key { width:232px; padding:14px; background:#f3f5ef; color:#141a16; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:11px; box-shadow:0 12px 30px rgba(20,26,22,.15); } .ds-key-title { display:flex; align-items:center; gap:8px; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; } .ds-key-title::before { content:\"\"; width:5px; height:5px; background:#a83a12; } .ds-ramp { display:flex; height:8px; margin-top:10px; } .ds-ramp span { flex:1; } .ds-ramp span:nth-child(1){background:#e7e9df}.ds-ramp span:nth-child(2){background:#d9caa8}.ds-ramp span:nth-child(3){background:#c79a61}.ds-ramp span:nth-child(4){background:#ad5f36}.ds-ramp span:nth-child(5){background:#672b21} .ds-key-note { margin:3px 0 0; color:#536056; } .ds-check { display:inline-flex; align-items:center; gap:7px; min-height:26px; margin-top:12px; color:#2f3a33; cursor:pointer; } .ds-check input { appearance:none; width:14px; height:14px; border:1px solid #141a16; display:grid; place-content:center; } .ds-check input::before { content:\"\"; width:8px; height:8px; background:#a83a12; transform:scale(0); } .ds-check input:checked::before { transform:scale(1); }"
+    },
+    {
+      "name": "Detail Panel",
+      "kind": "card",
+      "refersTo": "detail-panel",
+      "description": "Selected-district field note floating over the map.",
+      "html": "<aside class=\"ds-detail\"><h2>Semarang Tengah</h2><dl><div><dt>Kepadatan</dt><dd>10.347 <small>jiwa/km²</small></dd></div><div><dt>Penduduk</dt><dd>55.213</dd></div></dl><p class=\"ds-breakdown\">20 fasilitas: 4 rumah sakit, 14 klinik, 2 praktik dokter.</p></aside>",
+      "css": ".ds-detail { width:306px; padding:18px; background:#f3f5ef; color:#141a16; box-shadow:0 16px 40px rgba(20,26,22,.2); } .ds-detail h2 { margin:0; padding-right:44px; font-family:\"Barlow Condensed\",sans-serif; font-size:32px; font-weight:600; line-height:.96; } .ds-detail dl { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; margin:16px 0 0; } .ds-detail dt { color:#536056; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; } .ds-detail dd { margin:2px 0 0; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:18px; font-weight:600; } .ds-detail small { color:#536056; font-size:11px; font-weight:400; } .ds-breakdown { margin:13px 0 0; font-family:\"Literata\",Georgia,serif; font-size:12.5px; line-height:1.55; color:#2f3a33; }"
+    },
+    {
+      "name": "Plate Caption",
+      "kind": "custom",
+      "description": "Report identity, scale, and source set below the map plate.",
+      "html": "<p class=\"ds-caption\"><span class=\"ds-caption-title\">Analisis Spasial Kepadatan Penduduk dan Aksesibilitas Fasilitas Kesehatan di Kota Semarang</span><span>16 kecamatan</span><span>Sumber: BPS, OSM</span></p>",
+      "css": ".ds-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 14px; padding:8px 5px 3px; color:#536056; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12px; line-height:1.4; } .ds-caption span { display:inline-flex; align-items:center; gap:6px; } .ds-caption span::before { content:\"\"; width:4px; height:4px; background:#a83a12; flex:none; } .ds-caption-title { flex-basis:100%; color:#2f3a33; font-size:12.5px; } .ds-caption span:not(.ds-caption-title) { font-size:11px; letter-spacing:.06em; text-transform:uppercase; }"
+    },
+    {
+      "name": "Map Annotation",
+      "kind": "custom",
+      "description": "The initial field note naming the highest-density district on the map plate.",
+      "html": "<div class=\"ds-note-float\"><p class=\"ds-note-label\">Kepadatan tertinggi</p><p><b>Semarang Timur</b> · 11.894 jiwa/km²<br><span>Rasio faskes 1,35 per 10.000</span></p></div>",
+      "css": ".ds-note-float { width:max-content; max-width:252px; padding:10px 12px; background:#f3f5ef; color:#2f3a33; box-shadow:0 10px 26px rgba(20,26,22,.15); font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12px; line-height:1.5; } .ds-note-label { display:flex; align-items:center; gap:6px; margin:0; color:#a83a12; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; } .ds-note-label::before { content:\"\"; width:5px; height:5px; background:#a83a12; flex:none; } .ds-note-float p + p { margin-top:3px; } .ds-note-float b { font-weight:600; color:#141a16; } .ds-note-float span { color:#536056; }"
+    },
+    {
+      "name": "Data Table Header",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Drafting-label table header with functional ink rules and sort marks.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Kecamatan</th><th>Penduduk</th><th aria-sort=\"descending\">Kepadatan <span class=\"ds-sort\"></span></th></tr></thead><tbody><tr><td>Semarang Timur</td><td>66.482</td><td>11.894</td></tr></tbody></table>",
+      "css": ".ds-table { width:100%; border-collapse:collapse; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12.5px; color:#2f3a33; } .ds-table th { padding:0 10px; border-bottom:1px solid #141a16; color:#536056; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-align:right; } .ds-table th:first-child, .ds-table td:first-child { text-align:left; padding-left:0; } .ds-table td { height:47px; padding:0 10px; text-align:right; font-variant-numeric:tabular-nums; } .ds-table tbody tr:nth-child(even) { background:rgba(20,26,22,.025); } .ds-sort { display:inline-block; width:7px; height:10px; background:linear-gradient(#141a16,#141a16) top/100% 4px no-repeat,linear-gradient(#141a16,#141a16) bottom/100% 4px no-repeat; clip-path:polygon(50% 0,100% 35%,50% 70%,0 35%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Sheet",
+    "overview": "This is a report read the way a surveyor reads a working sheet: the evidence and the annotation live on the same field. The page does not put content into cards or panels. It uses one continuous paper ground, a single map neatline, and a grid that appears only where something is measured or plotted. The reader should feel that the analysis is laid out to be checked, not presented to be admired.\n\nThe visual voice comes from the tools of the work itself: survey paper, registration marks, field notes, and a map key rather than a dashboard. Warmth is not the goal; clarity and thrift are. The one signal colour marks the finding that matters, the selected district, and the priority rows. Everything else is ink, paper, and data colour.\n\nThe type system carries the same division. Barlow Condensed sets the frame — masthead, section openers, large figures, map labels — with the compressed authority of a plate label. Literata carries the reading column at a measured width. The contrast between drafting label and reading face is the identity.",
+    "keyCharacteristics": [
+      "Cool survey-paper ground with ink and one rust signal.",
+      "Sharp corners; no card shells; no decorative hairlines.",
+      "Condensed drafting labels around a calm Literata reading column.",
+      "Data colour reserved for data: sage for coverage, ochre/rust for density.",
+      "A dark field-note moment for the human-scale estimate.",
+      "Floating map furniture only, with offset shadows."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Rust marks a finding, a selection, or a priority. It never fills a section, a card, or a decorative shape. If everything is highlighted, nothing is.", "section": "colors" },
+      { "name": "The No Enclosure Rule", "body": "Cards are not the unit of layout. Content sits directly on the paper; a border is allowed only around the map plate, on the table's header/footer rules, and on the chart's axes.", "section": "colors" },
+      { "name": "The Drafting Label Rule", "body": "Barlow Condensed belongs to the frame and to figures, never to running prose. A paragraph set in the display face is a poster, not a report.", "section": "typography" },
+      { "name": "The Reading Measure Rule", "body": "Literata body copy stays between 46 and 68 characters per line. If a column grows wider, the text is split or the padding increases; the measure never grows to fill the grid.", "section": "typography" },
+      { "name": "The Floating Paper Rule", "body": "If it lies on the page, it is flat. If it floats over the map, it gets one offset shadow and a sharp edge. No in-flow section ever receives a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the survey-paper ground and ink as the default surface; use the dark field only for the estimate and footer.",
+      "Do set display and labels in Barlow Condensed/Semi Condensed and prose in Literata.",
+      "Do reserve rust for the finding, the selection, and priority; let sage and blueprint carry data.",
+      "Do use space and tonal grounds to separate sections; use 1px rules only for the map neatline, table header/footer, and chart axes.",
+      "Do keep the map plate mounted with its 5px mat and neatline; keep the legend and detail as floating paper.",
+      "Do preserve tabular numerals, keyboard selection, focus rings, and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't return to the old cream, Newsreader/IBM Plex, italic wordmark, terracotta accent, or broadsheet hairline rows.",
+      "Don't wrap sections, findings, or the method in cards, or add rounded corners to any container.",
+      "Don't use rust as a decorative fill, gradient, or glow; no gradient text or glass blur.",
+      "Don't add kickers or eyebrows above headings; the heading carries its own weight.",
+      "Don't use shadows on in-flow sections, only on furniture floating over the map.",
+      "Don't let body copy run in the display face or exceed 68 characters.",
+      "Don't use Unicode arrows or glyphs as icons; arrows are drawn with CSS borders or SVG."
+    ]
+  }
+}
