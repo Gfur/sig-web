@@ -34,7 +34,7 @@
   const METRICS = {
     density: {
       label: "Kepadatan penduduk",
-      colors: ["#f2e7d3", "#e9c4a4", "#d98c63", "#b34e2d", "#6f211a"],
+      colors: ["#e7e9df", "#d9caa8", "#c79a61", "#ad5f36", "#672b21"],
       breaks: [1640, 3690.8, 5741.6, 7792.4, 9843.2, 11894],
       min: "1.640",
       max: "11.894",
@@ -45,7 +45,7 @@
     },
     per10k: {
       label: "Fasilitas per 10.000 penduduk",
-      colors: ["#eef1e7", "#cfdccb", "#9fc1ae", "#60967f", "#245c4e"],
+      colors: ["#e6eae3", "#c4d3c7", "#94b2a0", "#5c8a76", "#245448"],
       breaks: [0.8, 1.2, 1.5, 1.8, 2.5, 3.7],
       min: "0,8",
       max: "3,7",
@@ -56,7 +56,7 @@
     },
     coverage: {
       label: "Cakupan radius 1 km",
-      colors: ["#eef1e6", "#cfdccb", "#9fc1ae", "#60967f", "#245c4e"],
+      colors: ["#e5e9e2", "#c5d3d2", "#93b2b4", "#547f86", "#1f4b55"],
       breaks: [0, 40, 55, 70, 85, 100],
       min: "0%",
       max: "100%",
@@ -166,6 +166,7 @@
     const bounds = districtLayer.getBounds();
     map.fitBounds(bounds, { padding: [16, 16], maxZoom: isMobile ? 11.5 : 12 });
     map.setMaxBounds(bounds.pad(0.45));
+    markInitialFinding("Semarang Timur");
 
     // district labels (the five central ones appear once zoomed in)
     map.createPane("labelsPane");
@@ -211,10 +212,10 @@
       const marker = L.circleMarker([lat, lon], {
         pane: "faskesPane",
         radius: isHospital ? 4.8 : 3.2,
-        color: "#17150f",
+        color: "#141a16",
         weight: isHospital ? 1.5 : 1.1,
         opacity: 0.92,
-        fillColor: "#fffdf5",
+        fillColor: "#f3f5ef",
         fillOpacity: 0.95
       });
       marker.bindTooltip(
@@ -232,11 +233,11 @@
     coverageLayer = L.geoJSON(data.cakupan, {
       pane: "coveragePane",
       style: {
-        color: "#fffdf5",
+        color: "#f3f5ef",
         weight: 1.1,
         opacity: 0.95,
         dashArray: "3 5",
-        fillColor: "#fffdf5",
+        fillColor: "#f3f5ef",
         fillOpacity: 0.1
       },
       interactive: false
@@ -267,7 +268,7 @@
     return {
       fillColor: color,
       fillOpacity: 0.86,
-      color: "#a39176",
+      color: "#8b978c",
       weight: 0.8,
       opacity: 0.6,
       bubblingMouseEvents: false
@@ -279,11 +280,11 @@
   }
 
   function selectedStyle(d) {
-    return { ...baseStyle(d), color: "#17150f", weight: 2.2, opacity: 1, fillOpacity: 0.94 };
+    return { ...baseStyle(d), color: "#141a16", weight: 2.2, opacity: 1, fillOpacity: 0.94 };
   }
 
   function hoverStyle(d) {
-    return { ...baseStyle(d), color: "#17150f", weight: 1.6, opacity: 1, fillOpacity: 0.94 };
+    return { ...baseStyle(d), color: "#141a16", weight: 1.6, opacity: 1, fillOpacity: 0.94 };
   }
 
   function bindDistrictLayer(d, layer) {
@@ -322,6 +323,19 @@
 
   function ariaForDistrict(d) {
     return `${d.name}: ${METRICS[activeMetric].format(d)}. Pilih untuk melihat detail.`;
+  }
+
+  function markInitialFinding(name) {
+    if (!districtLayer) return;
+    const d = districtByName[name];
+    if (!d) return;
+    districtLayer.eachLayer(layer => {
+      if (layer.feature.properties.name !== name) return;
+      layer.setStyle(selectedStyle(d));
+      layer.bringToFront();
+      if (layer._path) layer._path.setAttribute("aria-pressed", "true");
+      selectedLayer = layer;
+    });
   }
 
   function setMetric(metric) {
@@ -363,6 +377,8 @@
   function selectDistrict(name, opts = {}) {
     const d = districtByName[name];
     if (!d) return;
+    const annotation = $(".map-annotation");
+    if (annotation) annotation.hidden = true;
     lastTrigger = opts.trigger || null;
 
     if (districtLayer) {
@@ -453,7 +469,7 @@
       return `<tr data-name="${esc(d.name)}"${d.priority ? ' class="is-priority"' : ""}>
         <td><button type="button" class="row-name" aria-label="Buka ${esc(d.name)} di peta">
           ${d.priority ? '<span class="row-dot" aria-hidden="true"></span><span class="sr-only">Prioritas. </span>' : '<span class="row-dot" aria-hidden="true" style="visibility:hidden"></span>'}
-          ${esc(d.name)}<span class="row-arrow" aria-hidden="true">↗</span>
+          ${esc(d.name)}<span class="row-arrow" aria-hidden="true"></span>
         </button></td>
         <td>${intFmt.format(d.pop)}</td>
         <td class="num-strong">${intFmt.format(d.density)}</td>
@@ -527,7 +543,7 @@
     "Ngaliyan": [8, 3, "start"],
     "Banyumanik": [-8, 3, "end"],
     "Semarang Barat": [8, 3, "start"],
-    "Gajahmungkur": [0, -11, "middle"]
+    "Gajahmungkur": [-46, -18, "end"]
   };
 
   function initScatter() {
@@ -612,7 +628,11 @@
       const showLabel = w >= 900 && LABEL_POS[d.name];
       const label = LABEL_POS[d.name] || [0, 0, "start"];
       const aria = `${d.name}: kepadatan ${intFmt.format(d.density)} jiwa per kilometer persegi, ${dec2FixedFmt.format(d.per10k)} fasilitas per 10.000 penduduk, ${intFmt.format(d.faskes)} fasilitas, cakupan ${dec1Fmt.format(d.coverage)} persen. Buka di peta.`;
+      const leader = showLabel && d.name === "Gajahmungkur";
       parts.push(`<g class="point${d.priority ? " is-priority" : ""}" data-name="${esc(d.name)}" tabindex="0" role="button" aria-label="${esc(aria)}">`);
+      if (leader) {
+        parts.push(`<line class="leader" x1="${cx}" y1="${cy}" x2="${cx + label[0]}" y2="${cy + label[1] - 4}"></line>`);
+      }
       parts.push(`<circle class="hit" cx="${cx}" cy="${cy}" r="${Math.max(16, r(d.pop) + 9).toFixed(1)}"></circle>`);
       parts.push(`<circle class="marker" cx="${cx}" cy="${cy}" r="${r(d.pop).toFixed(1)}"></circle>`);
       if (showLabel) {
