@@ -710,7 +710,6 @@ em { font-style: italic; }
 
 /* ------------------------------------------------------------------ gap */
 .gap-figure { margin-bottom: clamp(52px, 8vh, 88px); }
-.gap-chart { height: clamp(420px, 52vh, 555px); }
 .gap-stories {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 5vw, 80px);
@@ -815,6 +814,7 @@ em { font-style: italic; }
   height: clamp(390px, 47vh, 515px);
   margin-top: 20px;
 }
+.gap-chart { height: clamp(420px, 52vh, 555px); }
 .scatter svg { width: 100%; height: 100%; overflow: visible; }
 .scatter .axis line, .scatter .axis path { stroke: var(--ink-2); shape-rendering: crispEdges; }
 .scatter .grid line { stroke: var(--rule); stroke-dasharray: 2 5; shape-rendering: crispEdges; }

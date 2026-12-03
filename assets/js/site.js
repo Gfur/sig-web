@@ -848,7 +848,7 @@
       const aria = need
         ? `${d.name}, prioritas ${d.rank}, estimasi ${need} fasilitas tambahan: ${d.needSpatial} dari pendekatan spasial, ${d.needRatio} dari pendekatan rasio. Buka di peta.`
         : `${d.name}, tidak memerlukan tambahan fasilitas. Buka di peta.`;
-      return `<li><button type="button" class="priority-row${need ? "" : " is-none"}" data-name="${esc(d.name)}" aria-label="${esc(aria)}">
+      return `<li><button type="button" class="priority-row" data-name="${esc(d.name)}" aria-label="${esc(aria)}">
         <span class="priority-rank${d.rank && d.rank <= 4 ? " is-top" : ""}">${d.rank || "—"}</span>
         <span class="priority-name">${esc(d.name)}${need ? "" : "<small>Tidak memerlukan tambahan</small>"}</span>
         <span class="priority-track" aria-hidden="true"><span class="priority-bar" style="width:${width.toFixed(1)}%">${need ? `<i class="seg seg--spatial" style="width:${spatialShare.toFixed(1)}%"></i><i class="seg seg--ratio" style="width:${(100 - spatialShare).toFixed(1)}%"></i>` : ""}</span></span>
