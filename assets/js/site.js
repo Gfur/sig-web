@@ -23,10 +23,14 @@
     tableFoot: $("#table-foot"),
     tableError: $("#table-error"),
     scatter: $("#scatter"),
+    gapChart: $("#gap-chart"),
+    priorityBars: $("#priority-bars"),
     dotGrid: $("#dot-grid"),
     countValue: $("#count-value"),
     tabs: $$(".metric-tab"),
-    faskesToggle: $("#toggle-faskes"),
+    hospitalToggle: $("#toggle-rs"),
+    clinicToggle: $("#toggle-klinik"),
+    doctorToggle: $("#toggle-dokter"),
     coverageToggle: $("#toggle-cakupan"),
     labelsToggle: $("#toggle-label")
   };
@@ -74,13 +78,12 @@
   let lastTrigger = null;
   let map = null;
   let districtLayer = null;
-  let markerLayer = null;
+  let hospitalLayer = null;
+  let clinicLayer = null;
+  let doctorLayer = null;
   let coverageLayer = null;
   let labelOuter = null;
   let labelCentral = null;
-  let scatterData = null;
-  let chartTip = null;
-  let lastChartWidth = 0;
   let sortKey = "density";
   let sortDir = -1;
 
@@ -112,6 +115,12 @@
     els.mapFrame.classList.remove("is-loading");
     if (els.scatter) {
       els.scatter.innerHTML = '<p class="load-error">Diagram gagal dimuat. Angka tersedia pada tabel dan unduhan data.</p>';
+    }
+    if (els.gapChart) {
+      els.gapChart.innerHTML = '<p class="load-error">Diagram gagal dimuat. Angka tersedia pada tabel dan unduhan data.</p>';
+    }
+    if (els.priorityBars) {
+      els.priorityBars.innerHTML = '<p class="load-error">Peringkat prioritas gagal dimuat. Angka tersedia pada tabel dan unduhan data.</p>';
     }
   }
 
@@ -204,30 +213,16 @@
     map.on("zoomend", updateLabels);
     els.labelsToggle.addEventListener("change", updateLabels);
 
-    // facilities
-    markerLayer = L.layerGroup(data.faskes.features.map(f => {
+    // facilities: hospitals get a medical cross, clinics stay small points, doctors a diamond
+    hospitalLayer = L.layerGroup();
+    clinicLayer = L.layerGroup();
+    doctorLayer = L.layerGroup();
+    data.faskes.features.forEach(f => {
       const p = f.properties;
-      const [lon, lat] = f.geometry.coordinates;
-      const isHospital = p.type === "Rumah sakit";
-      const marker = L.circleMarker([lat, lon], {
-        pane: "faskesPane",
-        radius: isHospital ? 4.8 : 3.2,
-        color: "#141a16",
-        weight: isHospital ? 1.5 : 1.1,
-        opacity: 0.92,
-        fillColor: "#f3f5ef",
-        fillOpacity: 0.95
-      });
-      marker.bindTooltip(
-        () => `<b>${esc(p.name)}</b><br><span class="tip-type">${esc(p.type)}${p.operator && p.operator !== "Tidak tercatat" ? ` · ${esc(p.operator)}` : ""}</span>${p.address ? `<span class="tip-addr">${esc(p.address)}</span>` : ""}`,
-        { direction: "top", offset: [0, -4], className: "faskes-tip", opacity: 1, sticky: true }
-      );
-      marker.on("click", () => {
-        if (p.kecamatan) selectDistrict(p.kecamatan, { focusPanel: false });
-      });
-      return marker;
-    }));
-    if (els.faskesToggle.checked) markerLayer.addTo(map);
+      const target = p.type === "Rumah sakit" ? hospitalLayer : p.type === "Praktik dokter" ? doctorLayer : clinicLayer;
+      target.addLayer(facilityMarker(f));
+    });
+    syncFacilityLayers();
 
     // coverage buffer
     coverageLayer = L.geoJSON(data.cakupan, {
@@ -257,6 +252,71 @@
     }
     setTimeout(() => map.invalidateSize(), 80);
     els.mapFrame.classList.remove("is-loading");
+  }
+
+  function facilityMarker(f) {
+    const p = f.properties;
+    const [lon, lat] = f.geometry.coordinates;
+    let marker;
+    if (p.type === "Rumah sakit") {
+      marker = L.marker([lat, lon], {
+        pane: "faskesPane",
+        icon: L.divIcon({
+          className: "faskes-icon faskes-icon--hospital",
+          html: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5Z" fill="#f3f5ef" stroke="#141a16" stroke-width="1.1"/></svg>',
+          iconSize: [16, 16],
+          iconAnchor: [8, 8]
+        })
+      });
+    } else if (p.type === "Praktik dokter") {
+      marker = L.marker([lat, lon], {
+        pane: "faskesPane",
+        icon: L.divIcon({
+          className: "faskes-icon faskes-icon--doctor",
+          html: "<span></span>",
+          iconSize: [9, 9],
+          iconAnchor: [4.5, 4.5]
+        })
+      });
+    } else {
+      marker = L.circleMarker([lat, lon], {
+        pane: "faskesPane",
+        radius: 3.2,
+        color: "#141a16",
+        weight: 1.1,
+        opacity: 0.92,
+        fillColor: "#f3f5ef",
+        fillOpacity: 0.95
+      });
+    }
+    marker.bindTooltip(
+      () => `<b>${esc(p.name)}</b><br><span class="tip-type">${esc(p.type)}${p.operator && p.operator !== "Tidak tercatat" ? ` · ${esc(p.operator)}` : ""}</span>${p.address ? `<span class="tip-addr">${esc(p.address)}</span>` : ""}`,
+      { direction: "top", offset: [0, -4], className: "faskes-tip", opacity: 1, sticky: true }
+    );
+    marker.on("add", () => {
+      const el = marker.getElement();
+      if (el) el.setAttribute("aria-label", `${p.name}, ${p.type}${p.kecamatan ? `, ${p.kecamatan}` : ""}`);
+    });
+    marker.on("click", () => {
+      if (p.kecamatan) selectDistrict(p.kecamatan, { focusPanel: false });
+    });
+    return marker;
+  }
+
+  function syncFacilityLayers() {
+    if (!map) return;
+    [
+      [hospitalLayer, els.hospitalToggle],
+      [clinicLayer, els.clinicToggle],
+      [doctorLayer, els.doctorToggle]
+    ].forEach(([layer, toggle]) => {
+      if (!layer || !toggle) return;
+      if (toggle.checked) {
+        if (!map.hasLayer(layer)) layer.addTo(map);
+      } else if (map.hasLayer(layer)) {
+        map.removeLayer(layer);
+      }
+    });
   }
 
   function baseStyle(d, metric = activeMetric) {
@@ -373,6 +433,19 @@
     els.legendNote.textContent = m.note;
   }
 
+  function initLegendToggle() {
+    const legend = $("#map-legend");
+    const toggle = $("#legend-toggle");
+    if (!legend || !toggle) return;
+    const label = $(".legend-toggle-text", toggle);
+    toggle.addEventListener("click", () => {
+      const collapsed = legend.classList.toggle("is-collapsed");
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+      toggle.setAttribute("aria-label", collapsed ? "Tampilkan legenda peta" : "Sembunyikan legenda peta");
+      if (label) label.textContent = collapsed ? "Legenda" : "Sembunyikan";
+    });
+  }
+
   /* ------------------------------------------------------------ selection */
   function selectDistrict(name, opts = {}) {
     const d = districtByName[name];
@@ -425,12 +498,17 @@
 
   function fillDetail(d) {
     $("#detail-name").textContent = d.name;
+    $("#detail-class").textContent = `Kepadatan: ${d.densityClass} · Cakupan: ${d.coverageClass}`;
     $("#d-density").textContent = intFmt.format(d.density);
     $("#d-pop").textContent = intFmt.format(d.pop);
     $("#d-faskes").textContent = intFmt.format(d.faskes);
     $("#d-ratio").textContent = dec2FixedFmt.format(d.per10k);
     $("#d-cov").textContent = `${dec1Fmt.format(d.coverage)}%`;
     $("#d-rs").textContent = intFmt.format(d.hospitals);
+    $("#d-need").textContent = intFmt.format(d.need);
+    const rankEl = $("#d-rank");
+    rankEl.textContent = d.rank ? String(d.rank) : "—";
+    rankEl.classList.toggle("is-top", Boolean(d.rank && d.rank <= 4));
     const flag = $("#detail-flag");
     flag.hidden = !d.priority;
     $("#detail-breakdown").textContent = `${intFmt.format(d.faskes)} fasilitas: ${d.hospitals} rumah sakit, ${d.clinics} klinik, ${d.doctors} praktik dokter.`;
@@ -477,6 +555,7 @@
         <td>${intFmt.format(d.hospitals)}</td>
         <td>${dec2FixedFmt.format(d.per10k)}</td>
         <td><span class="cov"><span class="cov-track" aria-hidden="true"><span class="cov-fill" style="width:${cov}%"></span></span>${dec1Fmt.format(d.coverage)}%</span></td>
+        <td class="num-strong">${intFmt.format(d.need)}</td>
       </tr>`;
     }).join("");
 
@@ -484,6 +563,7 @@
     const area = districts.reduce((s, d) => s + d.areaDataset, 0);
     const faskes = districts.reduce((s, d) => s + d.faskes, 0);
     const hospitals = districts.reduce((s, d) => s + d.hospitals, 0);
+    const need = districts.reduce((s, d) => s + d.need, 0);
     const coverage = districts.reduce((s, d) => s + d.coverage / 100 * d.area, 0) / districts.reduce((s, d) => s + d.area, 0) * 100;
     els.tableFoot.innerHTML = `<tr>
       <td>Kota Semarang</td>
@@ -493,6 +573,7 @@
       <td>${intFmt.format(hospitals)}</td>
       <td>${dec2FixedFmt.format(faskes / pop * 10000)}</td>
       <td><span class="cov"><span class="cov-track" aria-hidden="true"><span class="cov-fill" style="width:${coverage}%"></span></span>${dec1Fmt.format(coverage)}%</span></td>
+      <td>${intFmt.format(need)}</td>
     </tr>`;
 
     updateSortAria();
@@ -547,29 +628,33 @@
   };
 
   function initScatter() {
-    chartTip = document.createElement("div");
-    chartTip.className = "chart-tip";
-    chartTip.hidden = true;
-    chartTip.setAttribute("aria-hidden", "true");
-    els.scatter.appendChild(chartTip);
-    renderScatter();
+    observeChart(els.scatter, renderScatter);
+  }
 
+  function observeChart(container, render) {
+    if (!container) return;
+    const tip = document.createElement("div");
+    tip.className = "chart-tip";
+    tip.hidden = true;
+    tip.setAttribute("aria-hidden", "true");
+    container.appendChild(tip);
+    render();
     if (window.ResizeObserver) {
       const ro = new ResizeObserver(entries => {
         const w = Math.round(entries[0].contentRect.width);
-        if (Math.abs(w - lastChartWidth) > 4) renderScatter();
+        if (Math.abs(w - (Number(container.dataset.chartWidth) || 0)) > 4) render();
       });
-      ro.observe(els.scatter);
+      ro.observe(container);
     } else {
-      window.addEventListener("resize", () => renderScatter());
+      window.addEventListener("resize", render);
     }
   }
 
   function renderScatter() {
-    if (!districts.length) return;
+    if (!districts.length || !els.scatter) return;
     const w = Math.max(280, els.scatter.clientWidth);
     const h = Math.max(320, els.scatter.clientHeight);
-    lastChartWidth = w;
+    els.scatter.dataset.chartWidth = w;
     const mobile = w < 620;
     const m = mobile ? { t: 22, r: 14, b: 48, l: 46 } : { t: 26, r: 26, b: 54, l: 60 };
     const iw = w - m.l - m.r;
@@ -644,17 +729,146 @@
     const oldSvg = els.scatter.querySelector("svg");
     if (oldSvg) oldSvg.remove();
     els.scatter.insertAdjacentHTML("afterbegin", parts.join(""));
-    const svg = els.scatter.querySelector("svg");
-    if (!svg) return;
+    if (!els.scatter.querySelector("svg")) return;
+    bindChartPoints(els.scatter);
+  }
 
-    $$(".point", svg).forEach(g => {
+  /* ------------------------------------------------------------ gap chart */
+  const GAP_LABEL_POS = {
+    "Mijen": [8, 3, "start"],
+    "Tembalang": [8, -6, "start"],
+    "Semarang Utara": [-7, -6, "end"],
+    "Pedurungan": [8, 3, "start"]
+  };
+
+  function initGapChart() {
+    observeChart(els.gapChart, renderGapChart);
+  }
+
+  function renderGapChart() {
+    if (!districts.length || !els.gapChart) return;
+    const w = Math.max(280, els.gapChart.clientWidth);
+    const h = Math.max(340, els.gapChart.clientHeight);
+    els.gapChart.dataset.chartWidth = w;
+    const mobile = w < 620;
+    const m = mobile ? { t: 22, r: 14, b: 48, l: 44 } : { t: 26, r: 26, b: 54, l: 58 };
+    const iw = w - m.l - m.r;
+    const ih = h - m.t - m.b;
+    const xMax = 12500;
+    const yMax = 100;
+    const x = v => m.l + (v / xMax) * iw;
+    const y = v => m.t + ih - (v / yMax) * ih;
+    const popMax = Math.max(...districts.map(d => d.pop));
+    const popMin = Math.min(...districts.map(d => d.pop));
+    const r = p => 4 + Math.sqrt((p - popMin) / (popMax - popMin || 1)) * (mobile ? 5 : 6.5);
+    const xTicks = [0, 4000, 8000, 12000];
+    const yTicks = [0, 25, 50, 75, 100];
+    const emptyX = x(8476);
+    const emptyW = m.l + iw - emptyX;
+    const emptyY = y(55.1);
+    const emptyH = m.t + ih - emptyY;
+    const parts = [];
+    parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" role="group" aria-label="Diagram kuadran 16 kecamatan: kepadatan penduduk dan cakupan radius 1 km">`);
+
+    // the empty cell: high density + low coverage
+    parts.push(`<rect class="quad" x="${emptyX}" y="${emptyY}" width="${emptyW}" height="${emptyH}"></rect>`);
+    parts.push(`<text class="quad-label" x="${emptyX + emptyW / 2}" y="${emptyY + emptyH / 2 - 4}" text-anchor="middle">TIDAK ADA</text>`);
+    parts.push(`<text class="quad-label" x="${emptyX + emptyW / 2}" y="${emptyY + emptyH / 2 + 10}" text-anchor="middle">KECAMATAN</text>`);
+    if (!mobile) parts.push(`<text class="quad-sub" x="${emptyX + emptyW / 2}" y="${emptyY + emptyH / 2 + 26}" text-anchor="middle">padat · cakupan rendah</text>`);
+
+    // classification thresholds from the article
+    parts.push('<g class="class-grid">');
+    [5058, 8476].forEach(v => parts.push(`<line x1="${x(v)}" y1="${m.t}" x2="${x(v)}" y2="${m.t + ih}"></line>`));
+    [55.1, 77.6].forEach(v => parts.push(`<line x1="${m.l}" y1="${y(v)}" x2="${m.l + iw}" y2="${y(v)}"></line>`));
+    parts.push("</g>");
+    parts.push(`<text class="class-label" x="${x(5058) - 4}" y="${m.t + 11}" text-anchor="end">5.058</text>`);
+    parts.push(`<text class="class-label" x="${x(8476) + 4}" y="${m.t + 11}">8.476</text>`);
+    parts.push(`<text class="class-label" x="${m.l + 4}" y="${y(55.1) - 5}">55,1%</text>`);
+    parts.push(`<text class="class-label" x="${m.l + 4}" y="${y(77.6) - 5}">77,6%</text>`);
+
+    // grid + ticks
+    parts.push('<g class="grid">');
+    xTicks.forEach(v => { parts.push(`<line x1="${x(v)}" y1="${m.t}" x2="${x(v)}" y2="${m.t + ih}"></line>`); });
+    yTicks.forEach(v => { parts.push(`<line x1="${m.l}" y1="${y(v)}" x2="${m.l + iw}" y2="${y(v)}"></line>`); });
+    parts.push("</g>");
+
+    // axes
+    parts.push('<g class="axis">');
+    parts.push(`<line x1="${m.l}" y1="${m.t + ih}" x2="${m.l + iw}" y2="${m.t + ih}"></line>`);
+    parts.push(`<line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t + ih}"></line>`);
+    parts.push("</g>");
+    xTicks.forEach(v => {
+      parts.push(`<text class="tick-label" x="${x(v)}" y="${m.t + ih + 17}" text-anchor="middle">${intFmt.format(v)}</text>`);
+    });
+    yTicks.forEach(v => {
+      parts.push(`<text class="tick-label" x="${m.l - 9}" y="${y(v) + 3.5}" text-anchor="end">${v}</text>`);
+    });
+    parts.push(`<text class="axis-title" x="${m.l + iw / 2}" y="${h - 10}" text-anchor="middle">Kepadatan penduduk (jiwa/km²)</text>`);
+    parts.push(`<text class="axis-title" transform="translate(13 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle">Cakupan 1 km (%)</text>`);
+
+    // points, top-four priority drawn last
+    const points = [...districts].sort((a, b) => {
+      const pa = a.rank && a.rank <= 4 ? 1 : 0;
+      const pb = b.rank && b.rank <= 4 ? 1 : 0;
+      return pa === pb ? b.pop - a.pop : pa - pb;
+    });
+    points.forEach(d => {
+      const cx = x(d.density);
+      const cy = y(d.coverage);
+      const top = Boolean(d.rank && d.rank <= 4);
+      const showLabel = w >= 900 && GAP_LABEL_POS[d.name];
+      const label = GAP_LABEL_POS[d.name] || [0, 0, "start"];
+      const aria = `${d.name}: kepadatan ${intFmt.format(d.density)} jiwa per kilometer persegi, cakupan ${dec1Fmt.format(d.coverage)} persen, kelas kepadatan ${d.densityClass}, kelas cakupan ${d.coverageClass}. Estimasi ${intFmt.format(d.need)} fasilitas tambahan. Buka di peta.`;
+      parts.push(`<g class="point${top ? " is-priority" : ""}" data-name="${esc(d.name)}" tabindex="0" role="button" aria-label="${esc(aria)}">`);
+      parts.push(`<circle class="hit" cx="${cx}" cy="${cy}" r="${Math.max(16, r(d.pop) + 9).toFixed(1)}"></circle>`);
+      parts.push(`<circle class="marker" cx="${cx}" cy="${cy}" r="${r(d.pop).toFixed(1)}"></circle>`);
+      if (showLabel) {
+        parts.push(`<text class="point-label${top ? " is-priority" : ""}" x="${cx + label[0]}" y="${cy + label[1]}" text-anchor="${label[2]}">${esc(d.name)}</text>`);
+      }
+      parts.push("</g>");
+    });
+    parts.push("</svg>");
+    const oldSvg = els.gapChart.querySelector("svg");
+    if (oldSvg) oldSvg.remove();
+    els.gapChart.insertAdjacentHTML("afterbegin", parts.join(""));
+    if (!els.gapChart.querySelector("svg")) return;
+    bindChartPoints(els.gapChart);
+  }
+
+  /* ------------------------------------------------------------ priority bars */
+  function initPriority() {
+    if (!els.priorityBars || !districts.length) return;
+    const maxNeed = Math.max(...districts.map(d => d.need));
+    const sorted = [...districts].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.name.localeCompare(b.name, "id"));
+    els.priorityBars.innerHTML = `<ol class="priority-list">${sorted.map(d => {
+      const need = d.need;
+      const sum = d.needSpatial + d.needRatio;
+      const spatialShare = sum ? (d.needSpatial / sum) * 100 : 0;
+      const width = maxNeed ? (need / maxNeed) * 100 : 0;
+      const aria = need
+        ? `${d.name}, prioritas ${d.rank}, estimasi ${need} fasilitas tambahan: ${d.needSpatial} dari pendekatan spasial, ${d.needRatio} dari pendekatan rasio. Buka di peta.`
+        : `${d.name}, tidak memerlukan tambahan fasilitas. Buka di peta.`;
+      return `<li><button type="button" class="priority-row" data-name="${esc(d.name)}" aria-label="${esc(aria)}">
+        <span class="priority-rank${d.rank && d.rank <= 4 ? " is-top" : ""}">${d.rank || "—"}</span>
+        <span class="priority-name">${esc(d.name)}${need ? "" : "<small>Tidak memerlukan tambahan</small>"}</span>
+        <span class="priority-track" aria-hidden="true"><span class="priority-bar" style="width:${width.toFixed(1)}%">${need ? `<i class="seg seg--spatial" style="width:${spatialShare.toFixed(1)}%"></i><i class="seg seg--ratio" style="width:${(100 - spatialShare).toFixed(1)}%"></i>` : ""}</span></span>
+        <span class="priority-val">${intFmt.format(need)}</span>
+      </button></li>`;
+    }).join("")}</ol>`;
+    $$(".priority-row", els.priorityBars).forEach(btn => {
+      btn.addEventListener("click", () => selectDistrict(btn.dataset.name, { trigger: btn, focusPanel: false }));
+    });
+  }
+
+  function bindChartPoints(container) {
+    $$(".point", container).forEach(g => {
       const d = districtByName[g.dataset.name];
       if (!d) return;
-      g.addEventListener("mouseenter", ev => showChartTip(d, ev.target));
-      g.addEventListener("mousemove", ev => moveChartTip(ev));
-      g.addEventListener("mouseleave", hideChartTip);
-      g.addEventListener("focus", () => showChartTip(d, g.querySelector(".marker")));
-      g.addEventListener("blur", hideChartTip);
+      g.addEventListener("mouseenter", ev => showChartTip(container, d, ev.target));
+      g.addEventListener("mousemove", ev => moveChartTip(container, ev));
+      g.addEventListener("mouseleave", () => hideChartTip(container));
+      g.addEventListener("focus", () => showChartTip(container, d, g.querySelector(".marker")));
+      g.addEventListener("blur", () => hideChartTip(container));
       g.addEventListener("click", () => selectDistrict(d.name, { trigger: g, focusPanel: false }));
       g.addEventListener("keydown", ev => {
         if (ev.key === "Enter" || ev.key === " ") {
@@ -665,24 +879,27 @@
     });
   }
 
-  function showChartTip(d, target) {
-    if (!chartTip || !target) return;
-    const box = els.scatter.getBoundingClientRect();
+  function showChartTip(container, d, target) {
+    const tip = container.querySelector(".chart-tip");
+    if (!tip || !target) return;
+    const box = container.getBoundingClientRect();
     const rect = target.getBoundingClientRect();
-    chartTip.innerHTML = `<b>${esc(d.name)}</b><span>${intFmt.format(d.density)} jiwa/km² · ${dec2FixedFmt.format(d.per10k)} faskes/10.000</span><br><span>${intFmt.format(d.pop)} penduduk · ${dec1Fmt.format(d.coverage)}% cakupan</span>`;
-    chartTip.style.left = `${rect.left + rect.width / 2 - box.left}px`;
-    chartTip.style.top = `${Math.max(38, rect.top - box.top)}px`;
-    chartTip.hidden = false;
+    tip.innerHTML = `<b>${esc(d.name)}</b><span>${intFmt.format(d.density)} jiwa/km² · ${dec2FixedFmt.format(d.per10k)} faskes/10.000</span><br><span>${intFmt.format(d.pop)} penduduk · ${dec1Fmt.format(d.coverage)}% cakupan</span><br><span>Butuh ${intFmt.format(d.need)} faskes${d.rank ? ` · prioritas ${d.rank}` : ""}</span>`;
+    tip.style.left = `${rect.left + rect.width / 2 - box.left}px`;
+    tip.style.top = `${Math.max(38, rect.top - box.top)}px`;
+    tip.hidden = false;
   }
 
-  function moveChartTip(ev) {
-    if (!chartTip || chartTip.hidden) return;
-    const box = els.scatter.getBoundingClientRect();
-    chartTip.style.left = `${ev.clientX - box.left}px`;
+  function moveChartTip(container, ev) {
+    const tip = container.querySelector(".chart-tip");
+    if (!tip || tip.hidden) return;
+    const box = container.getBoundingClientRect();
+    tip.style.left = `${ev.clientX - box.left}px`;
   }
 
-  function hideChartTip() {
-    if (chartTip) chartTip.hidden = true;
+  function hideChartTip(container) {
+    const tip = container.querySelector(".chart-tip");
+    if (tip) tip.hidden = true;
   }
 
   /* ------------------------------------------------------------ moment */
@@ -794,6 +1011,7 @@
     updateLegend();
     initNav();
     initMoment();
+    initLegendToggle();
 
     const data = await loadData();
     if (!data) return;
@@ -801,13 +1019,13 @@
     initMap(data);
     initTable();
     initScatter();
+    initGapChart();
+    initPriority();
 
     els.tabs.forEach(tab => tab.addEventListener("click", () => setMetric(tab.dataset.metric)));
 
-    els.faskesToggle.addEventListener("change", ev => {
-      if (!map || !markerLayer) return;
-      if (ev.target.checked) markerLayer.addTo(map);
-      else map.removeLayer(markerLayer);
+    [els.hospitalToggle, els.clinicToggle, els.doctorToggle].forEach(toggle => {
+      if (toggle) toggle.addEventListener("change", syncFacilityLayers);
     });
     els.coverageToggle.addEventListener("change", ev => {
       if (!map || !coverageLayer) return;

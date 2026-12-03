@@ -1,5 +1,5 @@
 ---
-name: Semarang Spasial
+name: Semarang Sehat
 description: Interactive spatial-analysis report on population density and healthcare access in Kota Semarang.
 colors:
   signal: "#a83a12"
@@ -234,7 +234,7 @@ components:
     height: "26px"
 ---
 
-# Design System: Semarang Spasial
+# Design System: Semarang Sehat
 
 ## Overview
 
@@ -243,6 +243,8 @@ components:
 This is a report read the way a surveyor reads a working sheet: the evidence and the annotation live on the same field. The page does not put content into cards or panels. It uses one continuous paper ground, a single map neatline, and a grid that appears only where something is measured or plotted. The reader should feel that the analysis is laid out to be checked, not presented to be admired.
 
 The visual voice comes from the tools of the work itself: survey paper, registration marks, field notes, and a map key rather than a dashboard. Warmth is not the goal; clarity and thrift are. The one signal colour marks the finding that matters, the selected district, and the priority rows. Everything else is ink, paper, and data colour.
+
+Healthcare identity is carried by the evidence, not by decoration: a medical-cross map pin for the brand, cross markers for hospitals, and copy that names facilities and care directly. It never becomes a red-cross poster; the page still reads as a spatial report.
 
 The type system carries the same division. Barlow Condensed sets the frame — masthead, section openers, large figures, map labels — with the compressed authority of a plate label. Literata carries the reading column at a measured width. The contrast between drafting label and reading face is the identity.
 
@@ -309,7 +311,7 @@ The five roles below are the primary choices. The frontmatter also records the i
 
 ## Layout
 
-The page uses a 1320px wrap with a fluid 20–60px gutter. The first viewport is a two-column sheet: a narrow copy column and a wide map plate. The map plate is mounted with a 5px paper mat and a single 1px ink neatline; a caption below the canvas carries the report/place, scale, and source. On load, the highest-density district is marked with the selected outline and a floating field note in the plate's top-left margin. Later sections are single-field compositions: a two-column section head, then a full-width finding list, chart, or table. The finding rows use a 154px figure column, a reading column, and a 176px action column; the method section uses two equal columns and the downloads use a 1:2 split.
+The page uses a 1320px wrap with a fluid 20–60px gutter. The first viewport is a two-column sheet: a narrow copy column and a wide map plate. The map plate is mounted with a 5px paper mat and a single 1px ink neatline; a caption below the canvas carries the report/place, scale, and source. On load, the highest-density district is marked with the selected outline and a floating field note in the plate's top-left margin. Later sections are single-field compositions: a two-column section head, then a full-width finding list, chart, or table. The gap section follows the dark estimate: a quadrant chart, two reading columns for reach and load, then a ranked bar list. The finding rows use a 154px figure column, a reading column, and a 176px action column; the method section uses two equal columns and the downloads use a 1:2 split.
 
 Vertical rhythm is spacious, not dense: sections breathe at 84–136px, with more space above a heading than below. The only dense area is the table, where rows sit at 47px and zebra tint carries the scan. Breakpoints at 1100, 980, 760, 640, 420, and 360 collapse the hero to one column, move the finding action under its copy, and let the table scroll horizontally instead of shrinking its labels.
 
@@ -339,9 +341,20 @@ Everything is square. Corners are 0px, with no rounded containers, chips, or but
 - **Secondary:** a text link in label caps with a rust underline that grows on hover; no box.
 
 ### Map Key
-- **Style:** sheet-surface paper, no border, one offset shadow, 232px wide on desktop and full-width above the mobile map base.
-- **Contents:** a 5px rust square + uppercase title, an 8px five-step ramp, tabular min/max, and three square checkboxes. On phones the scale and note disappear and the layers take the full row.
+- **Style:** sheet-surface paper, no border, one offset shadow, 244px wide on desktop and full-width above the mobile map base.
+- **Contents:** a 5px rust square + uppercase title, a "Sembunyikan" control, an 8px five-step ramp, tabular min/max, and five square checkboxes split into two labelled groups: "Fasilitas kesehatan" (Rumah sakit, Klinik, Praktik dokter) and "Layer peta" (Buffer 1 km, Nama). On phones the scale and note disappear, the checks sit in two columns, and the layers take the full row.
+- **Collapse:** the control hides the key body and shrinks the key to a small "Legenda" button; `aria-expanded` and the accessible label follow the state, and no map control is lost.
 - **State:** checkboxes fill solid rust when checked; the key hides when a district detail is open on a phone.
+
+### Map Markers
+- **Hospital:** a 16px medical cross, sheet-surface fill with an ink stroke, sitting above the choropleth.
+- **Clinic:** the existing small sheet-surface circle, kept light for the 216 points.
+- **Doctor practice:** a 7px ink-outlined diamond.
+- **Interaction:** all markers keep tooltips, click-to-select, keyboard focus, and the three type filters; the filters never remove the district or buffer layers.
+
+### Brand Mark
+- **Shape:** a sharp-sided map pin with a rust medical cross, drawn as inline SVG at 23px in the header and 32px in the footer.
+- **Rules:** stroke stays ink on paper and on-night in the footer; the cross is the only rust element. It replaces the old grid-and-dot mark.
 
 ### Plate Caption and Field Note
 - **Plate caption:** a 11px label row below the map canvas: analysis/place, 16 kecamatan, and BPS/OSM source, each led by a 4px rust square. No rule; space separates the items.
@@ -351,7 +364,7 @@ Everything is square. Corners are 0px, with no rounded containers, chips, or but
 - **Corner Style:** square.
 - **Background:** sheet surface with a field-note shadow.
 - **Internal Padding:** 18px (15px on phones).
-- **Content:** Barlow Condensed name at 32px, 2×3 stat grid, a one-line breakdown, and a muted method note. It is scrollable inside the map; on phones it may take 68% of the map height.
+- **Content:** Barlow Condensed name at 32px, a density/coverage class line, a 2×4 stat grid (including "Butuh faskes" and "Prioritas"), a one-line breakdown, and a muted method note. Priority 1–4 numbers carry a rust square. It is scrollable inside the map; on phones it may take 68% of the map height.
 
 ### Navigation
 - **Style:** Barlow Semi Condensed 12px uppercase, muted; a 5px rust square appears before the active/hovered item. The fixed bar is solid survey paper with no bottom rule.
@@ -367,7 +380,13 @@ Everything is square. Corners are 0px, with no rounded containers, chips, or but
 - **Style:** Barlow Semi Condensed 12.5px, right-aligned tabular numerals; only the header bottom and footer top carry a 1px ink rule.
 - **Rows:** 47px, no row rules, subtle even-row paper tint; priority rows take a rust tint and a rust dot.
 - **Coverage:** 48px track with a sage fill.
+- **Need:** a sortable "Butuh" column with the estimated number of additional facilities; the city footer shows the 122-unit total.
 - **Sort:** small CSS triangle pair; active column goes ink and the active direction is solid.
+
+### Gap Section
+- **Quadrant:** the existing scatter grammar—dashed class lines, ink points sized by population, rust points for priorities 1–4, hover/focus tooltip, click-to-map. The high-density + low-coverage cell is a rust-tinted field labelled "Tidak ada kecamatan"; it is the section's key reading.
+- **Reading columns:** two numbered Literata blocks (01 reach, 02 load) with a condensed data line; no cards or rules.
+- **Priority bars:** a ranked list of full-width rows. Rank, name, and value sit in a condensed frame; the track carries a bar whose length is the need and whose two segments are blueprint (spatial approach) and sage (ratio approach). The zero-need districts close the list with a muted note. Every row is a button that opens the district on the map.
 
 ## Do's and Don'ts
 
@@ -375,6 +394,7 @@ Everything is square. Corners are 0px, with no rounded containers, chips, or but
 - **Do** keep the survey-paper ground and ink as the default surface; use the dark field only for the estimate and footer.
 - **Do** set display and labels in Barlow Condensed/Semi Condensed and prose in Literata.
 - **Do** reserve rust for the finding, the selection, and priority; let sage and blueprint carry data.
+- **Do** carry healthcare identity through the cross pin, hospital cross markers, and clinical copy; keep every marker in the ink/paper palette.
 - **Do** use space and tonal grounds to separate sections; use 1px rules only for the map neatline, table header/footer, and chart axes.
 - **Do** keep the map plate mounted with its 5px mat and neatline; keep the legend and detail as floating paper.
 - **Do** preserve tabular numerals, keyboard selection, focus rings, and reduced-motion behavior.
