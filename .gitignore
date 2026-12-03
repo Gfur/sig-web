@@ -6,3 +6,11 @@ node_modules/
 skills-lock.json
 .DS_Store
 *.log
+
+# Draf artikel & dokumen kerja — bukan bagian situs
+*.pdf
+
+# Artefak tooling impeccable (agent/hook/skill lokal di .github)
+.github/agents/
+.github/hooks/
+.github/skills/
