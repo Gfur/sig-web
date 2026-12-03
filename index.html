@@ -10,6 +10,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#e9ece4">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Semarang Sehat">
 <meta property="og:title" content="Kepadatan Penduduk &amp; Akses Faskes — Kota Semarang">
 <meta property="og:description" content="Peta interaktif kepadatan penduduk dan aksesibilitas fasilitas kesehatan di 16 kecamatan Kota Semarang.">
 <meta property="og:url" content="https://gfur.github.io/sig-web/">
@@ -31,12 +32,12 @@
 
 <header class="site-head">
   <div class="head-in">
-    <a class="brand" href="#peta" aria-label="Semarang Spasial — kembali ke peta">
+    <a class="brand" href="#peta" aria-label="Semarang Sehat — kembali ke peta">
       <svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
         <path d="M3 2.5h18v11.2L12 26.2 3 13.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/>
         <path class="brand-cross" d="M12 6.5v6M9 9.5h6" fill="none" stroke="currentColor" stroke-width="2.2"/>
       </svg>
-      <span class="brand-name">Semarang <em>Spasial</em></span>
+      <span class="brand-name">Semarang <em>Sehat</em></span>
     </a>
     <nav class="nav-desk" aria-label="Navigasi utama">
       <a href="#peta" data-nav="peta">Peta</a>
@@ -105,18 +106,26 @@
           <p class="map-touch-hint" aria-hidden="true">Ketuk wilayah untuk detail</p>
           <noscript><p class="map-noscript">Peta interaktif memerlukan JavaScript. Seluruh angka tersedia di bagian <a href="#wilayah">Wilayah</a> dan pada unduhan data.</p></noscript>
           <div class="map-legend" id="map-legend">
-            <p class="legend-title" id="legend-title">Kepadatan penduduk</p>
-            <div class="legend-ramp" id="legend-ramp" aria-hidden="true"></div>
-            <div class="legend-scale"><span id="legend-min">1.640</span><span id="legend-max">11.894</span></div>
-            <p class="legend-note" id="legend-note">jiwa/km² · makin gelap, makin tinggi</p>
-            <div class="legend-layers">
-              <p class="legend-group-label">Fasilitas kesehatan</p>
-              <label class="check"><input type="checkbox" id="toggle-rs" checked><span>Rumah sakit</span></label>
-              <label class="check"><input type="checkbox" id="toggle-klinik" checked><span>Klinik</span></label>
-              <label class="check"><input type="checkbox" id="toggle-dokter" checked><span>Praktik dokter</span></label>
-              <p class="legend-group-label">Layer peta</p>
-              <label class="check"><input type="checkbox" id="toggle-cakupan"><span>Buffer 1 km</span></label>
-              <label class="check"><input type="checkbox" id="toggle-label" checked aria-label="Tampilkan nama kecamatan"><span>Nama</span></label>
+            <div class="legend-head">
+              <p class="legend-title" id="legend-title">Kepadatan penduduk</p>
+              <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" aria-controls="legend-body" aria-label="Sembunyikan legenda peta">
+                <span class="legend-toggle-text">Sembunyikan</span>
+                <span class="legend-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="legend-body" id="legend-body">
+              <div class="legend-ramp" id="legend-ramp" aria-hidden="true"></div>
+              <div class="legend-scale"><span id="legend-min">1.640</span><span id="legend-max">11.894</span></div>
+              <p class="legend-note" id="legend-note">jiwa/km² · makin gelap, makin tinggi</p>
+              <div class="legend-layers">
+                <p class="legend-group-label">Fasilitas kesehatan</p>
+                <label class="check"><input type="checkbox" id="toggle-rs" checked><span>Rumah sakit</span></label>
+                <label class="check"><input type="checkbox" id="toggle-klinik" checked><span>Klinik</span></label>
+                <label class="check"><input type="checkbox" id="toggle-dokter" checked><span>Praktik dokter</span></label>
+                <p class="legend-group-label">Layer peta</p>
+                <label class="check"><input type="checkbox" id="toggle-cakupan"><span>Buffer 1 km</span></label>
+                <label class="check"><input type="checkbox" id="toggle-label" checked aria-label="Tampilkan nama kecamatan"><span>Nama</span></label>
+              </div>
             </div>
           </div>
           <aside class="map-detail" id="map-detail" hidden aria-labelledby="detail-name" aria-live="polite">
@@ -380,7 +389,7 @@
             <path d="M3 2.5h18v11.2L12 26.2 3 13.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/>
             <path class="brand-cross" d="M12 6.5v6M9 9.5h6" fill="none" stroke="currentColor" stroke-width="2.2"/>
           </svg>
-          <span>Semarang <em>Spasial</em></span>
+          <span>Semarang <em>Sehat</em></span>
         </p>
         <p class="foot-summary">Analisis Spasial Kepadatan Penduduk dan Aksesibilitas Fasilitas Kesehatan di Kota Semarang.</p>
       </div>

@@ -366,12 +366,42 @@ em { font-style: italic; }
   box-shadow: 0 12px 30px rgba(20, 26, 22, .15);
   font-family: var(--sans); font-size: 11px;
 }
+.legend-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px;
+}
 .legend-title {
   display: flex; align-items: center; gap: 8px;
   font-size: 11px; font-weight: 600; line-height: 1.3;
   letter-spacing: .08em; text-transform: uppercase;
 }
 .legend-title::before { content: ""; width: 5px; height: 5px; background: var(--signal); flex: none; }
+.legend-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: none; min-height: 24px; padding: 0;
+  background: transparent; border: 0; cursor: pointer;
+  font-family: var(--sans); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  transition: color .16s ease;
+}
+.legend-toggle:hover { color: var(--signal); }
+.legend-toggle-icon {
+  position: relative; display: block;
+  width: 9px; height: 9px; flex: none;
+}
+.legend-toggle-icon::before, .legend-toggle-icon::after {
+  content: ""; position: absolute; background: currentColor;
+}
+.legend-toggle-icon::before { left: 0; right: 0; top: 4px; height: 1px; }
+.legend-toggle-icon::after {
+  top: 0; bottom: 0; left: 4px; width: 1px;
+  transform: scaleY(0);
+  transition: transform .18s var(--ease);
+}
+.map-legend.is-collapsed { width: auto; padding: 10px 12px; }
+.map-legend.is-collapsed .legend-title,
+.map-legend.is-collapsed .legend-body { display: none; }
+.map-legend.is-collapsed .legend-toggle-icon::after { transform: scaleY(1); }
 .legend-ramp { display: flex; height: 8px; margin-top: 10px; }
 .legend-ramp span { flex: 1; }
 .legend-scale {
@@ -1173,6 +1203,9 @@ tfoot td:first-child { padding-left: 0; text-align: left; font-weight: 600; }
     align-items: center;
   }
   .legend-title { grid-column: 1 / -1; font-size: 11px; }
+  .legend-head, .legend-body { grid-column: 1 / -1; }
+  .legend-toggle { min-height: 32px; }
+  .map-legend.is-collapsed { right: auto; }
   .legend-ramp { height: 7px; margin-top: 3px; }
   .legend-scale, .legend-note { display: none; }
   .legend-layers {

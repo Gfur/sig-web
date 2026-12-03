@@ -1,5 +1,5 @@
 ---
-name: Semarang Spasial
+name: Semarang Sehat
 description: Interactive spatial-analysis report on population density and healthcare access in Kota Semarang.
 colors:
   signal: "#a83a12"
@@ -234,7 +234,7 @@ components:
     height: "26px"
 ---
 
-# Design System: Semarang Spasial
+# Design System: Semarang Sehat
 
 ## Overview
 
@@ -342,7 +342,8 @@ Everything is square. Corners are 0px, with no rounded containers, chips, or but
 
 ### Map Key
 - **Style:** sheet-surface paper, no border, one offset shadow, 244px wide on desktop and full-width above the mobile map base.
-- **Contents:** a 5px rust square + uppercase title, an 8px five-step ramp, tabular min/max, and five square checkboxes split into two labelled groups: "Fasilitas kesehatan" (Rumah sakit, Klinik, Praktik dokter) and "Layer peta" (Buffer 1 km, Nama). On phones the scale and note disappear, the checks sit in two columns, and the layers take the full row.
+- **Contents:** a 5px rust square + uppercase title, a "Sembunyikan" control, an 8px five-step ramp, tabular min/max, and five square checkboxes split into two labelled groups: "Fasilitas kesehatan" (Rumah sakit, Klinik, Praktik dokter) and "Layer peta" (Buffer 1 km, Nama). On phones the scale and note disappear, the checks sit in two columns, and the layers take the full row.
+- **Collapse:** the control hides the key body and shrinks the key to a small "Legenda" button; `aria-expanded` and the accessible label follow the state, and no map control is lost.
 - **State:** checkboxes fill solid rust when checked; the key hides when a district detail is open on a phone.
 
 ### Map Markers

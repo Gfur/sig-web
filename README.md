@@ -1,4 +1,4 @@
-# Semarang Spasial
+# Semarang Sehat
 
 Situs statis untuk laporan **Analisis Spasial Kepadatan Penduduk dan Aksesibilitas Fasilitas Kesehatan di Kota Semarang**.
 

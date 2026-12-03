@@ -24,7 +24,7 @@ Opened on a laptop during a presentation, often projected or read side by side w
 
 ## Capabilities and Constraints
 
-- Interactive Leaflet map with three indicators (density, facilities per 10.000, 1 km coverage), facility-type filters (Rumah sakit/Klinik/Praktik dokter), Buffer/Nama overlays, district detail panel, hover tooltips, and keyboard selection.
+- Interactive Leaflet map with three indicators (density, facilities per 10.000, 1 km coverage), a collapsible legend, facility-type filters (Rumah sakit/Klinik/Praktik dokter), Buffer/Nama overlays, district detail panel, hover tooltips, and keyboard selection.
 - Findings list with "Lihat di peta" actions, a 29% out-of-coverage dot grid, a density-vs-ratio scatterplot, a density-vs-coverage quadrant, a two-segment priority ranking for additional facilities, a sortable 16-row table with a "Butuh" column, and a method/data section with downloads.
 - The gap section states the article's key reading: no kecamatan is both high-density and low-coverage; the gap instead splits into reach problems (peripheral districts) and load problems (dense districts with below-average facility ratios).
 - Static HTML, CSS, JavaScript, and local Leaflet. No build step; data is fetched from GeoJSON/CSV and requires an HTTP server.
@@ -33,7 +33,7 @@ Opened on a laptop during a presentation, often projected or read side by side w
 
 ## Brand Commitments
 
-The name **Semarang Spasial** and the report title stay. Language is Indonesian, formal and analytical, never promotional. Data attribution (BPS Kota Semarang, OpenStreetMap/ODbL, QGIS) must stay visible. The redesign must read as an academic spatial-analysis report, not a marketing page or an admin dashboard.
+The name **Semarang Sehat** and the report title stay. Language is Indonesian, formal and analytical, never promotional. Data attribution (BPS Kota Semarang, OpenStreetMap/ODbL, QGIS) must stay visible. The redesign must read as an academic spatial-analysis report, not a marketing page or an admin dashboard.
 
 ## Evidence on Hand
 

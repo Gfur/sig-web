@@ -433,6 +433,19 @@
     els.legendNote.textContent = m.note;
   }
 
+  function initLegendToggle() {
+    const legend = $("#map-legend");
+    const toggle = $("#legend-toggle");
+    if (!legend || !toggle) return;
+    const label = $(".legend-toggle-text", toggle);
+    toggle.addEventListener("click", () => {
+      const collapsed = legend.classList.toggle("is-collapsed");
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+      toggle.setAttribute("aria-label", collapsed ? "Tampilkan legenda peta" : "Sembunyikan legenda peta");
+      if (label) label.textContent = collapsed ? "Legenda" : "Sembunyikan";
+    });
+  }
+
   /* ------------------------------------------------------------ selection */
   function selectDistrict(name, opts = {}) {
     const d = districtByName[name];
@@ -998,6 +1011,7 @@
     updateLegend();
     initNav();
     initMoment();
+    initLegendToggle();
 
     const data = await loadData();
     if (!data) return;
