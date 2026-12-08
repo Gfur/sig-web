@@ -228,12 +228,12 @@
     coverageLayer = L.geoJSON(data.cakupan, {
       pane: "coveragePane",
       style: {
-        color: "#f3f5ef",
-        weight: 1.1,
-        opacity: 0.95,
-        dashArray: "3 5",
-        fillColor: "#f3f5ef",
-        fillOpacity: 0.1
+        color: "#3f6670",
+        weight: 1.8,
+        opacity: 1,
+        dashArray: "4 4",
+        fillColor: "#3f6670",
+        fillOpacity: 0.12
       },
       interactive: false
     });
