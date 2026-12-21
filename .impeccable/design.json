@@ -1,335 +1,576 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T01:46:37Z",
+  "generatedAt": "2026-12-21T02:46:05Z",
   "title": "Design System: Semarang Sehat",
   "extensions": {
     "colorMeta": {
-      "signal": {
-        "role": "primary",
-        "displayName": "Clinical Teal",
-        "canonical": "#0F766E",
-        "tonalRamp": [
-          "#0F3842",
-          "#0F4B4F",
-          "#0F5E5D",
-          "#0F766E",
-          "#328A83",
-          "#61A4A0",
-          "#9BC5C3",
-          "#CEE2E2"
-        ]
-      },
-      "signal-bright": {
-        "role": "primary",
-        "displayName": "Teal Tint",
-        "canonical": "#3E908A",
-        "tonalRamp": [
-          "#1F414C",
-          "#295A5F",
-          "#327272",
-          "#3E908A",
-          "#5AA09B",
-          "#7FB5B2",
-          "#AED0CE",
-          "#D7E7E7"
-        ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Clinical Paper",
-        "canonical": "#F8FAFC",
-        "tonalRamp": [
-          "#616673",
-          "#8F949E",
-          "#BEC1C8",
-          "#F8FAFC",
-          "#F8FAFC",
-          "#F8FAFC",
-          "#F8FAFC",
-          "#F8FAFC"
-        ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Raised Paper",
-        "canonical": "#F1F3F6",
-        "tonalRamp": [
-          "#5E6471",
-          "#8B909A",
-          "#B8BCC3",
-          "#F1F3F6",
-          "#F2F4F7",
-          "#F3F5F8",
-          "#F5F7FA",
-          "#F7F9FB"
-        ]
-      },
-      "surface-deep": {
-        "role": "neutral",
-        "displayName": "Deep Paper",
-        "canonical": "#EAECEF",
-        "tonalRamp": [
-          "#5C626F",
-          "#878C96",
-          "#B3B7BE",
-          "#EAECEF",
-          "#ECEEF1",
-          "#EFF1F4",
-          "#F2F4F7",
-          "#F5F7FA"
-        ]
-      },
       "ink": {
         "role": "neutral",
-        "displayName": "Navy Ink",
-        "canonical": "#0F172A",
+        "displayName": "Harbor Ink",
+        "canonical": "#0B1F2A",
         "tonalRamp": [
-          "#0F172A",
-          "#0F172A",
-          "#0F172A",
-          "#0F172A",
-          "#32394A",
-          "#616673",
-          "#9B9FA8",
-          "#CED1D6"
+          "#091821",
+          "#0A1A24",
+          "#0A1D27",
+          "#0B1F2A",
+          "#32434C",
+          "#59676E",
+          "#808B90",
+          "#A7AEB2"
         ]
       },
       "ink-soft": {
         "role": "neutral",
-        "displayName": "Soft Ink",
-        "canonical": "#2B3243",
+        "displayName": "Slate Panel",
+        "canonical": "#1B3746",
         "tonalRamp": [
-          "#192033",
-          "#1E2638",
-          "#242B3D",
-          "#2B3243",
-          "#4A505F",
-          "#737884",
-          "#A6AAB2",
-          "#D3D6DB"
+          "#0E202B",
+          "#132834",
+          "#172F3D",
+          "#1B3746",
+          "#3F5764",
+          "#647781",
+          "#88979F",
+          "#ADB7BC"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Fog Paper",
+        "canonical": "#F6F8F4",
+        "tonalRamp": [
+          "#596266",
+          "#8D9495",
+          "#C2C6C5",
+          "#F6F8F4",
+          "#F7F9F6",
+          "#F9FAF8",
+          "#FAFBF9",
+          "#FCFCFB"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Sign White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#6E757A",
+          "#989DA1",
+          "#C4C7C9",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Mint Pavement",
+        "canonical": "#EDF2EC",
+        "tonalRamp": [
+          "#565F63",
+          "#889091",
+          "#BBC1BE",
+          "#EDF2EC",
+          "#F0F4EF",
+          "#F3F6F2",
+          "#F6F8F5",
+          "#F9FAF8"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted Slate",
-        "canonical": "#5A606D",
+        "displayName": "Slate Copy",
+        "canonical": "#47606D",
         "tonalRamp": [
-          "#293141",
-          "#383F4F",
-          "#474E5C",
-          "#5A606D",
-          "#727782",
-          "#91969F",
-          "#B9BCC3",
-          "#DCDEE2"
+          "#1D2E38",
+          "#2B3F4A",
+          "#394F5B",
+          "#47606D",
+          "#647984",
+          "#82939C",
+          "#9FACB3",
+          "#BDC6CA"
         ]
       },
       "muted-soft": {
         "role": "neutral",
-        "displayName": "Soft Muted",
-        "canonical": "#636976",
+        "displayName": "Fog Slate",
+        "canonical": "#526A77",
         "tonalRamp": [
-          "#2C3445",
-          "#3D4454",
-          "#4E5463",
-          "#636976",
-          "#797F8A",
-          "#979CA5",
-          "#BCC0C6",
-          "#DDE0E4"
+          "#21313C",
+          "#31444F",
+          "#425763",
+          "#526A77",
+          "#6E828D",
+          "#899AA3",
+          "#A5B2B8",
+          "#C1C9CE"
         ]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "#CED1D6",
+        "displayName": "Curb Rule",
+        "canonical": "#C9D5CE",
         "tonalRamp": [
-          "#525866",
-          "#787D89",
-          "#9EA2AB",
-          "#CED1D6",
-          "#D4D7DC",
-          "#DDDFE3",
-          "#E7EAED",
-          "#F0F3F5"
+          "#4A5659",
+          "#748080",
+          "#9FABA7",
+          "#C9D5CE",
+          "#D2DCD6",
+          "#DAE2DE",
+          "#E3E9E6",
+          "#ECF0ED"
         ]
       },
-      "sage": {
-        "role": "secondary",
-        "displayName": "Sky Deep",
-        "canonical": "#085380",
+      "teal": {
+        "role": "primary",
+        "displayName": "Route Teal",
+        "canonical": "#087064",
         "tonalRamp": [
-          "#0D2C48",
-          "#0B3859",
-          "#0A446A",
-          "#085380",
-          "#2C6C93",
-          "#5C8DAB",
-          "#98B7CA",
-          "#CDDCE6"
+          "#083335",
+          "#084845",
+          "#085C54",
+          "#087064",
+          "#30877D",
+          "#579E96",
+          "#7FB5AE",
+          "#A6CCC7"
         ]
       },
-      "blueprint": {
-        "role": "secondary",
-        "displayName": "Sky",
-        "canonical": "#0284C7",
+      "teal-bright": {
+        "role": "primary",
+        "displayName": "Signal Teal",
+        "canonical": "#14A395",
         "tonalRamp": [
-          "#0A3D61",
-          "#085380",
-          "#0569A0",
-          "#0284C7",
-          "#2796CF",
-          "#58ADDA",
-          "#96CBE7",
-          "#CCE5F2"
+          "#0C4546",
+          "#0F6460",
+          "#11847B",
+          "#14A395",
+          "#3AB2A6",
+          "#5FC0B7",
+          "#85CFC8",
+          "#AADED9"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Data Sky",
+        "canonical": "#1F7AD6",
+        "tonalRamp": [
+          "#10375C",
+          "#154D85",
+          "#1A64AD",
+          "#1F7AD6",
+          "#438FDD",
+          "#67A5E3",
+          "#8BBAEA",
+          "#AECFF0"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Wayfinding Yellow",
+        "canonical": "#FFC53D",
+        "tonalRamp": [
+          "#5C5028",
+          "#92772F",
+          "#C99E36",
+          "#FFC53D",
+          "#FFCE5C",
+          "#FFD87B",
+          "#FFE19A",
+          "#FFEAB9"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Priority Coral",
+        "canonical": "#C23825",
+        "tonalRamp": [
+          "#472020",
+          "#702821",
+          "#993023",
+          "#C23825",
+          "#CC5848",
+          "#D6786B",
+          "#DF988E",
+          "#E9B7B1"
         ]
       },
       "dark": {
         "role": "neutral",
-        "displayName": "Night Navy",
-        "canonical": "#0F172A",
+        "displayName": "Night Asphalt",
+        "canonical": "#07161F",
         "tonalRamp": [
-          "#0F172A",
-          "#0F172A",
-          "#0F172A",
-          "#0F172A",
-          "#32394A",
-          "#616673",
-          "#9B9FA8",
-          "#CED1D6"
-        ]
-      },
-      "dark-raised": {
-        "role": "neutral",
-        "displayName": "Raised Navy",
-        "canonical": "#1D2537",
-        "tonalRamp": [
-          "#141C2F",
-          "#171F31",
-          "#1A2234",
-          "#1D2537",
-          "#3E4555",
-          "#6A707C",
-          "#A0A5AD",
-          "#D1D4D9"
+          "#08151E",
+          "#07151E",
+          "#07161F",
+          "#07161F",
+          "#2F3B43",
+          "#566167",
+          "#7E868B",
+          "#A6ABAE"
         ]
       },
       "on-dark": {
         "role": "neutral",
-        "displayName": "On Navy",
-        "canonical": "#F8FAFC",
+        "displayName": "Sign Text",
+        "canonical": "#F6F8F4",
         "tonalRamp": [
-          "#616673",
-          "#8F949E",
-          "#BEC1C8",
-          "#F8FAFC",
-          "#F8FAFC",
-          "#F8FAFC",
-          "#F8FAFC",
-          "#F8FAFC"
+          "#596266",
+          "#8D9495",
+          "#C2C6C5",
+          "#F6F8F4",
+          "#F7F9F6",
+          "#F9FAF8",
+          "#FAFBF9",
+          "#FCFCFB"
         ]
       },
       "on-dark-muted": {
         "role": "neutral",
-        "displayName": "On Navy Muted",
-        "canonical": "#A6ABB2",
+        "displayName": "Sign Subtext",
+        "canonical": "#B9C8CE",
         "tonalRamp": [
-          "#444B5A",
-          "#626875",
-          "#808690",
-          "#A6ABB2",
-          "#B2B7BD",
-          "#C3C7CC",
-          "#D7DADE",
-          "#E9ECEF"
-        ]
-      },
-      "buffer": {
-        "role": "neutral",
-        "displayName": "Buffer Slate",
-        "canonical": "#787D88",
-        "tonalRamp": [
-          "#343B4B",
-          "#494F5E",
-          "#5E6470",
-          "#787D88",
-          "#8B9099",
-          "#A5A9B1",
-          "#C5C8CE",
-          "#E1E4E7"
+          "#445159",
+          "#6B7980",
+          "#92A0A7",
+          "#B9C8CE",
+          "#C4D1D6",
+          "#CFDADE",
+          "#DBE2E6",
+          "#E6EBED"
         ]
       },
       "border": {
         "role": "neutral",
-        "displayName": "District Border",
-        "canonical": "#8F949E",
+        "displayName": "Map Boundary",
+        "canonical": "#8FA1AA",
         "tonalRamp": [
-          "#3C4353",
-          "#555C6A",
-          "#6F7581",
-          "#8F949E",
-          "#9FA3AC",
-          "#B4B8BF",
-          "#CED1D6",
-          "#E5E8EB"
+          "#36444D",
+          "#54636C",
+          "#71828B",
+          "#8FA1AA",
+          "#A1B0B8",
+          "#B3BFC5",
+          "#C5CED3",
+          "#D7DDE0"
+        ]
+      },
+      "density-100": {
+        "role": "primary",
+        "displayName": "Density Ramp 100",
+        "canonical": "#D5EFEA",
+        "tonalRamp": [
+          "#4E5E63",
+          "#7B8F90",
+          "#A8BFBD",
+          "#D5EFEA",
+          "#DCF2ED",
+          "#E2F4F1",
+          "#E9F7F4",
+          "#F0F9F7"
+        ]
+      },
+      "density-200": {
+        "role": "primary",
+        "displayName": "Density Ramp 200",
+        "canonical": "#A8DDD4",
+        "tonalRamp": [
+          "#3E585B",
+          "#628583",
+          "#85B1AC",
+          "#A8DDD4",
+          "#B6E2DB",
+          "#C4E8E2",
+          "#D2EDE9",
+          "#E0F3F0"
+        ]
+      },
+      "density-300": {
+        "role": "primary",
+        "displayName": "Density Ramp 300",
+        "canonical": "#69C4B7",
+        "tonalRamp": [
+          "#295051",
+          "#3E7773",
+          "#549D95",
+          "#69C4B7",
+          "#81CDC3",
+          "#99D7CE",
+          "#B1E0DA",
+          "#C9EAE5"
+        ]
+      },
+      "density-400": {
+        "role": "primary",
+        "displayName": "Density Ramp 400",
+        "canonical": "#1F9E8D",
+        "tonalRamp": [
+          "#104343",
+          "#15615C",
+          "#1A8074",
+          "#1F9E8D",
+          "#43AE9F",
+          "#67BDB1",
+          "#8BCDC4",
+          "#AEDCD6"
+        ]
+      },
+      "density-500": {
+        "role": "primary",
+        "displayName": "Density Ramp 500",
+        "canonical": "#0B6B60",
+        "tonalRamp": [
+          "#093234",
+          "#0A4543",
+          "#0A5851",
+          "#0B6B60",
+          "#328379",
+          "#599A93",
+          "#80B2AC",
+          "#A7CAC6"
+        ]
+      },
+      "data-100": {
+        "role": "secondary",
+        "displayName": "Data Ramp 100",
+        "canonical": "#D9EDFC",
+        "tonalRamp": [
+          "#4F5E69",
+          "#7D8E9A",
+          "#ABBDCB",
+          "#D9EDFC",
+          "#DFF0FC",
+          "#E5F3FD",
+          "#EBF6FD",
+          "#F1F9FE"
+        ]
+      },
+      "data-200": {
+        "role": "secondary",
+        "displayName": "Data Ramp 200",
+        "canonical": "#ACD5F4",
+        "tonalRamp": [
+          "#405666",
+          "#648095",
+          "#88ABC5",
+          "#ACD5F4",
+          "#B9DCF6",
+          "#C7E2F8",
+          "#D4E9F9",
+          "#E1F0FB"
+        ]
+      },
+      "data-300": {
+        "role": "secondary",
+        "displayName": "Data Ramp 300",
+        "canonical": "#70B6EC",
+        "tonalRamp": [
+          "#2B4B63",
+          "#426F91",
+          "#5992BE",
+          "#70B6EC",
+          "#87C2EF",
+          "#9ECDF2",
+          "#B5D9F5",
+          "#CCE5F8"
+        ]
+      },
+      "data-400": {
+        "role": "secondary",
+        "displayName": "Data Ramp 400",
+        "canonical": "#2F8EDB",
+        "tonalRamp": [
+          "#153D5E",
+          "#1E5887",
+          "#2673B1",
+          "#2F8EDB",
+          "#50A0E1",
+          "#72B2E7",
+          "#93C4EC",
+          "#B4D6F2"
+        ]
+      },
+      "data-500": {
+        "role": "secondary",
+        "displayName": "Data Ramp 500",
+        "canonical": "#1566B4",
+        "tonalRamp": [
+          "#0C3050",
+          "#0F4272",
+          "#125493",
+          "#1566B4",
+          "#3A7EC0",
+          "#6097CC",
+          "#85AFD8",
+          "#ABC8E4"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero thesis and plate-scale statements."
+        "purpose": "Hero thesis inside the navy briefing sign."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section openers, sentence case."
+        "purpose": "Section openers in sentence case."
+      },
+      "title": {
+        "displayName": "Brand Title",
+        "purpose": "Footer brand and large sign identities."
+      },
+      "detail-title": {
+        "displayName": "Detail Title",
+        "purpose": "Selected kecamatan name on the white detail sign."
       },
       "body": {
         "displayName": "Reading",
-        "purpose": "Lead, findings, method, notes; 46–68ch measure."
+        "purpose": "General prose at a measured width."
+      },
+      "body-lead": {
+        "displayName": "Lead Copy",
+        "purpose": "Briefing sign lead and section intros."
+      },
+      "body-small": {
+        "displayName": "Small Reading",
+        "purpose": "Finding lines, breakdowns, and compact explanations."
+      },
+      "body-compact": {
+        "displayName": "Compact Reading",
+        "purpose": "Definition and method body copy."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions and notes."
+      },
+      "meta": {
+        "displayName": "Meta Strong",
+        "purpose": "Download items and stronger metadata."
       },
       "label": {
-        "displayName": "Drafting Label",
-        "purpose": "Navigation, figure numbers, table headers, map key."
+        "displayName": "Direction Label",
+        "purpose": "Navigation, buttons, tabs, map key, table headers."
       },
       "figure": {
-        "displayName": "Survey Figure",
-        "purpose": "The three finding numbers and the estimate."
+        "displayName": "Finding Figure",
+        "purpose": "Three finding numbers on the page."
+      },
+      "moment-figure": {
+        "displayName": "Estimate Figure",
+        "purpose": "The ±500 ribu estimate."
+      },
+      "stat-value": {
+        "displayName": "Stat Value",
+        "purpose": "Three hero statistics."
+      },
+      "priority-value": {
+        "displayName": "Priority Value",
+        "purpose": "Right-hand numeric value in priority rows."
+      },
+      "chart-label": {
+        "displayName": "Chart Label",
+        "purpose": "Point labels, legends, and chart annotations."
+      },
+      "chart-tick": {
+        "displayName": "Chart Tick",
+        "purpose": "Axis tick labels on SVG charts."
+      },
+      "district-label": {
+        "displayName": "Map District Label",
+        "purpose": "Uppercase district names over the map."
+      },
+      "attribution": {
+        "displayName": "Map Attribution",
+        "purpose": "Leaflet/OpenStreetMap attribution chip at 10px."
       }
     },
     "shadows": [
       {
-        "name": "floating-key",
-        "value": "0 12px 30px rgba(15, 23, 42, .15)",
-        "purpose": "Map legend over the map plate."
+        "name": "signboard",
+        "value": "0 20px 52px rgba(11, 31, 42, .28)",
+        "purpose": "Desktop briefing sign floating over the map."
       },
       {
-        "name": "field-note",
-        "value": "0 16px 40px rgba(15, 23, 42, .2)",
-        "purpose": "Selected-district detail panel."
+        "name": "map-key",
+        "value": "0 16px 38px rgba(11, 31, 42, .24)",
+        "purpose": "Desktop map key at bottom right."
+      },
+      {
+        "name": "detail-sign",
+        "value": "0 18px 44px rgba(11, 31, 42, .25)",
+        "purpose": "Selected-district detail sign."
+      },
+      {
+        "name": "metric-rail",
+        "value": "0 10px 28px rgba(11, 31, 42, .16)",
+        "purpose": "Indicator tabs at top right."
       },
       {
         "name": "map-control",
-        "value": "0 8px 22px rgba(15, 23, 42, .14)",
-        "purpose": "Zoom controls and transient map notices."
+        "value": "0 8px 20px rgba(11, 31, 42, .16)",
+        "purpose": "Zoom controls and Leaflet chrome."
+      },
+      {
+        "name": "chart-tip",
+        "value": "0 8px 20px rgba(11, 31, 42, .2)",
+        "purpose": "Hover tooltips on charts and map."
+      },
+      {
+        "name": "legend-chip",
+        "value": "0 8px 20px rgba(11, 31, 42, .24)",
+        "purpose": "Collapsed mobile legend chip."
+      },
+      {
+        "name": "notice",
+        "value": "0 10px 26px rgba(11, 31, 42, .18)",
+        "purpose": "Transient map error and no-script notice."
+      },
+      {
+        "name": "touch-hint",
+        "value": "0 6px 18px rgba(11, 31, 42, .12)",
+        "purpose": "Map touch hint."
       }
     ],
     "motion": [
       {
-        "name": "ease-survey",
+        "name": "ease-wayfinding",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Entrance, underline, and arrow transitions."
+        "purpose": "Hover nudges and detail entrance."
       },
       {
-        "name": "plate-in",
-        "value": "clip-path inset(0 0 100% 0) to inset(0 0 0 0), .8s",
-        "purpose": "Map plate reveal on first load."
+        "name": "detail-in",
+        "value": "opacity 0→1, translateY 8px→0, .22s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Selected district sign entrance."
+      },
+      {
+        "name": "dot-cascade",
+        "value": "opacity .4s ease, transform .5s cubic-bezier(.16,1,.3,1), 18ms stagger",
+        "purpose": "29 of 100 estimate dots filling on scroll."
+      },
+      {
+        "name": "count-up",
+        "value": "1.1s cubic ease-out",
+        "purpose": "Estimate count rising to 500 in view."
+      },
+      {
+        "name": "map-fly",
+        "value": "0.65s Leaflet flyTo",
+        "purpose": "Centering a selected district; 0ms under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce → animations .01ms, dots final",
+        "purpose": "Respects reduced motion with final states visible."
       }
     ],
     "breakpoints": [
       {
-        "name": "desktop",
-        "value": "1100px"
+        "name": "desktop-compact",
+        "value": "1180px"
       },
       {
         "name": "tablet",
@@ -340,7 +581,7 @@
         "value": "760px"
       },
       {
-        "name": "phone",
+        "name": "phone-select",
         "value": "640px"
       },
       {
@@ -358,119 +599,127 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Square teal action for the primary reading jump.",
+      "description": "Yellow square action for the primary reading jump on the dark briefing sign.",
       "html": "<a class=\"ds-btn\" href=\"#temuan\">Baca temuan</a>",
-      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:48px; padding:0 20px; background:#0F766E; color:#F1F3F6; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; border:0; border-radius:0; transition:background .18s ease,color .18s ease; } .ds-btn::after { content:\"\"; width:8px; height:8px; margin-top:-4px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); } .ds-btn:hover { background:#3E908A; color:#0F172A; } .ds-btn:focus-visible { outline:2px solid #0F766E; outline-offset:3px; }"
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:44px; padding:0 18px; background:#FFC53D; color:#0B1F2A; border:0; border-radius:0; font-family:\"Public Sans\",sans-serif; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; transition:background .18s ease,color .18s ease; } .ds-btn::after { content:\"\"; width:7px; height:7px; margin-top:-4px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .2s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { background:#FFFFFF; color:#0B1F2A; } .ds-btn:hover::after { transform:rotate(45deg) translate(3px,3px); } .ds-btn:focus-visible { outline:2px solid #FFC53D; outline-offset:3px; }"
     },
     {
       "name": "Navigation Link",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "Drafting-label navigation with a rust registration square.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#peta\" aria-current=\"page\">Peta</a><a href=\"#temuan\">Temuan</a></nav>",
-      "css": ".ds-nav { display:flex; gap:28px; align-items:center; } .ds-nav a { position:relative; display:inline-flex; align-items:center; gap:7px; min-height:44px; color:#5A606D; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; } .ds-nav a::before { content:\"\"; width:5px; height:5px; background:#0F766E; transform:scale(0); transition:transform .2s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover, .ds-nav a[aria-current] { color:#0F172A; } .ds-nav a:hover::before, .ds-nav a[aria-current]::before { transform:scale(1); } .ds-nav a:focus-visible { outline:2px solid #0F766E; outline-offset:3px; }"
+      "description": "Dark-header wayfinding link with a yellow square active marker.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#peta\" aria-current=\"location\">Peta</a><a href=\"#temuan\">Temuan</a></nav>",
+      "css": ".ds-nav { display:flex; gap:28px; align-items:center; background:#0B1F2A; padding:0 18px; } .ds-nav a { position:relative; display:inline-flex; align-items:center; gap:7px; min-height:44px; color:#B9C8CE; font-family:\"Public Sans\",sans-serif; font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; transition:color .18s ease; } .ds-nav a::before { content:\"\"; width:6px; height:6px; border:1px solid currentColor; transform:scale(.7); transition:background .18s ease,border-color .18s ease,transform .2s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover, .ds-nav a[aria-current] { color:#F6F8F4; } .ds-nav a:hover::before, .ds-nav a[aria-current]::before { background:#FFC53D; border-color:#FFC53D; transform:scale(1); } .ds-nav a:focus-visible { outline:2px solid #FFC53D; outline-offset:3px; }"
     },
     {
-      "name": "Field Note",
-      "kind": "custom",
-      "description": "A finding row with a large survey figure and calm reading column.",
-      "html": "<article class=\"ds-note\"><p class=\"ds-note-figure\">7<span>×</span></p><div><h3>Selisih kepadatan tertinggi dan terendah.</h3><p>Semarang Timur mencapai 11.894 jiwa/km²; Tugu 1.640 jiwa/km².</p></div></article>",
-      "css": ".ds-note { display:grid; grid-template-columns:154px minmax(0,1fr); gap:44px; align-items:start; padding:32px 0; color:#0F172A; } .ds-note-figure { margin:0; font-family:\"Barlow Condensed\",sans-serif; font-size:84px; font-weight:500; line-height:.82; letter-spacing:-.02em; font-variant-numeric:tabular-nums; } .ds-note-figure span { font-size:.42em; color:#0F766E; margin-left:1px; } .ds-note h3 { margin:0; max-width:34ch; font-family:\"Literata\",Georgia,serif; font-size:21px; font-weight:600; line-height:1.35; } .ds-note p { margin:8px 0 0; max-width:60ch; font-family:\"Literata\",Georgia,serif; font-size:14px; line-height:1.65; color:#5A606D; }"
+      "name": "Indicator Tab",
+      "kind": "button",
+      "refersTo": "metric-tab",
+      "description": "White map-sign rail tab; active state flips to ink with yellow text.",
+      "html": "<div class=\"ds-tabs\" role=\"group\" aria-label=\"Indikator peta\"><button type=\"button\" class=\"ds-tab is-active\" aria-pressed=\"true\">Kepadatan</button><button type=\"button\" class=\"ds-tab\" aria-pressed=\"false\">Faskes / 10.000</button></div>",
+      "css": ".ds-tabs { display:inline-flex; gap:2px; padding:4px; background:#FFFFFF; box-shadow:0 10px 28px rgba(11,31,42,.16); } .ds-tab { min-height:38px; padding:0 13px; border:0; border-radius:0; background:#FFFFFF; color:#47606D; font-family:\"Public Sans\",sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; transition:background .15s ease,color .15s ease; } .ds-tab:hover { background:#EDF2EC; color:#0B1F2A; } .ds-tab.is-active { background:#0B1F2A; color:#FFC53D; } .ds-tab:focus-visible { outline:2px solid #087064; outline-offset:3px; }"
     },
     {
       "name": "Map Key",
       "kind": "card",
       "refersTo": "map-key",
-      "description": "Floating paper key for the choropleth and overlay toggles.",
-      "html": "<div class=\"ds-key\"><p class=\"ds-key-title\">Kepadatan penduduk</p><div class=\"ds-ramp\"><span></span><span></span><span></span><span></span><span></span></div><p class=\"ds-key-note\">jiwa/km² · makin gelap, makin tinggi</p><label class=\"ds-check\"><input type=\"checkbox\" checked><span>Fasilitas</span></label></div>",
-      "css": ".ds-key { width:232px; padding:14px; background:#F1F3F6; color:#0F172A; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:11px; box-shadow:0 12px 30px rgba(15,23,42,.15); } .ds-key-title { display:flex; align-items:center; gap:8px; margin:0; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; } .ds-key-title::before { content:\"\"; width:5px; height:5px; background:#0F766E; } .ds-ramp { display:flex; height:8px; margin-top:10px; } .ds-ramp span { flex:1; } .ds-ramp span:nth-child(1){background:#DCEAEB}.ds-ramp span:nth-child(2){background:#ADD0CF}.ds-ramp span:nth-child(3){background:#71ADAA}.ds-ramp span:nth-child(4){background:#398E88}.ds-ramp span:nth-child(5){background:#0F6562} .ds-key-note { margin:3px 0 0; color:#5A606D; } .ds-check { display:inline-flex; align-items:center; gap:7px; min-height:26px; margin-top:12px; color:#2B3243; cursor:pointer; } .ds-check input { appearance:none; width:14px; height:14px; border:1px solid #0F172A; display:grid; place-content:center; } .ds-check input::before { content:\"\"; width:8px; height:8px; background:#0F766E; transform:scale(0); } .ds-check input:checked::before { transform:scale(1); }"
+      "description": "Dark floating key for ramps, facility filters, and layer toggles.",
+      "html": "<div class=\"ds-key\"><div class=\"ds-key-head\"><p class=\"ds-key-title\">Kepadatan penduduk</p><button type=\"button\" class=\"ds-key-toggle\">Sembunyikan</button></div><div class=\"ds-ramp\"><span></span><span></span><span></span><span></span><span></span></div><div class=\"ds-key-scale\"><span>1.640</span><span>11.894</span></div><p class=\"ds-key-note\">jiwa/km² · makin gelap, makin tinggi</p><label class=\"ds-check\"><input type=\"checkbox\" checked><span>Rumah sakit</span></label></div>",
+      "css": ".ds-key { width:248px; padding:14px; background:#0B1F2A; color:#F6F8F4; box-shadow:0 16px 38px rgba(11,31,42,.24); font-family:\"Public Sans\",sans-serif; font-size:11px; } .ds-key-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; } .ds-key-title { display:flex; gap:7px; margin:0; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; line-height:1.3; } .ds-key-title::before { content:\"\"; width:6px; height:6px; margin-top:3px; background:#FFC53D; flex:none; } .ds-key-toggle { border:0; background:transparent; color:#B9C8CE; font:600 11px \"Public Sans\",sans-serif; letter-spacing:.07em; text-transform:uppercase; cursor:pointer; } .ds-key-toggle:hover { color:#FFC53D; } .ds-ramp { display:flex; height:8px; margin-top:10px; } .ds-ramp span { flex:1; } .ds-ramp span:nth-child(1){background:#D5EFEA}.ds-ramp span:nth-child(2){background:#A8DDD4}.ds-ramp span:nth-child(3){background:#69C4B7}.ds-ramp span:nth-child(4){background:#1F9E8D}.ds-ramp span:nth-child(5){background:#0B6B60} .ds-key-scale { display:flex; justify-content:space-between; margin-top:5px; color:#B9C8CE; font-size:11px; } .ds-key-note { margin:3px 0 12px; color:#B9C8CE; line-height:1.4; } .ds-check { display:inline-flex; align-items:center; gap:7px; min-height:28px; cursor:pointer; } .ds-check input { appearance:none; width:15px; height:15px; margin:0; border:1.5px solid #F6F8F4; display:grid; place-content:center; background:transparent; } .ds-check input::before { content:\"\"; width:9px; height:9px; background:#FFC53D; transform:scale(0); transition:transform .12s ease; } .ds-check input:checked::before { transform:scale(1); } .ds-check input:focus-visible { outline:2px solid #FFC53D; outline-offset:2px; }"
     },
     {
-      "name": "Detail Panel",
+      "name": "District Detail Sign",
       "kind": "card",
       "refersTo": "detail-panel",
-      "description": "Selected-district field note floating over the map.",
-      "html": "<aside class=\"ds-detail\"><h2>Semarang Tengah</h2><dl><div><dt>Kepadatan</dt><dd>10.347 <small>jiwa/km²</small></dd></div><div><dt>Penduduk</dt><dd>55.213</dd></div></dl><p class=\"ds-breakdown\">20 fasilitas: 4 rumah sakit, 14 klinik, 2 praktik dokter.</p></aside>",
-      "css": ".ds-detail { width:306px; padding:18px; background:#F1F3F6; color:#0F172A; box-shadow:0 16px 40px rgba(15,23,42,.2); } .ds-detail h2 { margin:0; padding-right:44px; font-family:\"Barlow Condensed\",sans-serif; font-size:32px; font-weight:600; line-height:.96; } .ds-detail dl { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; margin:16px 0 0; } .ds-detail dt { color:#5A606D; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; } .ds-detail dd { margin:2px 0 0; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:18px; font-weight:600; } .ds-detail small { color:#5A606D; font-size:11px; font-weight:400; } .ds-breakdown { margin:13px 0 0; font-family:\"Literata\",Georgia,serif; font-size:12.5px; line-height:1.55; color:#2B3243; }"
+      "description": "White square sign with a yellow top edge showing selected kecamatan statistics.",
+      "html": "<aside class=\"ds-detail\"><h2>Tembalang</h2><span class=\"ds-flag\">Perlu perhatian</span><p class=\"ds-class\">Kepadatan: rendah · Cakupan: rendah</p><dl><div><dt>Kepadatan</dt><dd>5.040 <small>jiwa/km²</small></dd></div><div><dt>Penduduk</dt><dd>204.865</dd></div></dl><p class=\"ds-breakdown\">23 fasilitas: 6 rumah sakit, 16 klinik, 1 praktik dokter.</p></aside>",
+      "css": ".ds-detail { width:322px; padding:20px; background:#FFFFFF; color:#0B1F2A; border-top:4px solid #FFC53D; box-shadow:0 18px 44px rgba(11,31,42,.25); font-family:\"Public Sans\",sans-serif; } .ds-detail h2 { margin:0; font-family:\"Archivo Black\",sans-serif; font-size:28px; font-weight:400; line-height:.98; } .ds-flag { display:inline-block; margin-top:9px; padding:3px 8px; background:#C23825; color:#FFFFFF; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; } .ds-class { margin:9px 0 0; color:#47606D; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; } .ds-detail dl { display:grid; grid-template-columns:1fr 1fr; gap:11px 14px; margin:15px 0 0; } .ds-detail dt { color:#47606D; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; } .ds-detail dd { margin:2px 0 0; font-size:17px; font-weight:700; } .ds-detail small { color:#47606D; font-size:11px; font-weight:500; } .ds-breakdown { margin:13px 0 0; color:#1B3746; font-size:12px; line-height:1.55; }"
     },
     {
-      "name": "Plate Caption",
-      "kind": "custom",
-      "description": "Report identity, scale, and source set below the map plate.",
-      "html": "<p class=\"ds-caption\"><span class=\"ds-caption-title\">Analisis Spasial Kepadatan Penduduk dan Aksesibilitas Fasilitas Kesehatan di Kota Semarang</span><span>16 kecamatan</span><span>Sumber: BPS, OSM</span></p>",
-      "css": ".ds-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 14px; padding:8px 5px 3px; color:#5A606D; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12px; line-height:1.4; } .ds-caption span { display:inline-flex; align-items:center; gap:6px; } .ds-caption span::before { content:\"\"; width:4px; height:4px; background:#0F766E; flex:none; } .ds-caption-title { flex-basis:100%; color:#2B3243; font-size:12.5px; } .ds-caption span:not(.ds-caption-title) { font-size:11px; letter-spacing:.06em; text-transform:uppercase; }"
+      "name": "Data Tab",
+      "kind": "button",
+      "refersTo": "data-tab",
+      "description": "Square bordered tab for the data console; active state fills ink with yellow text.",
+      "html": "<div class=\"ds-data-tabs\" role=\"tablist\"><button type=\"button\" class=\"ds-data-tab is-active\" role=\"tab\" aria-selected=\"true\">Prioritas</button><button type=\"button\" class=\"ds-data-tab\" role=\"tab\" aria-selected=\"false\">Tabel</button></div>",
+      "css": ".ds-data-tabs { display:flex; flex-wrap:wrap; gap:6px; } .ds-data-tab { min-height:42px; padding:0 15px; border:1.5px solid #0B1F2A; border-radius:0; background:#FFFFFF; color:#0B1F2A; font-family:\"Public Sans\",sans-serif; font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; cursor:pointer; transition:background .15s ease,color .15s ease; } .ds-data-tab:hover { background:#FFC53D; } .ds-data-tab.is-active { background:#0B1F2A; color:#FFC53D; } .ds-data-tab:focus-visible { outline:2px solid #087064; outline-offset:3px; }"
     },
     {
-      "name": "Map Annotation",
-      "kind": "custom",
-      "description": "The initial field note naming the highest-density district on the map plate.",
-      "html": "<div class=\"ds-note-float\"><p class=\"ds-note-label\">Kepadatan tertinggi</p><p><b>Semarang Timur</b> · 11.894 jiwa/km²<br><span>Rasio faskes 1,35 per 10.000</span></p></div>",
-      "css": ".ds-note-float { width:max-content; max-width:252px; padding:10px 12px; background:#F1F3F6; color:#2B3243; box-shadow:0 10px 26px rgba(15,23,42,.15); font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12px; line-height:1.5; } .ds-note-label { display:flex; align-items:center; gap:6px; margin:0; color:#0F766E; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; } .ds-note-label::before { content:\"\"; width:5px; height:5px; background:#0F766E; flex:none; } .ds-note-float p + p { margin-top:3px; } .ds-note-float b { font-weight:600; color:#0F172A; } .ds-note-float span { color:#5A606D; }"
+      "name": "Priority Bar Row",
+      "kind": "button",
+      "description": "Ranked facility-need button with a two-segment data bar and tabular value.",
+      "html": "<button type=\"button\" class=\"ds-priority\"><span class=\"ds-rank\">1</span><span class=\"ds-name\">Tembalang</span><span class=\"ds-track\"><span class=\"ds-bar\"><i style=\"width:33%\"></i><i style=\"width:67%\"></i></span></span><span class=\"ds-val\">18</span></button>",
+      "css": ".ds-priority { display:grid; grid-template-columns:34px minmax(130px,190px) minmax(0,1fr) 48px; align-items:center; gap:12px; width:100%; min-height:46px; padding:6px 0; background:transparent; border:0; text-align:left; cursor:pointer; font-family:\"Public Sans\",sans-serif; } .ds-rank { color:#C23825; font-size:12px; font-weight:700; } .ds-rank::before { content:\"\"; display:inline-block; width:5px; height:5px; margin-right:6px; background:#C23825; } .ds-name { color:#0B1F2A; font-size:13px; font-weight:700; } .ds-track { display:block; height:16px; background:rgba(11,31,42,.09); } .ds-bar { display:flex; height:100%; width:78%; } .ds-bar i { display:block; height:100%; } .ds-bar i:first-child { background:#1F7AD6; } .ds-bar i:last-child { background:#087064; } .ds-val { font-family:\"Archivo Black\",sans-serif; font-size:20px; text-align:right; color:#0B1F2A; } .ds-priority:hover .ds-name { color:#087064; } .ds-priority:focus-visible { outline:2px solid #087064; outline-offset:3px; }"
     },
     {
-      "name": "Data Table Header",
+      "name": "Field Finding",
       "kind": "custom",
-      "refersTo": "table-header",
-      "description": "Drafting-label table header with functional ink rules and sort marks.",
-      "html": "<table class=\"ds-table\"><thead><tr><th>Kecamatan</th><th>Penduduk</th><th aria-sort=\"descending\">Kepadatan <span class=\"ds-sort\"></span></th></tr></thead><tbody><tr><td>Semarang Timur</td><td>66.482</td><td>11.894</td></tr></tbody></table>",
-      "css": ".ds-table { width:100%; border-collapse:collapse; font-family:\"Barlow Semi Condensed\",sans-serif; font-size:12.5px; color:#2B3243; } .ds-table th { padding:0 10px; border-bottom:1px solid #0F172A; color:#5A606D; font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-align:right; } .ds-table th:first-child, .ds-table td:first-child { text-align:left; padding-left:0; } .ds-table td { height:47px; padding:0 10px; text-align:right; font-variant-numeric:tabular-nums; } .ds-table tbody tr:nth-child(even) { background:rgba(15,23,42,.025); } .ds-sort { display:inline-block; width:7px; height:10px; background:linear-gradient(#0F172A,#0F172A) top/100% 4px no-repeat,linear-gradient(#0F172A,#0F172A) bottom/100% 4px no-repeat; clip-path:polygon(50% 0,100% 35%,50% 70%,0 35%); }"
+      "description": "Large Archivo Black finding figure beside a short heading, data line, and map action.",
+      "html": "<article class=\"ds-finding\"><p class=\"ds-fig\">7<span>×</span></p><div><h3>Selisih kepadatan tujuh kali lipat.</h3><p>Semarang Timur 11.894 · Tugu 1.640 jiwa/km².</p><button type=\"button\" class=\"ds-link\">Lihat di peta</button></div></article>",
+      "css": ".ds-finding { display:flex; flex-direction:column; align-items:flex-start; font-family:\"Public Sans\",sans-serif; color:#0B1F2A; } .ds-fig { margin:0; font-family:\"Archivo Black\",sans-serif; font-size:72px; line-height:.84; letter-spacing:-.03em; font-variant-numeric:tabular-nums; } .ds-fig span { font-size:.42em; color:#C23825; margin-left:2px; } .ds-finding h3 { margin:14px 0 0; max-width:22ch; font-size:19px; line-height:1.28; } .ds-finding p:not(.ds-fig) { margin:7px 0 0; max-width:32ch; color:#47606D; font-size:13.5px; line-height:1.55; } .ds-link { display:inline-flex; align-items:center; gap:8px; min-height:40px; margin-top:10px; padding:0; border:0; background:transparent; color:#087064; font:700 11px \"Public Sans\",sans-serif; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; } .ds-link::after { content:\"\"; width:7px; height:7px; border-top:2px solid currentColor; border-right:2px solid currentColor; transform:rotate(45deg); } .ds-link:hover { color:#C23825; } .ds-link:focus-visible { outline:2px solid #087064; outline-offset:3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Survey Sheet",
-    "overview": "This is a report read the way a surveyor reads a working sheet: the evidence and the annotation live on the same field. The page does not put content into cards or panels. It uses one continuous paper ground, a single map neatline, and a grid that appears only where something is measured or plotted. The reader should feel that the analysis is laid out to be checked, not presented to be admired.\n\nThe visual voice comes from the tools of the work itself: survey paper, registration marks, field notes, and a map key rather than a dashboard. Clinical clarity is the goal; warmth is not sought. The one signal colour marks the finding that matters, the selected district, and the priority rows. Everything else is ink, paper, and data colour.\n\nHealthcare identity is carried by the evidence, not by decoration: a medical-cross map pin for the brand, cross markers for hospitals, and copy that names facilities and care directly. It never becomes a red-cross poster; the page still reads as a spatial report.\n\nThe type system carries the same division. Barlow Condensed sets the frame — masthead, section openers, large figures, map labels — with the compressed authority of a plate label. Literata carries the reading column at a measured width. The contrast between drafting label and reading face is the identity.",
+    "northStar": "Peta Rambu Kota",
+    "overview": "This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a full-bleed Leaflet map, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.\\n\\nThe world is built from public-signage logic rather than a survey sheet or dashboard: ink navy (#0B1F2A) and deep asphalt (#07161F) hold the frame and dark signs, pale fog paper (#F6F8F4) and mint pavement (#EDF2EC) carry the light ground, route teal and data sky carry health data, wayfinding yellow (#FFC53D) marks action and focus, and coral (#C23825) is reserved for priority. Archivo Black gives headlines and figures the compressed, heavy confidence of sign lettering; Public Sans keeps directions, captions, controls, and prose plain and readable. Everything is square, flat, and direct.",
     "keyCharacteristics": [
-      "Cool clinical-paper ground with navy ink and one teal signal.",
-      "Sharp corners; no card shells; no decorative hairlines.",
-      "Condensed drafting labels around a calm Literata reading column.",
-      "Data colour reserved for data: sky for facilities and coverage, teal shades for density.",
-      "A dark field-note moment for the human-scale estimate.",
-      "Floating map furniture only, with offset shadows."
+      "Full-bleed map as the first viewport, with the thesis posted as a navy signboard.",
+      "Ink navy and fog paper grounds; teal and sky carry data, yellow directs action, coral marks priority.",
+      "Archivo Black headlines and figures paired with Public Sans reading and control text.",
+      "Sharp 0px corners, flat in-flow sections, and offset shadows only on floating map furniture.",
+      "Mobile keeps the map tall and clears it by collapsing the legend to a single \"Legenda\" chip."
     ],
     "rules": [
       {
-        "name": "The One Signal Rule",
-        "body": "Teal marks a finding, a selection, or a priority. It never fills a section, a card, or a decorative shape. If everything is highlighted, nothing is.",
+        "name": "The Map-First Rule",
+        "body": "The map is the lead evidence and occupies the first viewport; never shrink it into a card beside long copy or push it below a separate introductory block on desktop.",
+        "section": "layout"
+      },
+      {
+        "name": "The Wayfinding Colour Rule",
+        "body": "Yellow is reserved for action, active indicator, focus on dark grounds, and the estimate highlight. Coral is reserved for priority and status. Teal and sky belong to data.",
         "section": "colors"
       },
       {
-        "name": "The No Enclosure Rule",
-        "body": "Cards are not the unit of layout. Content sits directly on the paper; a border is allowed only around the map plate, on the table's header/footer rules, and on the chart's axes.",
-        "section": "colors"
+        "name": "The Flat Ground Rule",
+        "body": "In-flow sections sit flat on paper or mint pavement. Depth appears only on furniture floating over the map or on the briefing sign.",
+        "section": "elevation"
       },
       {
-        "name": "The Drafting Label Rule",
-        "body": "Barlow Condensed belongs to the frame and to figures, never to running prose. A paragraph set in the display face is a poster, not a report.",
+        "name": "The Sign Headline Rule",
+        "body": "Archivo Black belongs to headlines, figures, and the brand only. Never set paragraphs or control labels in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Directions Rule",
+        "body": "Public Sans carries every functional label, paragraph, table cell, chart tick, and map label. Keep functional UI text at 11px or larger and hold contrast at WCAG AA.",
         "section": "typography"
       },
       {
         "name": "The Reading Measure Rule",
-        "body": "Literata body copy stays between 46 and 68 characters per line. If a column grows wider, the text is split or the padding increases; the measure never grows to fill the grid.",
+        "body": "Prose columns stay between 46 and 68 characters; tables and charts may use the full data width instead.",
         "section": "typography"
       },
       {
-        "name": "The Floating Paper Rule",
-        "body": "If it lies on the page, it is flat. If it floats over the map, it gets one offset shadow and a sharp edge. No in-flow section ever receives a shadow.",
+        "name": "The Sign-Only Shadow Rule",
+        "body": "If it lies in the page flow, it is flat. Only signage or controls floating over the map or chart receive a shadow, and that shadow always carries a downward offset and soft blur.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "keep the clinical-paper ground and navy ink as the default surface; use the dark navy field only for the estimate and footer.",
-      "set display and labels in Barlow Condensed/Semi Condensed and prose in Literata.",
-      "reserve teal for the finding, selection, priority, and primary action; let sky and sky-deep carry data.",
-      "carry healthcare identity through the cross pin, hospital cross markers, and clinical copy; keep every marker in the ink/paper palette.",
-      "use space and tonal grounds to separate sections; use 1px rules only for the map neatline, table header/footer, and chart axes.",
-      "keep the map plate mounted with its 5px mat and neatline; keep the legend and detail as floating paper.",
-      "preserve tabular numerals, keyboard selection, focus rings, and reduced-motion behavior."
+      "Lead with the full-bleed map and keep the briefing sign, indicator rail, key, and detail sign as floating wayfinding furniture.",
+      "Keep Archivo Black for display, headlines, and figures and Public Sans for every reading, control, caption, and chart label at 11px or larger.",
+      "Keep 0px corners and flat in-flow sections; reserve downward-offset soft shadows for map furniture, signs, and tooltips.",
+      "Reserve yellow for primary action, active indicator, focus on dark grounds, and the estimate highlight; reserve coral for priority and status; let teal and sky carry data.",
+      "Keep the map tall on phones, start the legend collapsed there, and preserve the 2×2 mobile data tabs.",
+      "Preserve tabular numerals, WCAG AA contrast, keyboard access to districts, tabs, and sort buttons, reduced motion, and truthful numbers, limitations, and downloads."
     ],
     "donts": [
-      "return to the old warm cream/rust/sage editorial palette, Newsreader/IBM Plex, italic wordmark, or broadsheet hairline rows.",
-      "wrap sections, findings, or the method in cards, or add rounded corners to any container.",
-      "use teal as a decorative fill, gradient, or glow; no gradient text or glass blur.",
-      "add kickers or eyebrows above headings; the heading carries its own weight.",
-      "use shadows on in-flow sections, only on furniture floating over the map.",
-      "let body copy run in the display face or exceed 68 characters.",
-      "use Unicode arrows or glyphs as icons; arrows are drawn with CSS borders or SVG."
+      "Return to the old Clinical Trust survey-sheet world: no #0F766E/#0284C7/#F8FAFC slate-clinical palette, no Barlow Condensed/Literata, no map neatline, paper mat, plate caption, or field-note annotation.",
+      "Shrink the map into a small card beside long copy or add a separate introductory hero above it on desktop.",
+      "Add rounded corners, pill buttons, dashboard card grids, gradients, gradient text, glass blur, or decorative hairlines.",
+      "Use yellow or coral for body copy or large decorative fills, or add kickers or eyebrows above headings.",
+      "Use Unicode glyphs or emoji as icons; arrows, chevrons, and markers are CSS borders or authored SVG.",
+      "Set paragraphs in Archivo Black, drop functional labels below 11px, or fabricate, round away, or hide data and method limits."
     ]
   }
 }

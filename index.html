@@ -8,7 +8,7 @@
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F8FAFC">
+<meta name="theme-color" content="#F6F8F4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Semarang Sehat">
 <meta property="og:title" content="Kepadatan Penduduk &amp; Akses Faskes — Kota Semarang">
@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow+Semi+Condensed:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -40,11 +40,9 @@
       <span class="brand-name">Semarang <em>Sehat</em></span>
     </a>
     <nav class="nav-desk" aria-label="Navigasi utama">
-      <a href="#peta" data-nav="peta">Peta</a>
+      <a href="#peta" data-nav="peta" aria-current="location">Peta</a>
       <a href="#temuan" data-nav="temuan">Temuan</a>
-      <a href="#kesenjangan" data-nav="kesenjangan">Kesenjangan</a>
-      <a href="#perbandingan" data-nav="perbandingan">Perbandingan</a>
-      <a href="#wilayah" data-nav="wilayah">Wilayah</a>
+      <a href="#data" data-nav="data">Data</a>
       <a href="#metode" data-nav="metode">Metode</a>
     </nav>
     <details class="mobile-menu">
@@ -52,9 +50,7 @@
       <nav aria-label="Navigasi utama, seluler">
         <a href="#peta">Peta</a>
         <a href="#temuan">Temuan</a>
-        <a href="#kesenjangan">Kesenjangan</a>
-        <a href="#perbandingan">Perbandingan</a>
-        <a href="#wilayah">Wilayah</a>
+        <a href="#data">Data</a>
         <a href="#metode">Metode</a>
       </nav>
     </details>
@@ -62,140 +58,120 @@
 </header>
 
 <main>
-  <section class="hero" id="peta">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1>Kepadatan tinggi, layanan yang belum merata.</h1>
-        <p class="lead">Peta interaktif ini membandingkan kepadatan penduduk dengan jangkauan fasilitas kesehatan di 16 kecamatan Kota Semarang. Akses menentukan seberapa cepat warga mendapat penanganan medis, terutama pada kondisi darurat.</p>
-        <dl class="hero-stats">
-          <div>
-            <dt>Penduduk</dt>
-            <dd>1,72 <span class="unit">juta</span></dd>
-          </div>
-          <div>
-            <dt>Fasilitas kesehatan</dt>
-            <dd>259</dd>
-          </div>
-          <div>
-            <dt>Wilayah dalam radius 1 km</dt>
-            <dd>60<span class="unit">%</span></dd>
-          </div>
-        </dl>
-        <div class="hero-actions">
-          <a class="btn" href="#temuan">Baca temuan</a>
-          <a class="link-arrow" href="#metode">Metode &amp; data</a>
+  <section class="hero" id="peta" aria-labelledby="hero-title">
+    <div class="hero-brief">
+      <h1 id="hero-title">Kepadatan tinggi, layanan belum merata.</h1>
+      <p class="lead">16 kecamatan, 259 fasilitas kesehatan. Peta ini menunjukkan di mana kepadatan penduduk tidak diikuti akses layanan.</p>
+      <dl class="hero-stats">
+        <div>
+          <dt>Penduduk</dt>
+          <dd>1,72 <span class="unit">juta</span></dd>
         </div>
+        <div>
+          <dt>Fasilitas</dt>
+          <dd>259</dd>
+        </div>
+        <div>
+          <dt>Wilayah 1 km</dt>
+          <dd>60<span class="unit">%</span></dd>
+        </div>
+      </dl>
+      <div class="hero-actions">
+        <a class="btn" href="#temuan">Baca temuan</a>
+        <a class="link-arrow" href="#metode">Metode &amp; data</a>
       </div>
+    </div>
 
-      <div class="map-frame is-loading" id="map-frame">
-        <div class="map-toolbar">
-          <p class="plate-label">Peta 1</p>
-          <div class="metric-tabs" role="group" aria-label="Pilih indikator peta">
-            <button type="button" class="metric-tab is-active" data-metric="density" aria-pressed="true">Kepadatan</button>
-            <button type="button" class="metric-tab" data-metric="per10k" aria-pressed="false">Faskes / 10.000</button>
-            <button type="button" class="metric-tab" data-metric="coverage" aria-pressed="false">Cakupan 1 km</button>
-          </div>
-          <p class="map-hint">Pilih wilayah untuk detail</p>
+    <div class="map-frame is-loading" id="map-frame">
+      <div class="map-toolbar">
+        <div class="metric-tabs" role="group" aria-label="Pilih indikator peta">
+          <button type="button" class="metric-tab is-active" data-metric="density" aria-pressed="true">Kepadatan</button>
+          <button type="button" class="metric-tab" data-metric="per10k" aria-pressed="false">Faskes / 10.000</button>
+          <button type="button" class="metric-tab" data-metric="coverage" aria-pressed="false">Cakupan 1 km</button>
         </div>
-        <div class="map-canvas">
-          <div id="map" role="region" aria-label="Peta interaktif kepadatan penduduk dan fasilitas kesehatan Kota Semarang"></div>
-          <div class="map-annotation" role="note">
-            <p class="map-annotation-label">Kepadatan tertinggi</p>
-            <p><b>Semarang Timur</b> · 11.894 jiwa/km²<br><span>Rasio faskes 1,35 per 10.000</span></p>
-          </div>
-          <p class="map-touch-hint" aria-hidden="true">Ketuk wilayah untuk detail</p>
-          <noscript><p class="map-noscript">Peta interaktif memerlukan JavaScript. Seluruh angka tersedia di bagian <a href="#wilayah">Wilayah</a> dan pada unduhan data.</p></noscript>
-          <div class="map-legend" id="map-legend">
-            <div class="legend-head">
-              <p class="legend-title" id="legend-title">Kepadatan penduduk</p>
-              <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" aria-controls="legend-body" aria-label="Sembunyikan legenda peta">
-                <span class="legend-toggle-text">Sembunyikan</span>
-                <span class="legend-toggle-icon" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="legend-body" id="legend-body">
-              <div class="legend-ramp" id="legend-ramp" aria-hidden="true"></div>
-              <div class="legend-scale"><span id="legend-min">1.640</span><span id="legend-max">11.894</span></div>
-              <p class="legend-note" id="legend-note">jiwa/km² · makin gelap, makin tinggi</p>
-              <div class="legend-layers">
-                <p class="legend-group-label">Fasilitas kesehatan</p>
-                <label class="check"><input type="checkbox" id="toggle-rs" checked><span>Rumah sakit</span></label>
-                <label class="check"><input type="checkbox" id="toggle-klinik" checked><span>Klinik</span></label>
-                <label class="check"><input type="checkbox" id="toggle-dokter" checked><span>Praktik dokter</span></label>
-                <p class="legend-group-label">Layer peta</p>
-                <label class="check"><input type="checkbox" id="toggle-cakupan"><span>Buffer 1 km</span></label>
-                <label class="check"><input type="checkbox" id="toggle-label" checked aria-label="Tampilkan nama kecamatan"><span>Nama</span></label>
-              </div>
-            </div>
-          </div>
-          <aside class="map-detail" id="map-detail" hidden aria-labelledby="detail-name" aria-live="polite">
-            <button type="button" class="detail-close" id="detail-close" aria-label="Tutup detail kecamatan">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p class="map-hint">Klik wilayah untuk detail</p>
+      </div>
+      <div class="map-canvas">
+        <div id="map" role="region" aria-label="Peta interaktif kepadatan penduduk dan fasilitas kesehatan Kota Semarang"></div>
+        <p class="map-touch-hint" aria-hidden="true">Ketuk wilayah</p>
+        <noscript><p class="map-noscript">Peta interaktif memerlukan JavaScript. Seluruh angka tersedia di bagian <a href="#data">Data</a> dan pada unduhan data.</p></noscript>
+        <div class="map-legend" id="map-legend">
+          <div class="legend-head">
+            <p class="legend-title" id="legend-title">Kepadatan penduduk</p>
+            <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="true" aria-controls="legend-body" aria-label="Sembunyikan legenda peta">
+              <span class="legend-toggle-text">Sembunyikan</span>
+              <span class="legend-toggle-icon" aria-hidden="true"></span>
             </button>
-            <h2 class="detail-name" id="detail-name"></h2>
-            <p class="detail-flag" id="detail-flag" hidden>Perlu perhatian</p>
-            <p class="detail-class" id="detail-class"></p>
-            <dl class="detail-stats">
-              <div><dt>Kepadatan</dt><dd><span id="d-density"></span><small>jiwa/km²</small></dd></div>
-              <div><dt>Penduduk</dt><dd id="d-pop"></dd></div>
-              <div><dt>Fasilitas</dt><dd id="d-faskes"></dd></div>
-              <div><dt>per 10.000</dt><dd id="d-ratio"></dd></div>
-              <div><dt>Cakupan 1 km</dt><dd id="d-cov"></dd></div>
-              <div><dt>Rumah sakit</dt><dd id="d-rs"></dd></div>
-              <div><dt>Butuh faskes</dt><dd><span id="d-need"></span><small>unit</small></dd></div>
-              <div><dt>Prioritas</dt><dd id="d-rank"></dd></div>
-            </dl>
-            <p class="detail-breakdown" id="detail-breakdown"></p>
-            <p class="detail-note" id="detail-note"></p>
-          </aside>
-          <p class="map-error" id="map-error" hidden>Data peta gagal dimuat. Seluruh angka tetap tersedia di bagian <a href="#wilayah">Wilayah</a>.</p>
+          </div>
+          <div class="legend-body" id="legend-body">
+            <div class="legend-ramp" id="legend-ramp" aria-hidden="true"></div>
+            <div class="legend-scale"><span id="legend-min">1.640</span><span id="legend-max">11.894</span></div>
+            <p class="legend-note" id="legend-note">jiwa/km² · makin gelap, makin tinggi</p>
+            <div class="legend-layers">
+              <p class="legend-group-label">Fasilitas</p>
+              <label class="check"><input type="checkbox" id="toggle-rs" checked><span>Rumah sakit</span></label>
+              <label class="check"><input type="checkbox" id="toggle-klinik" checked><span>Klinik</span></label>
+              <label class="check"><input type="checkbox" id="toggle-dokter" checked><span>Praktik dokter</span></label>
+              <p class="legend-group-label">Layer</p>
+              <label class="check"><input type="checkbox" id="toggle-cakupan"><span>Buffer 1 km</span></label>
+              <label class="check"><input type="checkbox" id="toggle-label" checked aria-label="Tampilkan nama kecamatan"><span>Nama</span></label>
+            </div>
+          </div>
         </div>
-        <p class="plate-caption">
-          <span class="plate-title">Analisis Spasial Kepadatan Penduduk dan Aksesibilitas Fasilitas Kesehatan di Kota Semarang</span>
-          <span>16 kecamatan</span>
-          <span>Sumber: BPS, OSM</span>
-        </p>
+        <aside class="map-detail" id="map-detail" hidden aria-labelledby="detail-name" aria-live="polite">
+          <button type="button" class="detail-close" id="detail-close" aria-label="Tutup detail kecamatan">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <h2 class="detail-name" id="detail-name"></h2>
+          <p class="detail-flag" id="detail-flag" hidden>Perlu perhatian</p>
+          <p class="detail-class" id="detail-class"></p>
+          <dl class="detail-stats">
+            <div><dt>Kepadatan</dt><dd><span id="d-density"></span><small>jiwa/km²</small></dd></div>
+            <div><dt>Penduduk</dt><dd id="d-pop"></dd></div>
+            <div><dt>Fasilitas</dt><dd id="d-faskes"></dd></div>
+            <div><dt>per 10.000</dt><dd id="d-ratio"></dd></div>
+            <div><dt>Cakupan 1 km</dt><dd id="d-cov"></dd></div>
+            <div><dt>Rumah sakit</dt><dd id="d-rs"></dd></div>
+            <div><dt>Butuh faskes</dt><dd><span id="d-need"></span><small>unit</small></dd></div>
+            <div><dt>Prioritas</dt><dd id="d-rank"></dd></div>
+          </dl>
+          <p class="detail-breakdown" id="detail-breakdown"></p>
+          <p class="detail-note" id="detail-note"></p>
+        </aside>
+        <p class="map-error" id="map-error" hidden>Data peta gagal dimuat. Seluruh angka tetap tersedia di bagian <a href="#data">Data</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="temuan">
+  <section class="section findings" id="temuan">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>Layanan memusat, penduduk menyebar.</h2>
-        </div>
-        <p class="sec-intro">Fasilitas kesehatan menumpuk di pusat kota. Sementara itu, kecamatan berpenduduk besar di timur dan selatan tidak selalu memiliki fasilitas sebanding dengan jumlah warganya.</p>
-      </div>
-
+      <h2 class="section-title">Layanan memusat, penduduk menyebar.</h2>
       <ol class="finding-list">
         <li class="finding">
           <p class="finding-num">7<span>×</span></p>
           <div class="finding-body">
-            <h3>Selisih kepadatan tujuh kali lipat, tetapi kepadatan bukan ukuran tunggal layanan.</h3>
-            <p>Semarang Timur mencapai 11.894 jiwa/km²; Tugu 1.640 jiwa/km². Kepadatan menunjukkan berapa banyak warga yang harus dilayani di ruang yang sama, sementara akses bergantung pada sebaran fasilitas kesehatan.</p>
+            <h3>Selisih kepadatan tujuh kali lipat.</h3>
+            <p>Semarang Timur 11.894 · Tugu 1.640 jiwa/km².</p>
+            <button type="button" class="text-link" data-focus="Semarang Timur">Lihat di peta</button>
           </div>
-          <button type="button" class="text-link" data-focus="Semarang Timur">Lihat di peta</button>
         </li>
         <li class="finding">
           <p class="finding-num">0,83</p>
           <div class="finding-body">
-            <h3>Fasilitas per 10.000 penduduk di Mijen, terendah di kota.</h3>
-            <p>Rata-rata kota 1,50. Rasio ini menghitung klinik, rumah sakit, dan praktik dokter tanpa membedakan kapasitas layanannya.</p>
+            <h3>Faskes per 10.000 terendah.</h3>
+            <p>Mijen 0,83 · rata-rata kota 1,50.</p>
+            <button type="button" class="text-link" data-focus="Mijen">Lihat di peta</button>
           </div>
-          <button type="button" class="text-link" data-focus="Mijen">Lihat di peta</button>
         </li>
         <li class="finding">
           <p class="finding-num">54<span>%</span></p>
           <div class="finding-body">
-            <h3>Wilayah Tembalang dalam radius 1 km fasilitas kesehatan.</h3>
-            <p>Kecamatan dengan penduduk terbanyak, 204.865 jiwa, memiliki 23 fasilitas terpetakan. Radius 1 km menutup sebagian besar pusat kecamatan, tetapi menyisakan wilayah selatan dan barat. Prioritas 1 — estimasi 18 fasilitas tambahan.</p>
+            <h3>Cakupan 1 km Tembalang.</h3>
+            <p>54% wilayah · 23 fasilitas · prioritas 1.</p>
+            <button type="button" class="text-link" data-focus="Tembalang">Lihat di peta</button>
           </div>
-          <button type="button" class="text-link" data-focus="Tembalang">Lihat di peta</button>
         </li>
       </ol>
-
-      <p class="section-note">Kepadatan = penduduk ÷ luas kecamatan. Rasio faskes = jumlah fasilitas per 10.000 penduduk. Cakupan 1 km = luas irisan buffer 1 km dengan batas kecamatan. <a href="#metode">Baca metode</a>.</p>
     </div>
   </section>
 
@@ -206,7 +182,7 @@
           <span class="moment-number">±<span id="count-value">500</span> ribu</span>
           <span class="moment-sentence">warga tinggal lebih dari 1 km dari fasilitas kesehatan terdekat.</span>
         </h2>
-        <p class="moment-note">Setara 29% penduduk kota. Angka ini dihitung dari proporsi luas kecamatan di luar buffer 1 km, dengan asumsi penduduk tersebar merata. Ini estimasi, bukan hasil survei rumah tangga. Satu kilometer garis lurus kurang lebih 12 menit berjalan kaki. <a href="#metode">Lihat metodenya</a>.</p>
+        <p class="moment-note">Estimasi 29% penduduk kota. <a href="#metode">Lihat metode</a>.</p>
       </div>
       <div class="dot-wrap">
         <div class="dot-grid" id="dot-grid" aria-hidden="true"></div>
@@ -215,167 +191,152 @@
     </div>
   </section>
 
-  <section class="section" id="kesenjangan">
+  <section class="section data-section" id="data">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>Kesenjangan punya dua wajah.</h2>
-        </div>
-        <p class="sec-intro">Tidak ada satu pun kecamatan yang padat sekaligus tak terlayani. Kesenjangan di Kota Semarang justru muncul dari dua arah: wilayah pinggiran yang jauh dari fasilitas kesehatan, dan wilayah padat yang fasilitasnya harus menanggung penduduk besar.</p>
+      <div class="data-head">
+        <h2 class="section-title">Data di balik peta.</h2>
+        <p class="sec-intro">Klik titik, bar, atau nama kecamatan untuk membukanya di peta.</p>
       </div>
-
-      <figure class="scatter-figure gap-figure">
-        <div class="figure-head">
-          <h3 class="figure-title"><span class="fig-no">Diagram 2</span>Kepadatan dan cakupan 1 km, 16 kecamatan</h3>
-          <ul class="chart-key" aria-label="Keterangan diagram">
-            <li><span class="key-dot key-dot--priority" aria-hidden="true"></span>Prioritas 1–4</li>
-            <li><span class="key-dot" aria-hidden="true"></span>Kecamatan lain</li>
-            <li><span class="key-size" aria-hidden="true"></span>Ukuran = penduduk</li>
-          </ul>
-        </div>
-        <div class="scatter gap-chart" id="gap-chart"></div>
-        <figcaption>Garis kelas mengikuti batas equal interval artikel: kepadatan 5.058 dan 8.476 jiwa/km²; cakupan 55,1% dan 77,6%. Sel kepadatan tinggi dengan cakupan rendah kosong: tidak ada kecamatan yang berada di sana. Pilih titik untuk membuka kecamatan di peta.</figcaption>
-      </figure>
-
-      <div class="gap-stories">
-        <article class="gap-story">
-          <p class="gap-story-no">01</p>
-          <h3>Masalah jangkauan: warga jauh dari fasilitas.</h3>
-          <p>Lima kecamatan pinggiran memiliki cakupan 1 km terendah. Wilayah yang tidak terlayani membuat perjalanan ke fasilitas kesehatan terdekat lebih panjang, sehingga penanganan kondisi darurat berisiko tertunda.</p>
-          <p class="gap-story-data">Mijen 32,7% · Tugu 51,2% · Ngaliyan 51,2% · Gunungpati 51,7% · Tembalang 54,3%</p>
-        </article>
-        <article class="gap-story">
-          <p class="gap-story-no">02</p>
-          <h3>Masalah beban: fasilitas ada, penduduk besar.</h3>
-          <p>Kecamatan padat di pusat, utara, dan timur kota memiliki fasilitas, tetapi rasionya di bawah rata-rata kota 1,50 per 10.000 penduduk. Fasilitas yang sama harus melayani lebih banyak warga.</p>
-          <p class="gap-story-data">Semarang Timur 1,35 · Pedurungan 1,31 · Semarang Utara 1,19</p>
-        </article>
+      <div class="data-tabs" role="tablist" aria-label="Tampilan data">
+        <button type="button" class="data-tab is-active" role="tab" id="tab-prioritas" aria-selected="true" aria-controls="panel-prioritas" tabindex="0" data-panel="panel-prioritas">Prioritas</button>
+        <button type="button" class="data-tab" role="tab" id="tab-gap" aria-selected="false" aria-controls="panel-gap" tabindex="-1" data-panel="panel-gap">Kepadatan–cakupan</button>
+        <button type="button" class="data-tab" role="tab" id="tab-ratio" aria-selected="false" aria-controls="panel-ratio" tabindex="-1" data-panel="panel-ratio">Kepadatan–rasio</button>
+        <button type="button" class="data-tab" role="tab" id="tab-table" aria-selected="false" aria-controls="panel-table" tabindex="-1" data-panel="panel-table">Tabel</button>
       </div>
-
-      <section class="gap-priority" aria-labelledby="prioritas-title">
-        <div class="figure-head">
-          <h3 class="figure-title" id="prioritas-title"><span class="fig-no">Diagram 3</span>Prioritas pembangunan faskes</h3>
-          <ul class="chart-key" aria-label="Keterangan bar prioritas">
-            <li><span class="key-block key-block--blueprint" aria-hidden="true"></span>Pendekatan spasial</li>
-            <li><span class="key-block key-block--sage" aria-hidden="true"></span>Pendekatan rasio</li>
-          </ul>
+      <div class="data-panels">
+        <div class="data-panel" role="tabpanel" id="panel-prioritas" aria-labelledby="tab-prioritas">
+          <figure class="data-figure">
+            <div class="figure-head">
+              <h3 class="figure-title">Prioritas pembangunan fasilitas</h3>
+              <ul class="chart-key" aria-label="Keterangan bar prioritas">
+                <li><span class="key-block key-block--sky" aria-hidden="true"></span>Pendekatan spasial</li>
+                <li><span class="key-block key-block--teal" aria-hidden="true"></span>Pendekatan rasio</li>
+              </ul>
+            </div>
+            <p class="figure-sub">Estimasi minimum; total kebutuhan kota 122 unit.</p>
+            <div class="priority-bars" id="priority-bars"></div>
+          </figure>
         </div>
-        <p class="gap-priority-intro">Estimasi kebutuhan fasilitas tambahan, urut prioritas. Panjang bar menunjukkan jumlah unit; dua warna menunjukkan kontribusi relatif pendekatan spasial dan rasio. Total kebutuhan kota 122 unit.</p>
-        <div class="priority-bars" id="priority-bars"></div>
-        <p class="gap-method">Metode: pola heksagonal ≈ 2,6 km² per fasilitas dengan radius layanan 1 km (N spasial), dan standar SNI 03-1733-2004 sebesar 5.000 jiwa per fasilitas (N rasio). Kebutuhan diambil dari nilai maksimum keduanya. Angka ini perkiraan minimum untuk radius 1 km, bukan kebutuhan mutlak.</p>
-      </section>
+        <div class="data-panel" role="tabpanel" id="panel-gap" aria-labelledby="tab-gap" hidden>
+          <figure class="data-figure">
+            <div class="figure-head">
+              <h3 class="figure-title">Kepadatan dan cakupan 1 km</h3>
+              <ul class="chart-key" aria-label="Keterangan diagram">
+                <li><span class="key-dot key-dot--priority" aria-hidden="true"></span>Prioritas 1–4</li>
+                <li><span class="key-dot" aria-hidden="true"></span>Kecamatan lain</li>
+                <li><span class="key-size" aria-hidden="true"></span>Ukuran = penduduk</li>
+              </ul>
+            </div>
+            <div class="scatter gap-chart" id="gap-chart"></div>
+            <figcaption>Garis putus-putus = batas kelas interval sama: kepadatan 5.058 / 8.476 jiwa/km², cakupan 55,1% / 77,6%. Sel padat–cakupan rendah kosong: tidak ada kecamatan di sana.</figcaption>
+          </figure>
+          <div class="gap-stories">
+            <article class="gap-story">
+              <h3>Jangkauan</h3>
+              <p class="gap-story-note">Cakupan 1 km terendah (% luas kecamatan).</p>
+              <p class="gap-story-data">Mijen 32,7% · Tugu 51,2% · Ngaliyan 51,2% · Gunungpati 51,7% · Tembalang 54,3%</p>
+            </article>
+            <article class="gap-story">
+              <h3>Beban</h3>
+              <p class="gap-story-note">Faskes per 10.000 penduduk di kecamatan padat.</p>
+              <p class="gap-story-data">Semarang Timur 1,35 · Pedurungan 1,31 · Semarang Utara 1,19</p>
+            </article>
+          </div>
+        </div>
+        <div class="data-panel" role="tabpanel" id="panel-ratio" aria-labelledby="tab-ratio" hidden>
+          <figure class="data-figure">
+            <div class="figure-head">
+              <h3 class="figure-title">Kepadatan dan rasio fasilitas</h3>
+              <ul class="chart-key" aria-label="Keterangan diagram">
+                <li><span class="key-dot key-dot--priority" aria-hidden="true"></span>Perlu perhatian</li>
+                <li><span class="key-dot" aria-hidden="true"></span>Kecamatan lain</li>
+                <li><span class="key-size" aria-hidden="true"></span>Ukuran = penduduk</li>
+              </ul>
+            </div>
+            <div class="scatter" id="scatter"></div>
+            <figcaption>Garis putus-putus = rata-rata kota: 4.521 jiwa/km² dan 1,50 faskes/10.000.</figcaption>
+          </figure>
+        </div>
+        <div class="data-panel" role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden>
+          <div class="table-meta">
+            <p class="priority-key"><span aria-hidden="true"></span>Perlu perhatian: padat, rasio faskes rendah</p>
+            <p class="table-unit-note">Kepadatan: jiwa/km² · Rasio: faskes/10.000 · Butuh: unit</p>
+            <p class="table-gesture">Geser tabel untuk kolom lain</p>
+          </div>
+          <div class="table-wrap">
+            <table id="stats-table">
+              <caption class="sr-only">Kepadatan penduduk, jumlah fasilitas kesehatan, rasio fasilitas, dan cakupan radius 1 km menurut kecamatan di Kota Semarang.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="th-name"><button type="button" class="sort-btn" data-sort="name" aria-label="Urutkan menurut nama kecamatan">Kecamatan<span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="pop" aria-label="Urutkan menurut jumlah penduduk">Penduduk<span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col" aria-sort="descending"><button type="button" class="sort-btn" data-sort="density" aria-label="Urutkan menurut kepadatan penduduk, jiwa per kilometer persegi">Kepadatan<span class="th-unit">jiwa/km²</span><span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="faskes" aria-label="Faskes — urutkan menurut jumlah fasilitas kesehatan"><abbr title="Fasilitas kesehatan">Faskes</abbr><span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="hospitals" aria-label="RS — urutkan menurut jumlah rumah sakit"><abbr title="Rumah sakit">RS</abbr><span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="per10k" aria-label="Urutkan menurut fasilitas per 10.000 penduduk">per 10.000<span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col" class="th-cov"><button type="button" class="sort-btn" data-sort="coverage" aria-label="Cakupan 1 km — urutkan menurut cakupan radius 1 kilometer">Cakupan 1 km<span class="sort-mark" aria-hidden="true"></span></button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="need" aria-label="Butuh — urutkan menurut estimasi kebutuhan fasilitas tambahan">Butuh<span class="th-unit">unit</span><span class="sort-mark" aria-hidden="true"></span></button></th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+              <tfoot id="table-foot"></tfoot>
+            </table>
+          </div>
+          <p class="section-note">Cakupan = luas wilayah, bukan jumlah penduduk terlayani. Satu fasilitas dapat melayani kecamatan sebelah.</p>
+          <p class="load-error" id="table-error" hidden>Data tabel gagal dimuat. Unduhan data tetap tersedia di bagian <a href="#metode">Metode</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="perbandingan">
+  <section class="section method-section" id="metode">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>Kepadatan tidak otomatis berarti akses.</h2>
-        </div>
-        <p class="sec-intro">Setiap titik adalah satu kecamatan. Sumbu mendatar menunjukkan kepadatan; sumbu tegak menunjukkan fasilitas per 10.000 penduduk. Lima kecamatan berada di kanan bawah: Semarang Timur, Semarang Utara, Pedurungan, Genuk, dan Tembalang. Penduduknya 728.697 jiwa, 42% dari kota.</p>
+      <div class="method-head">
+        <h2 class="section-title">Cara angka ini disusun.</h2>
+        <p class="sec-intro">Semua angka berasal dari dataset yang sama dengan analisis QGIS.</p>
       </div>
-
-      <figure class="scatter-figure">
-        <div class="figure-head">
-          <h3 class="figure-title"><span class="fig-no">Diagram 1</span>Kepadatan dan rasio fasilitas, 16 kecamatan</h3>
-          <ul class="chart-key" aria-label="Keterangan diagram">
-            <li><span class="key-dot key-dot--priority" aria-hidden="true"></span>Perlu perhatian</li>
-            <li><span class="key-dot" aria-hidden="true"></span>Kecamatan lain</li>
-            <li><span class="key-size" aria-hidden="true"></span>Ukuran = penduduk</li>
-          </ul>
+      <details class="method-details">
+        <summary><span>Definisi, sumber, batasan &amp; unduhan</span><span class="method-hint" aria-hidden="true">Buka detail</span></summary>
+        <div class="method-body">
+          <div class="method-grid">
+            <div>
+              <h3 class="subhead">Definisi</h3>
+              <dl class="defs">
+                <div><dt>Kepadatan penduduk</dt><dd>Jumlah penduduk dibagi luas kecamatan, dalam jiwa per km².</dd></div>
+                <div><dt>Rasio fasilitas</dt><dd>Jumlah titik fasilitas kesehatan dibagi penduduk, dikali 10.000.</dd></div>
+                <div><dt>Cakupan 1 km</dt><dd>Luas wilayah kecamatan yang berada dalam radius 1 km dari fasilitas kesehatan, dibagi luas kecamatan. Buffer dihitung dari jarak garis lurus.</dd></div>
+                <div><dt>Kelas kepadatan &amp; cakupan</dt><dd>Tiga kelas interval sama (Rendah, Sedang, Tinggi). Kepadatan: ≤5.058, 5.058–8.476, &gt;8.476 jiwa/km². Cakupan 1 km: ≤55,1%, 55,1–77,6%, &gt;77,6%.</dd></div>
+                <div><dt>Estimasi di luar cakupan</dt><dd>Penduduk dikali bagian luas yang tidak tercakup. Mengasumsikan penduduk tersebar merata di setiap kecamatan.</dd></div>
+                <div><dt>Kebutuhan faskes tambahan</dt><dd>Estimasi minimum fasilitas baru dari dua pendekatan. N spasial = pembulatan ke atas dari luas belum tercakup ÷ 2,6 (pola heksagonal, radius layanan 1 km). N rasio = pembulatan ke atas dari penduduk ÷ 5.000, dikurangi faskes eksisting (standar SNI 03-1733-2004; hasil negatif dibaca nol). Kebutuhan = nilai maksimum keduanya.</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3 class="subhead">Sumber &amp; batasan</h3>
+              <p>Batas kecamatan, jumlah penduduk, dan luas berasal dari dataset BPS Kota Semarang. Fasilitas kesehatan berasal dari <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>: 259 titik—216 klinik, 40 rumah sakit, dan 3 praktik dokter. Artikel menyebut empat jenis fasilitas termasuk puskesmas; dalam data OpenStreetMap, puskesmas tercatat sebagai klinik. Buffer, irisan, dan luas dihitung di <a href="https://qgis.org" target="_blank" rel="noopener">QGIS</a>.</p>
+              <ul class="limits">
+                <li>Kelengkapan OpenStreetMap tidak sama dengan registri resmi. Fasilitas yang belum terpetakan tidak ikut dihitung.</li>
+                <li>Radius 1 km adalah jarak garis lurus, bukan jarak tempuh atau waktu perjalanan.</li>
+                <li>Jumlah fasilitas tidak dibobot kapasitas; satu rumah sakit dan satu klinik dihitung sama.</li>
+                <li>Jenis fasilitas mengikuti tag OpenStreetMap. Sebagian titik yang tercatat sebagai klinik bisa berupa apotek atau layanan lain.</li>
+                <li>Kebutuhan fasilitas tambahan adalah perkiraan minimum untuk radius 1 km, bukan kebutuhan mutlak. Nilai maksimum dua pendekatan dipakai agar dimensi jangkauan dan beban sama-sama terbaca.</li>
+                <li>Estimasi 29% mengasumsikan penduduk tersebar merata dan bukan hasil survei rumah tangga. Satu kilometer garis lurus sekitar 12 menit berjalan kaki.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="downloads">
+            <div class="downloads-head">
+              <h3 class="subhead">Unduh data</h3>
+              <p>Data yang dipakai halaman ini tersedia untuk diperiksa ulang.</p>
+            </div>
+            <ul class="download-list">
+              <li><a href="data/kecamatan.geojson" download>Batas &amp; statistik kecamatan <span>GeoJSON</span></a></li>
+              <li><a href="data/faskes.geojson" download>Titik fasilitas kesehatan <span>GeoJSON</span></a></li>
+              <li><a href="data/cakupan.geojson" download>Buffer 1 km, dipotong batas kota <span>GeoJSON</span></a></li>
+              <li><a href="data/statistik-kecamatan.csv" download>Tabel statistik 16 kecamatan <span>CSV</span></a></li>
+            </ul>
+          </div>
         </div>
-        <div class="scatter" id="scatter"></div>
-        <figcaption>Garis putus-putus menandai rata-rata kota: 4.521 jiwa/km² dan 1,50 fasilitas per 10.000 penduduk. Pilih titik pada diagram untuk membuka kecamatan di peta.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section section-data" id="wilayah">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>16 kecamatan, satu per satu.</h2>
-        </div>
-        <p class="sec-intro">Urutkan tabel dengan menekan judul kolom. Nama kecamatan membuka lokasinya di peta. Tanda titik menandai lima kecamatan dengan kepadatan di atas rata-rata kota dan rasio fasilitas di bawah rata-rata. Kolom Butuh berisi estimasi kebutuhan fasilitas tambahan.</p>
-      </div>
-
-      <div class="table-meta">
-        <p class="table-label">Tabel 1</p>
-        <p class="priority-key"><span aria-hidden="true"></span>Perlu perhatian: padat, rasio faskes rendah</p>
-        <p class="table-unit-note">Kepadatan: jiwa/km² · Rasio: faskes/10.000 · Butuh: unit</p>
-        <p class="table-gesture">Geser tabel untuk kolom lain</p>
-      </div>
-
-      <div class="table-wrap">
-        <table id="stats-table">
-          <caption class="sr-only">Kepadatan penduduk, jumlah fasilitas kesehatan, rasio fasilitas, dan cakupan radius 1 km menurut kecamatan di Kota Semarang.</caption>
-          <thead>
-            <tr>
-              <th scope="col" class="th-name"><button type="button" class="sort-btn" data-sort="name" aria-label="Urutkan menurut nama kecamatan">Kecamatan<span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col"><button type="button" class="sort-btn" data-sort="pop" aria-label="Urutkan menurut jumlah penduduk">Penduduk<span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col" aria-sort="descending"><button type="button" class="sort-btn" data-sort="density" aria-label="Urutkan menurut kepadatan penduduk, jiwa per kilometer persegi">Kepadatan<span class="th-unit">jiwa/km²</span><span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col"><button type="button" class="sort-btn" data-sort="faskes" aria-label="Faskes — urutkan menurut jumlah fasilitas kesehatan"><abbr title="Fasilitas kesehatan">Faskes</abbr><span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col"><button type="button" class="sort-btn" data-sort="hospitals" aria-label="RS — urutkan menurut jumlah rumah sakit"><abbr title="Rumah sakit">RS</abbr><span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col"><button type="button" class="sort-btn" data-sort="per10k" aria-label="Urutkan menurut fasilitas per 10.000 penduduk">per 10.000<span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col" class="th-cov"><button type="button" class="sort-btn" data-sort="coverage" aria-label="Cakupan 1 km — urutkan menurut cakupan radius 1 kilometer">Cakupan 1 km<span class="sort-mark" aria-hidden="true"></span></button></th>
-              <th scope="col"><button type="button" class="sort-btn" data-sort="need" aria-label="Butuh — urutkan menurut estimasi kebutuhan fasilitas tambahan">Butuh<span class="th-unit">unit</span><span class="sort-mark" aria-hidden="true"></span></button></th>
-            </tr>
-          </thead>
-          <tbody id="table-body"></tbody>
-          <tfoot id="table-foot"></tfoot>
-        </table>
-      </div>
-      <p class="section-note">Cakupan mengukur luas wilayah, bukan jumlah penduduk yang terlayani. Satu fasilitas dapat melayani warga di kecamatan sebelah.</p>
-      <p class="load-error" id="table-error" hidden>Data tabel gagal dimuat. Unduhan data tetap tersedia di bagian <a href="#metode">Metode</a>.</p>
-    </div>
-  </section>
-
-  <section class="section" id="metode">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>Cara angka ini disusun.</h2>
-        </div>
-        <p class="sec-intro">Halaman ini merangkum laporan <em>Analisis Spasial Kepadatan Penduduk dan Aksesibilitas Fasilitas Kesehatan di Kota Semarang</em>. Semua angka berasal dari dataset yang sama dengan analisis QGIS.</p>
-      </div>
-
-      <div class="method-grid">
-        <div>
-          <h3 class="subhead">Definisi</h3>
-          <dl class="defs">
-            <div><dt>Kepadatan penduduk</dt><dd>Jumlah penduduk dibagi luas kecamatan, dalam jiwa per km².</dd></div>
-            <div><dt>Rasio fasilitas</dt><dd>Jumlah titik fasilitas kesehatan dibagi penduduk, dikali 10.000.</dd></div>
-            <div><dt>Cakupan 1 km</dt><dd>Luas wilayah kecamatan yang berada dalam radius 1 km dari fasilitas kesehatan, dibagi luas kecamatan. Buffer dihitung dari jarak garis lurus.</dd></div>
-            <div><dt>Estimasi di luar cakupan</dt><dd>Penduduk dikali bagian luas yang tidak tercakup. Mengasumsikan penduduk tersebar merata di setiap kecamatan.</dd></div>
-            <div><dt>Kebutuhan faskes tambahan</dt><dd>Estimasi minimum fasilitas baru dari dua pendekatan. N spasial = pembulatan ke atas dari luas belum tercakup ÷ 2,6 (pola heksagonal, radius layanan 1 km). N rasio = pembulatan ke atas dari penduduk ÷ 5.000, dikurangi faskes eksisting (standar SNI 03-1733-2004; hasil negatif dibaca nol). Kebutuhan = nilai maksimum keduanya.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h3 class="subhead">Sumber &amp; batasan</h3>
-          <p>Batas kecamatan, jumlah penduduk, dan luas berasal dari dataset BPS Kota Semarang. Fasilitas kesehatan berasal dari <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>: 259 titik—216 klinik, 40 rumah sakit, dan 3 praktik dokter. Artikel menyebut empat jenis fasilitas termasuk puskesmas; dalam data OpenStreetMap, puskesmas tercatat sebagai klinik. Buffer, irisan, dan luas dihitung di <a href="https://qgis.org" target="_blank" rel="noopener">QGIS</a>.</p>
-          <ul class="limits">
-            <li>Kelengkapan OpenStreetMap tidak sama dengan registri resmi. Fasilitas yang belum terpetakan tidak ikut dihitung.</li>
-            <li>Radius 1 km adalah jarak garis lurus, bukan jarak tempuh atau waktu perjalanan.</li>
-            <li>Jumlah fasilitas tidak dibobot kapasitas; satu rumah sakit dan satu klinik dihitung sama.</li>
-            <li>Jenis fasilitas mengikuti tag OpenStreetMap. Sebagian titik yang tercatat sebagai klinik bisa berupa apotek atau layanan lain.</li>
-            <li>Kebutuhan fasilitas tambahan adalah perkiraan minimum untuk radius 1 km, bukan kebutuhan mutlak. Nilai maksimum dua pendekatan dipakai agar dimensi jangkauan dan beban sama-sama terbaca.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="downloads">
-        <div class="downloads-head">
-          <h3 class="subhead">Unduh data</h3>
-          <p>Data yang dipakai halaman ini tersedia untuk diperiksa ulang.</p>
-        </div>
-        <ul class="download-list">
-          <li><a href="data/kecamatan.geojson" download>Batas &amp; statistik kecamatan <span>GeoJSON</span></a></li>
-          <li><a href="data/faskes.geojson" download>Titik fasilitas kesehatan <span>GeoJSON</span></a></li>
-          <li><a href="data/cakupan.geojson" download>Buffer 1 km, dipotong batas kota <span>GeoJSON</span></a></li>
-          <li><a href="data/statistik-kecamatan.csv" download>Tabel statistik 16 kecamatan <span>CSV</span></a></li>
-        </ul>
-      </div>
+      </details>
     </div>
   </section>
 </main>
@@ -396,9 +357,7 @@
       <nav class="foot-nav" aria-label="Navigasi kaki halaman">
         <a href="#peta">Peta</a>
         <a href="#temuan">Temuan</a>
-        <a href="#kesenjangan">Kesenjangan</a>
-        <a href="#perbandingan">Perbandingan</a>
-        <a href="#wilayah">Wilayah</a>
+        <a href="#data">Data</a>
         <a href="#metode">Metode</a>
       </nav>
     </div>
