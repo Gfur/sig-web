@@ -1,21 +1,22 @@
 /* ------------------------------------------------------------------ tokens */
 :root {
-  --ground: #e9ece4;
-  --ground-2: #f3f5ef;
-  --ground-3: #dfe4da;
-  --ink: #141a16;
-  --ink-2: #2f3a33;
-  --muted: #536056;
-  --muted-2: #5c675d;
-  --rule: #b8c2b8;
-  --signal: #a83a12;
-  --signal-2: #e2622e;
-  --sage: #1f5a49;
-  --blueprint: #3f6670;
-  --dark: #111814;
-  --dark-2: #1a2420;
-  --on-dark: #eef1e8;
-  --on-dark-muted: #a9b5a9;
+  /* Clinical Trust: every value below is a tint/shade of these four. */
+  --ground: #F8FAFC;
+  --ground-2: #F1F3F6;
+  --ground-3: #EAECEF;
+  --ink: #0F172A;
+  --ink-2: #2B3243;
+  --muted: #5A606D;
+  --muted-2: #636976;
+  --rule: #CED1D6;
+  --signal: #0F766E;
+  --signal-2: #3E908A;
+  --sage: #085380;
+  --blueprint: #0284C7;
+  --dark: #0F172A;
+  --dark-2: #1D2537;
+  --on-dark: #F8FAFC;
+  --on-dark-muted: #A6ABB2;
   --head: 64px;
   --wrap: 1320px;
   --pad: clamp(20px, 4vw, 60px);
@@ -219,7 +220,7 @@ em { font-style: italic; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 16px;
   min-height: 48px; padding: 0 20px;
-  background: var(--ink); color: var(--ground-2);
+  background: var(--signal); color: var(--ground-2);
   border: 0; border-radius: 0;
   font-family: var(--sans); font-size: 12.5px; font-weight: 600;
   letter-spacing: .09em; text-transform: uppercase;
@@ -316,7 +317,7 @@ em { font-style: italic; }
   width: max-content; max-width: 252px;
   padding: 10px 12px;
   background: var(--ground-2);
-  box-shadow: 0 10px 26px rgba(20, 26, 22, .15);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .15);
   font-family: var(--sans); font-size: 12px; line-height: 1.5;
   color: var(--ink-2);
 }
@@ -337,7 +338,7 @@ em { font-style: italic; }
   background: var(--ground-2);
   font-family: var(--sans); font-size: 11px; font-weight: 500;
   letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-  box-shadow: 0 6px 16px rgba(20, 26, 22, .12);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .12);
   pointer-events: none;
 }
 .map-noscript, .map-error {
@@ -345,7 +346,7 @@ em { font-style: italic; }
   background: var(--ground-2);
   padding: 13px 15px;
   font-family: var(--sans); font-size: 13px; line-height: 1.5;
-  box-shadow: 0 10px 26px rgba(20, 26, 22, .18);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .18);
 }
 .map-error a, .map-noscript a { color: var(--signal); text-underline-offset: 3px; }
 .map-frame.is-loading #map::after {
@@ -363,7 +364,7 @@ em { font-style: italic; }
   position: absolute; z-index: 1050; left: 16px; bottom: 16px;
   width: 244px; padding: 14px 14px 13px;
   background: var(--ground-2);
-  box-shadow: 0 12px 30px rgba(20, 26, 22, .15);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .15);
   font-family: var(--sans); font-size: 11px;
 }
 .legend-head {
@@ -446,7 +447,7 @@ em { font-style: italic; }
   scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
   padding: 18px 18px 16px;
   background: var(--ground-2);
-  box-shadow: 0 16px 40px rgba(20, 26, 22, .2);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .2);
   animation: detail-in .22s var(--ease) both;
 }
 @keyframes detail-in { from { opacity: 0; transform: translateY(7px); } }
@@ -514,11 +515,11 @@ em { font-style: italic; }
 .leaflet-faskes-pane svg { max-width: none; max-height: none; }
 .leaflet-tile-pane { filter: grayscale(.82) saturate(.35) contrast(.92) brightness(1.04); }
 .leaflet-container a { color: var(--signal); }
-.leaflet-control-zoom { border: 0 !important; box-shadow: 0 8px 22px rgba(20,26,22,.14) !important; }
+.leaflet-control-zoom { border: 0 !important; box-shadow: 0 8px 22px rgba(15,23,42,.14) !important; }
 .leaflet-bar a {
   width: 34px !important; height: 34px !important; line-height: 33px !important;
   background: var(--ground-2) !important; color: var(--ink) !important;
-  border-bottom: 1px solid rgba(20,26,22,.12) !important;
+  border-bottom: 1px solid rgba(15,23,42,.12) !important;
   font-family: var(--sans); font-size: 18px !important;
 }
 .leaflet-bar a:hover { background: var(--ground-3) !important; color: var(--signal) !important; }
@@ -542,7 +543,7 @@ em { font-style: italic; }
 .leaflet-tooltip.faskes-tip .tip-type { color: var(--on-dark-muted); }
 .leaflet-tooltip.faskes-tip .tip-addr {
   display: block; margin-top: 3px;
-  color: #8f9c91; font-size: 11px;
+  color: var(--on-dark-muted); font-size: 11px;
 }
 .leaflet-interactive:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
 .faskes-icon { background: transparent; border: 0; }
@@ -687,7 +688,7 @@ em { font-style: italic; }
 }
 .dot-grid i {
   display: block; aspect-ratio: 1;
-  border: 1px solid rgba(238,241,232,.28);
+  border: 1px solid rgba(248,250,252,.28);
   border-radius: 50%;
 }
 .dot-grid i.is-out { background: var(--signal-2); border-color: var(--signal-2); }
@@ -938,7 +939,7 @@ thead th[aria-sort="ascending"] .sort-mark::after { opacity: .25; }
 thead th[aria-sort] .sort-mark { opacity: 1; }
 .th-unit { display: none; }
 tbody tr { border: 0; }
-tbody tr:nth-child(even) { background: rgba(20, 26, 22, .025); }
+tbody tr:nth-child(even) { background: rgba(15, 23, 42, .025); }
 tbody tr:hover { background: color-mix(in srgb, var(--signal) 7%, transparent); }
 tbody tr.is-priority { background: color-mix(in srgb, var(--signal) 8%, transparent); }
 tbody tr.is-priority:hover { background: color-mix(in srgb, var(--signal) 12%, transparent); }
@@ -969,7 +970,7 @@ tbody td:first-child { padding-left: 0; text-align: left; }
 }
 .row-name:hover { color: var(--signal); }
 .cov { display: inline-flex; align-items: center; gap: 8px; }
-.cov-track { width: 48px; height: 4px; background: rgba(20, 26, 22, .14); flex: none; }
+.cov-track { width: 48px; height: 4px; background: rgba(15, 23, 42, .14); flex: none; }
 .cov-fill { display: block; height: 100%; background: var(--sage); }
 tbody td .num-strong { color: var(--ink); font-weight: 600; }
 tfoot td {
@@ -1067,7 +1068,7 @@ tfoot td:first-child { padding-left: 0; text-align: left; font-weight: 600; }
 }
 .foot-meta p {
   max-width: 95ch;
-  font-family: var(--sans); font-size: 11px; line-height: 1.65; color: #87958b;
+  font-family: var(--sans); font-size: 11px; line-height: 1.65; color: var(--on-dark-muted);
 }
 .foot-meta a { color: var(--on-dark-muted); text-underline-offset: 2px; }
 .foot-meta a:hover { color: var(--on-dark); }
