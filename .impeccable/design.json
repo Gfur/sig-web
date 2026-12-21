@@ -662,7 +662,7 @@
     "northStar": "Peta Rambu Kota",
     "overview": "This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a framed Leaflet map inset in a narrow ink scroll gutter, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.\\n\\nThe world is built from public-signage logic rather than a survey sheet or dashboard: ink navy (#0B1F2A) and deep asphalt (#07161F) hold the frame and dark signs, pale fog paper (#F6F8F4) and mint pavement (#EDF2EC) carry the light ground, route teal and data sky carry health data, wayfinding yellow (#FFC53D) marks action and focus, and coral (#C23825) is reserved for priority. Archivo Black gives headlines and figures the compressed, heavy confidence of sign lettering; Public Sans keeps directions, captions, controls, and prose plain and readable. Everything is square, flat, and direct.",
     "keyCharacteristics": [
-      "Framed map inset in a 12px signboard gutter at the top of the first viewport, with the thesis posted as a navy signboard.",
+      "Framed map filling the first viewport below the header, inset in a 12px signboard gutter, with a compact 340px thesis signboard.",
       "Ink navy and fog paper grounds; teal and sky carry data, yellow directs action, coral marks priority.",
       "Archivo Black headlines and figures paired with Public Sans reading and control text.",
       "Sharp 0px corners, flat in-flow sections, and offset shadows only on floating map furniture.",
@@ -706,11 +706,11 @@
       }
     ],
     "dos": [
-      "Lead with the framed map inside its 12px scroll gutter and keep the briefing sign, indicator rail, key, and detail sign as floating wayfinding furniture.",
+      "Let the framed map fill the first viewport below the header inside its 12px scroll gutter, keeping the briefing sign compact (340px, three-line headline, one-line context) and the indicator rail, key, and detail sign as floating wayfinding furniture.",
       "Keep Archivo Black for display, headlines, and figures and Public Sans for every reading, control, caption, and chart label at 11px or larger.",
       "Keep 0px corners and flat in-flow sections; reserve downward-offset soft shadows for map furniture, signs, and tooltips.",
       "Reserve yellow for primary action, active indicator, focus on dark grounds, and the estimate highlight; reserve coral for priority and status; let teal and sky carry data.",
-      "Keep the map generously sized but framed on phones, start the legend collapsed there, and preserve the 2×2 mobile data tabs.",
+      "Let the map fill the remaining phone viewport height inside its frame, start the legend collapsed there, and preserve the 2×2 mobile data tabs.",
       "Preserve tabular numerals, WCAG AA contrast, keyboard access to districts, tabs, and sort buttons, reduced motion, and truthful numbers, limitations, and downloads."
     ],
     "donts": [

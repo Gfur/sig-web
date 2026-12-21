@@ -23,7 +23,7 @@ OWN-WORLD: Ink navy signage panels and header on pale eucalyptus paper; teal cho
 
 STORY: The visitor reads the claim and three city figures, sees the 16-kecamatan map immediately with Semarang Timur outlined, switches indicators or opens a district, then checks the findings, priority bars, gap and ratio charts, sortable table, and optional method.
 
-FIRST VIEWPORT: A 64px navy header sits above a framed Leaflet map inset 12px inside an ink navy gutter, its height `clamp(540px, 74svh, 760px)` so the next section peeks below. A navy briefing board at top-left holds the headline, a two-line lead, three inline city figures, the yellow "Baca temuan" call to action, and a "Metode & data" link. A white metric-tab rail floats top-right, the dark map key sits bottom-right, and the selected district is outlined. On phones the briefing stacks above a framed map with 12px paper gutters, a floating toolbar, and a collapsed "Legenda" sign.
+FIRST VIEWPORT: A 64px navy header sits above a framed Leaflet map that fills the rest of the viewport exactly, inset 12px inside an ink navy gutter so no following section leaks into the hero. A compact 340px navy briefing board at top-left holds a three-line headline, one short context line, three inline city figures, the yellow "Baca temuan" call to action, and a "Metode & data" link. A white metric-tab rail floats top-right, the dark map key sits bottom-right, and the selected district is outlined. On phones the compact briefing stacks above a framed map that flexes to fill the remaining viewport height inside 12px paper gutters, with a floating toolbar and collapsed "Legenda" sign.
 
 FORM: City wayfinding map, position 7 of 7 grounded directions. seed:098f745d4cdda0c0.
 
