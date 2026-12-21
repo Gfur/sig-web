@@ -154,11 +154,9 @@ em { font-style: normal; }
 /* ------------------------------------------------------------------ hero / map stage */
 .hero {
   position: relative;
-  height: calc(100svh - var(--head));
-  min-height: 620px;
-  max-height: 940px;
-  overflow: hidden;
-  background: var(--surface);
+  padding: 12px;
+  overflow: visible;
+  background: var(--ink);
 }
 .hero-brief {
   position: absolute; z-index: 30; top: 24px; left: 24px;
@@ -236,11 +234,11 @@ em { font-style: normal; }
 
 .hero .map-frame {
   position: relative; z-index: 1;
-  width: 100%; height: 100%;
+  width: auto; height: clamp(540px, 74svh, 760px);
   background: var(--surface);
   overflow: hidden;
 }
-.map-frame { border: 0; padding: 0; }
+.map-frame { border: 1px solid var(--rule); padding: 0; }
 .map-toolbar {
   position: absolute; z-index: 1200; top: 20px; right: 20px;
   display: flex; align-items: center; gap: 10px;
@@ -865,13 +863,16 @@ tfoot td:first-child { padding-left: 0; text-align: left; }
   .head-in { padding-inline: var(--pad); }
   .nav-desk { display: none; }
   .mobile-menu { display: block; }
-  .hero { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; overflow: visible; }
+  .hero {
+    display: flex; flex-direction: column;
+    padding: 0 0 12px; background: var(--paper);
+  }
   .hero-brief { position: static; width: auto; padding: 22px var(--pad) 24px; box-shadow: none; }
   .hero-brief h1 { font-size: clamp(38px, 6.6vw, 54px); max-width: 15ch; }
   .hero-brief .lead { max-width: 55ch; }
   .hero-stats { max-width: 560px; }
   .hero-actions { margin-top: 20px; }
-  .hero .map-frame { height: clamp(470px, 62svh, 620px); }
+  .hero .map-frame { height: clamp(420px, 52svh, 560px); margin: 12px 12px 0; }
   .findings .section-title { max-width: 20ch; }
   .finding-list { gap: 26px; }
   .moment-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -895,7 +896,7 @@ tfoot td:first-child { padding-left: 0; text-align: left; }
   .hero-actions { gap: 8px 18px; margin-top: 16px; }
   .btn { min-height: 42px; padding: 0 15px; font-size: 11px; }
   .link-arrow { font-size: 11px; }
-  .hero .map-frame { height: clamp(500px, 66svh, 640px); }
+  .hero .map-frame { height: clamp(390px, 48svh, 520px); margin: 10px 12px 0; }
   .map-toolbar { top: 10px; left: 10px; right: 10px; justify-content: space-between; overflow: hidden; }
   .metric-tabs { overflow-x: auto; scrollbar-width: none; }
   .metric-tabs::-webkit-scrollbar { display: none; }
@@ -993,8 +994,9 @@ tfoot td:first-child { padding-left: 0; text-align: left; }
 }
 
 @media (max-width: 360px) {
-  .metric-tabs { gap: 1px; }
-  .metric-tab { padding: 0 5px; letter-spacing: .02em; }
+  .hero .map-frame { margin-left: 10px; margin-right: 10px; }
+  .metric-tabs { gap: 0; }
+  .metric-tab { padding: 0 4px; letter-spacing: .02em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

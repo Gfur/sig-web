@@ -660,18 +660,18 @@
   ],
   "narrative": {
     "northStar": "Peta Rambu Kota",
-    "overview": "This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a full-bleed Leaflet map, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.\\n\\nThe world is built from public-signage logic rather than a survey sheet or dashboard: ink navy (#0B1F2A) and deep asphalt (#07161F) hold the frame and dark signs, pale fog paper (#F6F8F4) and mint pavement (#EDF2EC) carry the light ground, route teal and data sky carry health data, wayfinding yellow (#FFC53D) marks action and focus, and coral (#C23825) is reserved for priority. Archivo Black gives headlines and figures the compressed, heavy confidence of sign lettering; Public Sans keeps directions, captions, controls, and prose plain and readable. Everything is square, flat, and direct.",
+    "overview": "This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a framed Leaflet map inset in a narrow ink scroll gutter, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.\\n\\nThe world is built from public-signage logic rather than a survey sheet or dashboard: ink navy (#0B1F2A) and deep asphalt (#07161F) hold the frame and dark signs, pale fog paper (#F6F8F4) and mint pavement (#EDF2EC) carry the light ground, route teal and data sky carry health data, wayfinding yellow (#FFC53D) marks action and focus, and coral (#C23825) is reserved for priority. Archivo Black gives headlines and figures the compressed, heavy confidence of sign lettering; Public Sans keeps directions, captions, controls, and prose plain and readable. Everything is square, flat, and direct.",
     "keyCharacteristics": [
-      "Full-bleed map as the first viewport, with the thesis posted as a navy signboard.",
+      "Framed map inset in a 12px signboard gutter at the top of the first viewport, with the thesis posted as a navy signboard.",
       "Ink navy and fog paper grounds; teal and sky carry data, yellow directs action, coral marks priority.",
       "Archivo Black headlines and figures paired with Public Sans reading and control text.",
       "Sharp 0px corners, flat in-flow sections, and offset shadows only on floating map furniture.",
-      "Mobile keeps the map tall and clears it by collapsing the legend to a single \"Legenda\" chip."
+      "Mobile keeps the map framed and clears it by collapsing the legend to a single \"Legenda\" chip."
     ],
     "rules": [
       {
         "name": "The Map-First Rule",
-        "body": "The map is the lead evidence and occupies the first viewport; never shrink it into a card beside long copy or push it below a separate introductory block on desktop.",
+        "body": "The map is the lead evidence and leads the first viewport inside a narrow scroll gutter; never shrink it into a card beside long copy, push it below a separate introductory block on desktop, or let it fill the viewport edge to edge where page scrolling becomes impossible outside the canvas.",
         "section": "layout"
       },
       {
@@ -706,16 +706,16 @@
       }
     ],
     "dos": [
-      "Lead with the full-bleed map and keep the briefing sign, indicator rail, key, and detail sign as floating wayfinding furniture.",
+      "Lead with the framed map inside its 12px scroll gutter and keep the briefing sign, indicator rail, key, and detail sign as floating wayfinding furniture.",
       "Keep Archivo Black for display, headlines, and figures and Public Sans for every reading, control, caption, and chart label at 11px or larger.",
       "Keep 0px corners and flat in-flow sections; reserve downward-offset soft shadows for map furniture, signs, and tooltips.",
       "Reserve yellow for primary action, active indicator, focus on dark grounds, and the estimate highlight; reserve coral for priority and status; let teal and sky carry data.",
-      "Keep the map tall on phones, start the legend collapsed there, and preserve the 2×2 mobile data tabs.",
+      "Keep the map generously sized but framed on phones, start the legend collapsed there, and preserve the 2×2 mobile data tabs.",
       "Preserve tabular numerals, WCAG AA contrast, keyboard access to districts, tabs, and sort buttons, reduced motion, and truthful numbers, limitations, and downloads."
     ],
     "donts": [
       "Return to the old Clinical Trust survey-sheet world: no #0F766E/#0284C7/#F8FAFC slate-clinical palette, no Barlow Condensed/Literata, no map neatline, paper mat, plate caption, or field-note annotation.",
-      "Shrink the map into a small card beside long copy or add a separate introductory hero above it on desktop.",
+      "Shrink the map into a small card beside long copy, add a separate introductory hero above it on desktop, or let the map fill the viewport edge to edge without a scroll gutter.",
       "Add rounded corners, pill buttons, dashboard card grids, gradients, gradient text, glass blur, or decorative hairlines.",
       "Use yellow or coral for body copy or large decorative fills, or add kickers or eyebrows above headings.",
       "Use Unicode glyphs or emoji as icons; arrows, chevrons, and markers are CSS borders or authored SVG.",

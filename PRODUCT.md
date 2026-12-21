@@ -45,7 +45,7 @@ The name **Semarang Sehat** and the report title stay. Language is Indonesian, d
 
 ## Product Principles
 
-1. Map first: the map is the lead evidence and should dominate the first viewport.
+1. Map first, never a scroll trap: the map is the lead evidence and should dominate the first viewport, inset inside a narrow scroll gutter so the page stays scrollable outside the canvas.
 2. To the point: every paragraph earns its place; redundant explanation is cut or moved to optional detail.
 3. Progressive disclosure: the main finding is immediate, while method, limits, and full data are one click away—never hidden as a disclaimer.
 4. One dataset, several readings: map, charts, and table must agree.

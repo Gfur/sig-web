@@ -221,16 +221,16 @@ components:
 
 **Creative North Star: "Peta Rambu Kota"**
 
-This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a full-bleed Leaflet map, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.
+This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a framed Leaflet map inset in a narrow ink gutter, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.
 
 The world is built from public-signage logic rather than a survey sheet or dashboard: ink navy (`#0B1F2A`) and deep asphalt (`#07161F`) hold the frame and dark signs, pale fog paper (`#F6F8F4`) and mint pavement (`#EDF2EC`) carry the light ground, route teal and data sky carry health data, wayfinding yellow (`#FFC53D`) marks action and focus, and coral (`#C23825`) is reserved for priority. Archivo Black gives headlines and figures the compressed, heavy confidence of sign lettering; Public Sans keeps directions, captions, controls, and prose plain and readable. Everything is square, flat, and direct.
 
 **Key Characteristics:**
-- Full-bleed map as the first viewport, with the thesis posted as a navy signboard.
+- Framed map inset in a 12px signboard gutter at the top of the first viewport, with the thesis posted as a navy signboard.
 - Ink navy and fog paper grounds; teal and sky carry data, yellow directs action, coral marks priority.
 - Archivo Black headlines and figures paired with Public Sans reading and control text.
 - Sharp 0px corners, flat in-flow sections, and offset shadows only on floating map furniture.
-- Mobile keeps the map tall and clears it by collapsing the legend to a single "Legenda" chip.
+- Mobile keeps the map framed and clears it by collapsing the legend to a single "Legenda" chip.
 
 ## Colors
 
@@ -260,7 +260,7 @@ The palette is municipal signage under daylight: ink navy signs, pale fog-paper 
 
 ### Named Rules
 
-**The Map-First Rule.** The map is the lead evidence and occupies the first viewport; never shrink it into a card beside long copy or push it below a separate introductory block on desktop.
+**The Map-First Rule.** The map is the lead evidence and leads the first viewport inside a narrow scroll gutter; never shrink it into a card beside long copy, push it below a separate introductory block on desktop, or let it fill the viewport edge to edge where page scrolling becomes impossible outside the canvas.
 
 **The Wayfinding Colour Rule.** Yellow is reserved for action, active indicator, focus on dark grounds, and the estimate highlight. Coral is reserved for priority and status. Teal and sky belong to data. If yellow or coral starts filling large decorative areas, the signage hierarchy is lost.
 
@@ -294,9 +294,9 @@ The palette is municipal signage under daylight: ink navy signs, pale fog-paper 
 
 The page uses a 1280px content wrap with a fluid `clamp(20px, 4vw, 56px)` gutter, while the header, map stage, and dark bands run edge to edge. The fixed 64px navy header uses a 16–24px edge inset (20px plus on small screens) so brand and navigation align with the map signboard rather than the centered prose wrap.
 
-The first desktop viewport is the map stage: `calc(100svh - 64px)` tall, bounded between 620px and 940px. A 390px navy briefing sign sits 24px from the top and left; the map itself fills the entire stage behind it, with the white metric rail at top right and the dark map key at bottom right. The selected-district sign replaces the key at bottom right. Below the map, sections flow in a single column at `clamp(64px, 8vh, 96px)` vertical padding: a three-column findings row, a full-bleed ink estimate band, the mint data console with tabbed figures and table, the optional method details, and the night footer.
+The first desktop viewport is a framed map stage: `.hero` pads 12px on ink navy so the map sits inside a visible scroll gutter, and `.map-frame` is `clamp(540px, 74svh, 760px)` tall with a 1px `--rule` border. The stage ends above the fold so the next section peeks into view as a manual-scroll cue, while a wheel or gesture over the 12px gutter, floating signs, or next section scrolls the page normally and the wheel over the map canvas still zooms the map. A 390px navy briefing sign sits 24px from the top and left (12px inside the map edge); the white metric rail floats at top right and the dark map key at bottom right. The selected-district sign replaces the key at bottom right. Below the map, sections flow in a single column at `clamp(64px, 8vh, 96px)` vertical padding: a three-column findings row, a full-bleed ink estimate band, the mint data console with tabbed figures and table, the optional method details, and the night footer.
 
-At 1180px the briefing sign narrows to 356px and the map hint hides. At 980px the navigation collapses into the mobile menu and the hero stacks: the briefing sign becomes a static full-width ink block above a 500–640px map. At 760px the header becomes 58px, the briefing tighten to `var(--pad)`, the map rises to `clamp(500px, 66svh, 640px)`, the legend starts collapsed as a "Legenda" chip, the findings become stacked rows, the data tabs become a 2×2 grid, tables scroll horizontally at 720px minimum width, and the method/download grids stack. A 420px breakpoint trims hero stat sizes, and a 360px breakpoint tightens indicator-tab padding so all three indicator tabs stay visible at 320px.
+At 1180px the briefing sign narrows to 356px (20px from the hero edge), the map hint hides, and the map gutter stays 12px. At 980px the navigation collapses into the mobile menu and the hero stacks on fog paper: the briefing sign becomes a static full-width ink block, and the framed map sits below it with 12px paper margins at `clamp(420px, 52svh, 560px)` tall. At 760px the header becomes 58px, the briefing tightens to `var(--pad)`, the map frame becomes `clamp(390px, 48svh, 520px)` tall with a 10px top margin, the legend starts collapsed as a "Legenda" chip, the findings become stacked rows, the data tabs become a 2×2 grid, tables scroll horizontally at 720px minimum width, and the method/download grids stack. A 420px breakpoint trims hero stat sizes, and a 360px breakpoint tightens map margins to 10px and indicator-tab padding so all three indicator tabs stay visible at 320px.
 
 ## Elevation & Depth
 
@@ -335,7 +335,7 @@ Every surface is square: 0px border radius on buttons, tabs, signs, panels, tabl
 - **Secondary Link:** underlined text link or uppercase label with growing yellow underline (`.link-arrow`); text-link actions ("Lihat di peta") are teal uppercase 11px with a CSS diagonal arrow that nudges on hover.
 
 ### Map Stage and Indicator Rail
-- **Stage:** `#map` fills the stage edge to edge; tile layer is greyscale (`grayscale(.9) contrast(.94) brightness(1.04)`); districts render at 0.86–0.94 fill opacity with 0.8px `#8FA1AA` borders; hover/selected switches to `#0B1F2A` outline at 1.6–2.2px.
+- **Stage:** `.hero` holds a 12px ink navy gutter at desktop and a 12px fog-paper gutter on stacked layouts, so the framed map never touches the viewport edge; the map itself is `clamp(540px, 74svh, 760px)` tall desktop and `clamp(390px, 48svh, 520px)` on phones, with a 1px `--rule` border. Wheel over the gutter or peeking next section scrolls the page; wheel inside `#map` still zooms the map. Tile layer is greyscale (`grayscale(.9) contrast(.94) brightness(1.04)`); districts render at 0.86–0.94 fill opacity with 0.8px `#8FA1AA` borders; hover/selected switches to `#0B1F2A` outline at 1.6–2.2px.
 - **Indicator Rail:** white square rail 20px from top/right with three `.metric-tab` buttons; active tab uses ink ground and yellow text. Hides the hint below 1180px; on phones the rail spans 10px margins with 11px tabs, and below 360px tightens padding so all three remain visible.
 - **Overlays:** Buffer 1 km is a dashed coral layer; labels use 11px uppercase Public Sans with paper text-shadow; Leaflet attribution sits bottom-left at 10px; zoom controls are white 36px squares (42px on phones).
 - **Default state:** Semarang Timur is outlined on load. Instrument switching re-colors districts, updates the legend ramp/range/note, and keeps selection.
@@ -362,16 +362,16 @@ Every surface is square: 0px border radius on buttons, tabs, signs, panels, tabl
 ## Do's and Don'ts
 
 ### Do:
-- **Do** lead with the full-bleed map and keep the briefing sign, indicator rail, key, and detail sign as floating wayfinding furniture.
+- **Do** lead with the framed map inside its 12px scroll gutter and keep the briefing sign, indicator rail, key, and detail sign as floating wayfinding furniture.
 - **Do** keep Archivo Black for display, headlines, and figures and Public Sans for every reading, control, caption, and chart label at 11px or larger.
 - **Do** keep 0px corners and flat in-flow sections; reserve downward-offset soft shadows for map furniture, signs, and tooltips.
 - **Do** reserve yellow for primary action, active indicator, focus on dark grounds, and the estimate highlight; reserve coral for priority and status; let teal and sky carry data.
-- **Do** keep the map tall on phones, start the legend collapsed there, and preserve the 2×2 mobile data tabs.
+- **Do** keep the map generously sized but framed on phones, start the legend collapsed there, and preserve the 2×2 mobile data tabs.
 - **Do** preserve tabular numerals, WCAG AA contrast, keyboard access to districts/tabs/sort buttons, `prefers-reduced-motion`, and truthful numbers/limitations/downloads.
 
 ### Don't:
 - **Don't** return to the old Clinical Trust survey-sheet world: no `#0F766E`/`#0284C7`/`#F8FAFC` slate-clinical palette, no Barlow Condensed/Literata, no map neatline, paper mat, plate caption, or field-note annotation.
-- **Don't** shrink the map into a small card beside long copy or add a separate introductory hero above it on desktop.
+- **Don't** shrink the map into a small card beside long copy, add a separate introductory hero above it on desktop, or let the map fill the viewport edge to edge without a scroll gutter.
 - **Don't** add rounded corners, pill buttons, dashboard card grids, gradients, gradient text, glass blur, or decorative hairlines.
 - **Don't** use yellow or coral for body copy or large decorative fills, and don't add kickers or eyebrows above headings.
 - **Don't** use Unicode glyphs or emoji as icons; arrows, chevrons, and markers are CSS borders or authored SVG.
