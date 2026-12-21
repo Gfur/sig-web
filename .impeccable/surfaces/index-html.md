@@ -7,24 +7,24 @@ related_targets: []
 
 # Surface brief — index.html
 
-Mode: **Read**. A single-page academic report that an examiner reads and inspects live.
+Mode: **Read**. A single-page academic report that first-time readers scan in seconds and examiners inspect live.
 
-Audience and job: lecturers/examiners judging a spatial-analysis report during a defense. They need the claim, the spatial evidence, and the method visible without hunting. Primary action: read the finding, then select a district on the map. Proof: the actual 16-kecamatan dataset, map, scatterplot, table, and method notes. Constraints: all copy, numbers, data, and interactions stay truthful; no dashboard cards, no invented claims, no return to the old cream/serif/terracotta world.
+Audience and job: shared-link visitors need the spatial finding immediately, while lecturers/examiners defending the report need to trace every figure to the same dataset. Primary action: read the claim on the map, then open a kecamatan or move into the data. Proof: the real 16-kecamatan map, three findings, estimate dot grid, priority bars, gap scatter, ratio scatter, full sortable table, and method/downloads on demand. Constraints: all copy, numbers, data, and interactions stay truthful; no dashboard cards, no invented claims, no return to the old Clinical Trust survey-sheet look.
 
-Chosen direction: **Peta kerja survei lapangan** — the report as a surveyor's working sheet, now in the **Clinical Trust** palette (teal primary, sky data, slate-white paper and navy ink). Memorable moment: the map plate with the main finding written into its margin, and numbered field notes continuing the same annotation system through findings, comparison, table, and method.
+Chosen direction: **Peta Rambu Kota** — the report as a city wayfinding board in ink navy, pale paper, teal/sky data, yellow action signs, and coral priority marks. Archivo Black sets bold sign headlines and Public Sans keeps directions and reading copy plain. Memorable moment: the framed map inset in a narrow signboard gutter with the thesis posted over it as a navy wayfinding board, then a compact route through findings, data, and optional method.
 
-Unresolved: none blocking; final map ramp colors and mobile stacking are resolved during the build and finish review.
+Unresolved: none blocking; map ramps, mobile legend behavior, and data tab reflow resolved during the build and finish review.
 
 ## Direction contract
 
-THESIS: The report is a surveyor's working sheet, with evidence and annotation on one field; it refuses the familiar report hero followed by boxed cards.
+THESIS: The report is a city wayfinding board: the map leads inside a narrow signboard frame and the claim is posted over it as signage, refusing a separate report hero, long prose, boxed dashboard cards, and a map that traps page scroll.
 
-OWN-WORLD: Clinical-paper ground, navy ink, teal primary, and sky data shades; a graticule and registration marks replace decorative rules; Barlow Condensed and Barlow Semi Condensed carry labels, navigation, and figures while Literata holds a calm reading column; only the map neatline and functional table rules remain as enclosures.
+OWN-WORLD: Ink navy signage panels and header on pale eucalyptus paper; teal choropleth shades and sky data accents; one yellow sign colour for primary action and focus, coral reserved for priority; Archivo Black for compressed, heavy sign headlines and Public Sans for plain directions and reading copy; sharp corners, a 12px ink signboard gutter framing the map so wheel outside the canvas scrolls the page, uppercase route tabs, and floating dark key/detail signs over the map.
 
-STORY: The examiner reads the claim, sees the highest-density district already marked on the map, opens a district, then follows the field notes through comparison, the 16-row table, and the method.
+STORY: The visitor reads the claim and three city figures, sees the 16-kecamatan map immediately with Semarang Timur outlined, switches indicators or opens a district, then checks the findings, priority bars, gap and ratio charts, sortable table, and optional method.
 
-FIRST VIEWPORT: Left column holds the title, lead, three key figures set as a survey legend, and the primary "Baca temuan" action; right is a large map plate labeled "Peta 1" with its inset key, a plate caption, an initial teal selection outline and a field note naming Semarang Timur as the highest-density district.
+FIRST VIEWPORT: A 64px navy header sits above a framed Leaflet map that fills the rest of the viewport exactly, inset 12px inside an ink navy gutter so no following section leaks into the hero. A compact 340px navy briefing board at top-left holds a three-line headline, one short context line, three inline city figures, the yellow "Baca temuan" call to action, and a "Metode & data" link. A white metric-tab rail floats top-right, the dark map key sits bottom-right, and the selected district is outlined. On phones the compact briefing stacks above a framed map that flexes to fill the remaining viewport height inside 12px paper gutters, with a floating toolbar and collapsed "Legenda" sign.
 
-FORM: Field-survey working map, position 4 of 7 grounded directions. seed:746a7bc96cabcb2b.
+FORM: City wayfinding map, position 7 of 7 grounded directions. seed:098f745d4cdda0c0.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

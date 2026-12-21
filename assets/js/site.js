@@ -38,7 +38,7 @@
   const METRICS = {
     density: {
       label: "Kepadatan penduduk",
-      colors: ["#DCEAEB", "#ADD0CF", "#71ADAA", "#398E88", "#0F6562"],
+      colors: ["#D5EFEA", "#A8DDD4", "#69C4B7", "#1F9E8D", "#0B6B60"],
       breaks: [1640, 3690.8, 5741.6, 7792.4, 9843.2, 11894],
       min: "1.640",
       max: "11.894",
@@ -49,7 +49,7 @@
     },
     per10k: {
       label: "Fasilitas per 10.000 penduduk",
-      colors: ["#DAECF6", "#A9D4EB", "#69B6DD", "#2E99D1", "#0470AB"],
+      colors: ["#D9EDFC", "#ACD5F4", "#70B6EC", "#2F8EDB", "#1566B4"],
       breaks: [0.8, 1.2, 1.5, 1.8, 2.5, 3.7],
       min: "0,8",
       max: "3,7",
@@ -60,7 +60,7 @@
     },
     coverage: {
       label: "Cakupan radius 1 km",
-      colors: ["#DAECF6", "#A9D4EB", "#69B6DD", "#2E99D1", "#0470AB"],
+      colors: ["#D9EDFC", "#ACD5F4", "#70B6EC", "#2F8EDB", "#1566B4"],
       breaks: [0, 40, 55, 70, 85, 100],
       min: "0%",
       max: "100%",
@@ -133,7 +133,7 @@
   /* ------------------------------------------------------------ map */
   function initMap(data) {
     if (!window.L) {
-      els.mapError.textContent = "Pustaka peta gagal dimuat. Angka tersedia di bagian Wilayah dan pada unduhan data.";
+      els.mapError.textContent = "Pustaka peta gagal dimuat. Angka tersedia di bagian Data dan pada unduhan data.";
       els.mapError.hidden = false;
       els.mapFrame.classList.remove("is-loading");
       return;
@@ -151,7 +151,7 @@
       worldCopyJump: false
     });
     L.control.zoom({ position: "topright" }).addTo(map);
-    L.control.attribution({ position: "bottomright", prefix: false }).addTo(map);
+    L.control.attribution({ position: "bottomleft", prefix: false }).addTo(map);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -173,7 +173,13 @@
     }).addTo(map);
 
     const bounds = districtLayer.getBounds();
-    map.fitBounds(bounds, { padding: [16, 16], maxZoom: isMobile ? 11.5 : 12 });
+    const brief = $(".hero-brief");
+    const briefOffset = !isMobile && brief ? brief.getBoundingClientRect().width + 48 : 0;
+    map.fitBounds(bounds, {
+      paddingTopLeft: [Math.max(16, briefOffset), isMobile ? 16 : 24],
+      paddingBottomRight: [isMobile ? 16 : 24, isMobile ? 16 : 24],
+      maxZoom: isMobile ? 11.5 : 12
+    });
     map.setMaxBounds(bounds.pad(0.45));
     markInitialFinding("Semarang Timur");
 
@@ -228,12 +234,12 @@
     coverageLayer = L.geoJSON(data.cakupan, {
       pane: "coveragePane",
       style: {
-        color: "#787D88",
-        weight: 1.8,
+        color: "#C23825",
+        weight: 2,
         opacity: 1,
         dashArray: "4 4",
-        fillColor: "#787D88",
-        fillOpacity: 0.12
+        fillColor: "#C23825",
+        fillOpacity: 0.14
       },
       interactive: false
     });
@@ -263,7 +269,7 @@
         pane: "faskesPane",
         icon: L.divIcon({
           className: "faskes-icon faskes-icon--hospital",
-          html: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.1"/></svg>',
+          html: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5Z" fill="#FFFFFF" stroke="#0B1F2A" stroke-width="1.1"/></svg>',
           iconSize: [16, 16],
           iconAnchor: [8, 8]
         })
@@ -282,10 +288,10 @@
       marker = L.circleMarker([lat, lon], {
         pane: "faskesPane",
         radius: 3.2,
-        color: "#0F172A",
+        color: "#0B1F2A",
         weight: 1.1,
         opacity: 0.92,
-        fillColor: "#F8FAFC",
+        fillColor: "#FFFFFF",
         fillOpacity: 0.95
       });
     }
@@ -328,7 +334,7 @@
     return {
       fillColor: color,
       fillOpacity: 0.86,
-      color: "#8F949E",
+      color: "#8FA1AA",
       weight: 0.8,
       opacity: 0.6,
       bubblingMouseEvents: false
@@ -340,11 +346,11 @@
   }
 
   function selectedStyle(d) {
-    return { ...baseStyle(d), color: "#0F172A", weight: 2.2, opacity: 1, fillOpacity: 0.94 };
+    return { ...baseStyle(d), color: "#0B1F2A", weight: 2.2, opacity: 1, fillOpacity: 0.94 };
   }
 
   function hoverStyle(d) {
-    return { ...baseStyle(d), color: "#0F172A", weight: 1.6, opacity: 1, fillOpacity: 0.94 };
+    return { ...baseStyle(d), color: "#0B1F2A", weight: 1.6, opacity: 1, fillOpacity: 0.94 };
   }
 
   function bindDistrictLayer(d, layer) {
@@ -438,12 +444,62 @@
     const toggle = $("#legend-toggle");
     if (!legend || !toggle) return;
     const label = $(".legend-toggle-text", toggle);
-    toggle.addEventListener("click", () => {
-      const collapsed = legend.classList.toggle("is-collapsed");
+    function setCollapsed(collapsed) {
+      legend.classList.toggle("is-collapsed", collapsed);
       toggle.setAttribute("aria-expanded", String(!collapsed));
       toggle.setAttribute("aria-label", collapsed ? "Tampilkan legenda peta" : "Sembunyikan legenda peta");
       if (label) label.textContent = collapsed ? "Legenda" : "Sembunyikan";
+    }
+    // Keep the map clear on phones; the key stays one tap away.
+    if (window.matchMedia("(max-width: 760px)").matches) setCollapsed(true);
+    toggle.addEventListener("click", () => setCollapsed(!legend.classList.contains("is-collapsed")));
+  }
+
+  function initDataTabs() {
+    const tabs = $$(".data-tab");
+    if (!tabs.length) return;
+    function activate(tab, focus) {
+      const target = document.getElementById(tab.dataset.panel);
+      if (!target) return;
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.dataset.panel);
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      if (tab.dataset.panel === "panel-gap") renderGapChart();
+      if (tab.dataset.panel === "panel-ratio") renderScatter();
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => activate(tab, false));
+      tab.addEventListener("keydown", ev => {
+        let next = null;
+        if (ev.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        else if (ev.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (ev.key === "Home") next = tabs[0];
+        else if (ev.key === "End") next = tabs[tabs.length - 1];
+        if (!next) return;
+        ev.preventDefault();
+        activate(next, true);
+      });
     });
+  }
+
+  function initMethodDetails() {
+    const details = $(".method-details");
+    if (!details) return;
+    const hint = $(".method-hint", details);
+    const sync = () => {
+      if (hint) hint.textContent = details.open ? "Tutup detail" : "Buka detail";
+    };
+    details.addEventListener("toggle", sync);
+    sync();
+    const open = () => { details.open = true; };
+    $$('a[href="#metode"]').forEach(a => a.addEventListener("click", open));
+    if (location.hash === "#metode") open();
   }
 
   /* ------------------------------------------------------------ selection */
@@ -1012,6 +1068,8 @@
     initNav();
     initMoment();
     initLegendToggle();
+    initDataTabs();
+    initMethodDetails();
 
     const data = await loadData();
     if (!data) return;
@@ -1034,6 +1092,9 @@
     });
 
     els.detailClose.addEventListener("click", closeDetail);
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && !els.detail.hidden) closeDetail();
+    });
 
     $$("[data-focus]").forEach(btn => {
       btn.addEventListener("click", () => selectDistrict(btn.dataset.focus, { trigger: btn, focusPanel: false }));

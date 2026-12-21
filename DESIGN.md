@@ -1,414 +1,378 @@
 ---
 name: Semarang Sehat
-description: Interactive spatial-analysis report on population density and healthcare access in Kota Semarang.
+description: Peta rambu kota untuk membaca kepadatan penduduk dan akses fasilitas kesehatan Kota Semarang.
 colors:
-  signal: "#0F766E"
-  signal-bright: "#3E908A"
-  paper: "#F8FAFC"
-  surface: "#F1F3F6"
-  surface-deep: "#EAECEF"
-  ink: "#0F172A"
-  ink-soft: "#2B3243"
-  muted: "#5A606D"
-  muted-soft: "#636976"
-  rule: "#CED1D6"
-  sage: "#085380"
-  blueprint: "#0284C7"
-  dark: "#0F172A"
-  dark-raised: "#1D2537"
-  on-dark: "#F8FAFC"
-  on-dark-muted: "#A6ABB2"
-  buffer: "#787D88"
-  border: "#8F949E"
+  ink: "#0B1F2A"
+  ink-soft: "#1B3746"
+  paper: "#F6F8F4"
+  white: "#FFFFFF"
+  surface: "#EDF2EC"
+  muted: "#47606D"
+  muted-soft: "#526A77"
+  rule: "#C9D5CE"
+  teal: "#087064"
+  teal-bright: "#14A395"
+  sky: "#1F7AD6"
+  yellow: "#FFC53D"
+  coral: "#C23825"
+  dark: "#07161F"
+  on-dark: "#F6F8F4"
+  on-dark-muted: "#B9C8CE"
+  border: "#8FA1AA"
+  density-100: "#D5EFEA"
+  density-200: "#A8DDD4"
+  density-300: "#69C4B7"
+  density-400: "#1F9E8D"
+  density-500: "#0B6B60"
+  data-100: "#D9EDFC"
+  data-200: "#ACD5F4"
+  data-300: "#70B6EC"
+  data-400: "#2F8EDB"
+  data-500: "#1566B4"
 typography:
   display:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(50px, 5.7vw, 88px)"
-    fontWeight: 600
-    lineHeight: 0.91
-    letterSpacing: "-0.012em"
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(32px, 2.75vw, 38px)"
+    fontWeight: 400
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(42px, 4.25vw, 64px)"
-    fontWeight: 600
-    lineHeight: 0.94
-    letterSpacing: "-0.008em"
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(38px, 4vw, 56px)"
+    fontWeight: 400
+    lineHeight: 0.96
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(28px, 3vw, 40px)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.005em"
+  detail-title:
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "28px"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "16.5px"
-    fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "11px"
-    fontWeight: 600
-    letterSpacing: "0.08em"
-  figure:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(58px, 5.4vw, 84px)"
-    fontWeight: 500
-    lineHeight: 0.82
-    letterSpacing: "-0.02em"
-  attribution:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "8px"
-    fontWeight: 400
-  attribution-small:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "9px"
-    fontWeight: 400
-  meta:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "12px"
-    fontWeight: 500
-  caption:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "12.5px"
-    fontWeight: 400
-  body-small:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "13px"
-    fontWeight: 400
-    lineHeight: 1.6
-  meta-strong:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "13.5px"
-    fontWeight: 600
-  body-compact:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.65
-  body-lead:
-    fontFamily: "Literata, Georgia, serif"
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "15.5px"
     fontWeight: 400
-    lineHeight: 1.7
-  lead:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "17.5px"
+    lineHeight: 1.55
+  body-lead:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.65
-  subtitle:
-    fontFamily: "Barlow Semi Condensed, Arial Narrow, sans-serif"
-    fontSize: "18px"
+    lineHeight: 1.55
+  body-small:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.55
+  body-compact:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "12.5px"
+    fontWeight: 400
+    lineHeight: 1.55
+  caption:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
+  meta:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "12px"
     fontWeight: 600
-    lineHeight: 1.15
-  title-small:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "20px"
-    fontWeight: 600
+    lineHeight: 1.4
+  label:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "11px"
+    fontWeight: 700
     lineHeight: 1.35
+    letterSpacing: "0.07em"
+  figure:
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(58px, 5.3vw, 82px)"
+    fontWeight: 400
+    lineHeight: 0.84
+    letterSpacing: "-0.03em"
+  moment-figure:
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(74px, 8.5vw, 122px)"
+    fontWeight: 400
+    lineHeight: 0.84
+    letterSpacing: "-0.035em"
   stat-value:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "23px"
-    fontWeight: 500
-    lineHeight: 0.9
-  title:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "26px"
-    fontWeight: 600
-    lineHeight: 0.96
-  title-large:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "28px"
-    fontWeight: 600
-    lineHeight: 0.96
-  detail-title:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "30px"
-    fontWeight: 600
-    lineHeight: 0.96
-  detail-title-large:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "32px"
-    fontWeight: 600
-    lineHeight: 0.96
-  footer-brand-small:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "34px"
-    fontWeight: 600
-    lineHeight: 0.95
-  headline-mobile:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "36px"
-    fontWeight: 600
-    lineHeight: 0.94
-  display-mobile:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "48px"
-    fontWeight: 600
-    lineHeight: 0.91
-  headline-tablet:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "60px"
-    fontWeight: 600
-    lineHeight: 0.94
-  moment-mobile:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "92px"
-    fontWeight: 500
-    lineHeight: 0.78
-  moment-tablet:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "100px"
-    fontWeight: 500
-    lineHeight: 0.78
-  title-reading:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "21px"
-    fontWeight: 600
-    lineHeight: 1.35
-  stat-value-large:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "44px"
-    fontWeight: 500
-    lineHeight: 0.9
-  display-tablet:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "72px"
-    fontWeight: 600
-    lineHeight: 0.91
-  moment-sentence:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "40px"
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "clamp(27px, 2.4vw, 34px)"
     fontWeight: 400
-    lineHeight: 1.12
-  moment-sentence-wide:
-    fontFamily: "Literata, Georgia, serif"
-    fontSize: "47px"
+    lineHeight: 0.9
+    letterSpacing: "-0.02em"
+  priority-value:
+    fontFamily: "Archivo Black, Arial Black, sans-serif"
+    fontSize: "20px"
     fontWeight: 400
-    lineHeight: 1.12
-  moment-phone:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "140px"
+    lineHeight: 1
+  chart-label:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "11px"
     fontWeight: 500
-    lineHeight: 0.78
-  moment-wide:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "190px"
-    fontWeight: 500
-    lineHeight: 0.78
+    lineHeight: 1.4
+  chart-tick:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "11px"
+    fontWeight: 400
+    lineHeight: 1.4
+  district-label:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "11px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.05em"
+  attribution:
+    fontFamily: "Public Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "10px"
+    fontWeight: 400
+    lineHeight: 1.4
 rounded:
   none: "0px"
 spacing:
-  xs: "5px"
+  xs: "4px"
   sm: "8px"
   md: "16px"
-  lg: "32px"
-  xl: "56px"
-  wrap: "1320px"
-  pad: "clamp(20px, 4vw, 60px)"
-  section: "clamp(84px, 11vh, 136px)"
+  lg: "24px"
+  xl: "32px"
+  "2xl": "48px"
+  "3xl": "64px"
+  wrap: "1280px"
+  pad: "clamp(20px, 4vw, 56px)"
+  head: "64px"
+  section: "clamp(64px, 8vh, 96px)"
 components:
   button-primary:
-    backgroundColor: "{colors.signal}"
-    textColor: "{colors.surface}"
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
-    padding: "0 20px"
-    height: "48px"
+    padding: "0 18px"
+    height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.signal-bright}"
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
   nav-link:
-    textColor: "{colors.muted}"
+    textColor: "{colors.on-dark-muted}"
     typography: "{typography.label}"
     height: "44px"
+  metric-tab:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "0 13px"
+    height: "38px"
+  metric-tab-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.yellow}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+  data-tab:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "0 15px"
+    height: "42px"
+  data-tab-active:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.yellow}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+  map-key:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.none}"
+    padding: "14px"
+  map-key-collapsed:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.on-dark}"
+    rounded: "{rounded.none}"
+    padding: "10px 12px"
+  detail-panel:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "20px"
+  detail-flag:
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.white}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "3px 8px"
   table-header:
     textColor: "{colors.muted}"
     typography: "{typography.label}"
-  map-key:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "14px"
-  detail-panel:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "18px"
-  check:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink-soft}"
-    rounded: "{rounded.none}"
-    height: "26px"
+    height: "46px"
 ---
 
 # Design System: Semarang Sehat
 
 ## Overview
 
-**Creative North Star: "The Survey Sheet"**
+**Creative North Star: "Peta Rambu Kota"**
 
-This is a report read the way a surveyor reads a working sheet: the evidence and the annotation live on the same field. The page does not put content into cards or panels. It uses one continuous paper ground, a single map neatline, and a grid that appears only where something is measured or plotted. The reader should feel that the analysis is laid out to be checked, not presented to be admired.
+This is a city wayfinding board for a spatial argument. The map is not an illustration beside a report; it is the surface the report stands on. A navy signboard posts the claim, three city figures, and the next action directly over a framed Leaflet map inset in a narrow ink gutter, while direction tabs, a dark map key, and a white district sign behave like map furniture. Below the map, the city route continues in short signs: findings, the human-scale estimate, one data console, and an optional method panel.
 
-The visual voice comes from the tools of the work itself: survey paper, registration marks, field notes, and a map key rather than a dashboard. Clinical clarity is the goal; warmth is not sought. The one signal colour marks the finding that matters, the selected district, and the priority rows. Everything else is ink, paper, and data colour.
-
-Healthcare identity is carried by the evidence, not by decoration: a medical-cross map pin for the brand, cross markers for hospitals, and copy that names facilities and care directly. It never becomes a red-cross poster; the page still reads as a spatial report.
-
-The type system carries the same division. Barlow Condensed sets the frame — masthead, section openers, large figures, map labels — with the compressed authority of a plate label. Literata carries the reading column at a measured width. The contrast between drafting label and reading face is the identity.
+The world is built from public-signage logic rather than a survey sheet or dashboard: ink navy (`#0B1F2A`) and deep asphalt (`#07161F`) hold the frame and dark signs, pale fog paper (`#F6F8F4`) and mint pavement (`#EDF2EC`) carry the light ground, route teal and data sky carry health data, wayfinding yellow (`#FFC53D`) marks action and focus, and coral (`#C23825`) is reserved for priority. Archivo Black gives headlines and figures the compressed, heavy confidence of sign lettering; Public Sans keeps directions, captions, controls, and prose plain and readable. Everything is square, flat, and direct.
 
 **Key Characteristics:**
-- Cool clinical-paper ground with navy ink and one teal signal.
-- Sharp corners; no card shells; no decorative hairlines.
-- Condensed drafting labels around a calm Literata reading column.
-- Data colour reserved for data: sky for facilities and coverage, teal shades for density.
-- A dark field-note moment for the human-scale estimate.
-- Floating map furniture only, with offset shadows.
+- Framed map filling the first viewport below the header, inset in a 12px signboard gutter, with a compact 340px thesis signboard.
+- Ink navy and fog paper grounds; teal and sky carry data, yellow directs action, coral marks priority.
+- Archivo Black headlines and figures paired with Public Sans reading and control text.
+- Sharp 0px corners, flat in-flow sections, and offset shadows only on floating map furniture.
+- Mobile keeps the map framed and clears it by collapsing the legend to a single "Legenda" chip.
 
 ## Colors
 
-The palette is a clinical field sheet under cool light: slate-white paper, deep navy ink, one teal signal and sky data colour.
+The palette is municipal signage under daylight: ink navy signs, pale fog-paper ground, teal and sky data, and two high-intent accents.
 
 ### Primary
-- **Clinical Teal** (`#0F766E`): primary action, links, the priority finding, active markers, figure numbers, table labels, and focus rings. It is a text-safe teal, not a decorative accent.
-- **Teal Tint** (`#3E908A`): lighter primary used for the primary button hover, detail flag, footer accent, dark-ground link hover, and the out-of-coverage dots.
+- **Route Teal** (`#087064`): the signal color for data emphasis, links, active chart states, priority-bar ratio segments, and focus rings on light grounds.
+- **Signal Teal** (`#14A395`): the lighter teal used for map-key group labels on ink navy and the detail-flag system; it holds 5.39:1 against ink navy.
+- **Wayfinding Yellow** (`#FFC53D`): the action color. It fills the primary button, marks active and focus states on dark grounds, carries the estimate and dot-grid highlight, and marks the active indicator tab text.
 
 ### Secondary
-- **Sky Deep** (`#085380`): deep sky data shade for coverage bars, the ratio segment, and the ratio key block. It never appears as chrome.
-- **Sky** (`#0284C7`): the shared facilities/coverage map ramp, the spatial segment, and secondary data accents.
-- **Choropleth ramps:** Density uses five derived teal tints/shades (`#DCEAEB` → `#0F6562`); Faskes per 10.000 and Cakupan share five derived sky tints/shades (`#DAECF6` → `#0470AB`).
+- **Data Sky** (`#1F7AD6`): facility and coverage data in maps, bars, table coverage fills, and sky legend blocks.
+- **Priority Coral** (`#C23825`): priority 1–4 flags, the detail flag, the priority dot, gap quadrants, and the dashed buffer overlay. It never fills a whole section or acts as a general accent.
+- **Choropleth Ramps:** Density uses five derived teal steps (`#D5EFEA` → `#0B6B60`); Fasilitas per 10.000 and Cakupan 1 km share five derived sky steps (`#D9EDFC` → `#1566B4`).
 
 ### Neutral
-- **Clinical Paper** (`#F8FAFC`): the page ground.
-- **Raised Paper** (`#F1F3F6`): raised paper for the map key, detail panel, and light sections.
-- **Deep Paper** (`#EAECEF`): the table band and map bed.
-- **Ink** (`#0F172A`): primary text and the map neatline.
-- **Soft Ink** (`#2B3243`): reading copy.
-- **Muted** (`#5A606D`): captions, labels, secondary prose.
-- **Soft Muted** (`#636976`): hints and unit notes.
-- **Rule** (`#CED1D6`): chart axes and the few functional rules.
-- **Night Navy** (`#0F172A`) and **Raised Navy** (`#1D2537`): the estimate section and footer.
-- **On Navy** (`#F8FAFC`) and **On Navy Muted** (`#A6ABB2`): text on the dark grounds.
+- **Fog Paper** (`#F6F8F4`): the page ground, findings, and method background.
+- **Mint Pavement** (`#EDF2EC`): the data-console band and map bed.
+- **Harbor Ink** (`#0B1F2A`): primary text, map outlines, the header, the briefing sign, the map key, and the estimate band.
+- **Night Asphalt** (`#07161F`): the footer ground.
+- **Sign White** (`#FFFFFF`): map text, detail sign paper, metric and data tab grounds, and the white button hover.
+- **Slate Copy** (`#47606D`): running secondary text on paper, surface, and white; 5.86:1 or better on all three grounds.
+- **Fog Slate** (`#526A77`): quieter metadata, hints, and chart ticks.
+- **Curb Rule** (`#C9D5CE`): table row dividers, definition dividers, and chart grid references.
+- **Map Boundary** (`#8FA1AA`): base district borders until a district is selected or hovered.
+- **Sign Subtext** (`#B9C8CE`): on-dark captions and secondary text on ink navy and night asphalt.
 
 ### Named Rules
 
-**The One Signal Rule.** Teal marks a finding, a selection, or a priority. It never fills a section, a card, or a decorative shape. If everything is highlighted, nothing is.
+**The Map-First Rule.** The map is the lead evidence and leads the first viewport inside a narrow scroll gutter; never shrink it into a card beside long copy, push it below a separate introductory block on desktop, or let it fill the viewport edge to edge where page scrolling becomes impossible outside the canvas.
 
-**The No Enclosure Rule.** Cards are not the unit of layout. Content sits directly on the paper; a border is allowed only around the map plate, on the table's header/footer rules, and on the chart's axes.
+**The Wayfinding Colour Rule.** Yellow is reserved for action, active indicator, focus on dark grounds, and the estimate highlight. Coral is reserved for priority and status. Teal and sky belong to data. If yellow or coral starts filling large decorative areas, the signage hierarchy is lost.
+
+**The Flat Ground Rule.** In-flow sections sit flat on paper or mint pavement. Depth appears only on furniture floating over the map or on the briefing sign.
 
 ## Typography
 
-**Display Font:** Barlow Condensed (with Arial Narrow, sans-serif)
-**Body Font:** Literata (with Georgia, serif)
-**Label Font:** Barlow Semi Condensed (with Arial Narrow, sans-serif)
+**Display Font:** Archivo Black (with Arial Black, sans-serif)
+**Body and Label Font:** Public Sans (with Helvetica Neue, Arial, sans-serif)
 
-**Character:** A compressed drafting voice for the frame and a sturdy contemporary reading face for the evidence. The pairing is deliberately not editorial: no high-contrast serif display, no italic flourish, no warm-bookish nostalgia.
-
-The five roles below are the primary choices. The frontmatter also records the implementation's smaller metadata and responsive steps so the documented ramp matches the built page.
+**Character:** Archivo Black supplies the heavy, tight, public-sign voice for the headline, section titles, and data figures. Public Sans supplies plain directions: it sets every control, caption, paragraph, table cell, chart label, and map label so information stays legible at small sizes. No serif reading face and no condensed reporting face remain.
 
 ### Hierarchy
-- **Display** (600, `clamp(50px, 5.7vw, 88px)`, 0.91): the hero thesis; tight enough to read as a plate title.
-- **Headline** (600, `clamp(42px, 4.25vw, 64px)`, 0.94): section openers; sentence case, never all caps.
-- **Figure** (500, `clamp(58px, 5.4vw, 84px)`, 0.82): the three finding numbers and the estimate. Tabular numerals are mandatory.
-- **Body** (400, 16.5px, 1.65): Literata for the lead, findings, method, and notes. Keep the measure at 46–68ch.
-- **Label** (600, 11px, 0.08em, uppercase): navigation, figure numbers, table headers, map key, and small metadata.
+- **Display** (400, `clamp(32px, 2.75vw, 38px)`, 0.95, -0.025em): the three-line hero thesis inside the compact navy briefing sign.
+- **Headline** (400, `clamp(38px, 4vw, 56px)`, 0.96, -0.03em): section titles in sentence case.
+- **Figure** (400, `clamp(58px, 5.3vw, 82px)`, 0.84): the three finding numbers. The estimate scales up to `clamp(74px, 8.5vw, 122px)`.
+- **Detail Title** (400, 28px, 0.98): the selected kecamatan name on the white detail sign.
+- **Stat Value** (400, `clamp(27px, 2.4vw, 34px)`, 0.9): the three hero figures and priority values at 20px.
+- **Body** (400, 15.5px, 1.55): general prose, with lead copy at 14px and compact captions at 12–13px. Reading measures stay at or below 68ch.
+- **Label** (700, 11px+, 0.07–0.09em, uppercase): navigation, buttons, tabs, map key, table headers, dates, and small metadata. Functional labels never drop below 11px.
 
 ### Named Rules
 
-**The Drafting Label Rule.** Barlow Condensed belongs to the frame and to figures, never to running prose. A paragraph set in the display face is a poster, not a report.
+**The Sign Headline Rule.** Archivo Black belongs to headlines, figures, and the brand only. Never set paragraphs or control labels in it.
 
-**The Reading Measure Rule.** Literata body copy stays between 46 and 68 characters per line. If a column grows wider, the text is split or the padding increases; the measure never grows to fill the grid.
+**The Plain Directions Rule.** Public Sans carries every functional label, paragraph, table cell, chart tick, and map label. Keep functional UI text at 11px or larger and hold contrast at WCAG AA.
+
+**The Reading Measure Rule.** Prose columns stay between 46 and 68 characters; tables and charts may use the full data width instead.
 
 ## Layout
 
-The page uses a 1320px wrap with a fluid 20–60px gutter. The first viewport is a two-column sheet: a narrow copy column and a wide map plate. The map plate is mounted with a 5px paper mat and a single 1px ink neatline; a caption below the canvas carries the report/place, scale, and source. On load, the highest-density district is marked with the selected outline and a floating field note in the plate's top-left margin. Later sections are single-field compositions: a two-column section head, then a full-width finding list, chart, or table. The gap section follows the dark estimate: a quadrant chart, two reading columns for reach and load, then a ranked bar list. The finding rows use a 154px figure column, a reading column, and a 176px action column; the method section uses two equal columns and the downloads use a 1:2 split.
+The page uses a 1280px content wrap with a fluid `clamp(20px, 4vw, 56px)` gutter, while the header, map stage, and dark bands run edge to edge. The fixed 64px navy header uses a 16–24px edge inset (20px plus on small screens) so brand and navigation align with the map signboard rather than the centered prose wrap.
 
-Vertical rhythm is spacious, not dense: sections breathe at 84–136px, with more space above a heading than below. The only dense area is the table, where rows sit at 47px and zebra tint carries the scan. Breakpoints at 1100, 980, 760, 640, 420, and 360 collapse the hero to one column, move the finding action under its copy, and let the table scroll horizontally instead of shrinking its labels.
+The first desktop viewport is a framed map stage that exactly fills the screen below the header: `.hero` is `calc(100svh - var(--head))` tall (minimum 520px) and pads 12px on ink navy so the map sits inside a visible scroll gutter, with `.map-frame` flexing to fill the remaining height inside a 1px `--rule` border. The next section starts exactly at the fold, so nothing from it leaks into the hero. A wheel or gesture over the 12px gutter, header, or floating signs scrolls the page normally, while the wheel over the map canvas still zooms the map. A compact 340px navy briefing sign sits 24px from the top and left (12px inside the map edge); the white metric rail floats at top right and the dark map key at bottom right. The selected-district sign replaces the key at bottom right. Below the fold, sections flow in a single column at `clamp(64px, 8vh, 96px)` vertical padding: a three-column findings row, a full-bleed ink estimate band, the mint data console with tabbed figures and table, the optional method details, and the night footer.
+
+At 1180px the briefing sign narrows to 328px (20px from the hero edge), its headline drops to 34px, and the map hint hides while the 12px gutter stays. At 980px the navigation collapses into the mobile menu and the hero stacks on fog paper while keeping `height: calc(100svh - var(--head))` (minimum 620px): the briefing sign becomes a static full-width ink block, and the framed map flexes to fill the remaining height above 12px paper margins and a 12px bottom gutter (minimum 300px). At 760px the header becomes 58px, the briefing tightens to `var(--pad)`, the legend starts collapsed as a "Legenda" chip, the findings become stacked rows, the data tabs become a 2×2 grid, tables scroll horizontally at 720px minimum width, and the method/download grids stack. A 420px breakpoint trims hero stat sizes, and a 360px breakpoint tightens map margins to 10px and indicator-tab padding so all three indicator tabs stay visible at 320px.
 
 ## Elevation & Depth
 
-The system is flat by default. Sections are separated by tonal grounds and space, not by shadows or rules. Depth appears only for furniture that genuinely floats over the map: the map key, the detail panel, the zoom control, and transient error/loading notices. Those use a downward offset and a soft blur; no zero-offset halos, no glass, no backdrop blur.
+The system is flat by default: sections separate by tonal grounds, spacing, and type weight. Depth appears only on elements that float over the map or over content: the briefing signboard, the metric rail, the map key, the district detail sign, zoom controls, tooltips, the mobile legend chip, and transient error or loading notices. Every floating shadow uses ink-navy-tinted soft blur with a downward offset; no zero-offset halos, no glass blur, and no shadow on an in-flow section.
 
 ### Shadow Vocabulary
-- **Floating map key** (`box-shadow: 0 12px 30px rgba(15, 23, 42, .15)`): the legend over the map.
-- **Field-note panel** (`box-shadow: 0 16px 40px rgba(15, 23, 42, .2)`): the selected-district detail.
-- **Map control** (`box-shadow: 0 8px 22px rgba(15, 23, 42, .14)`): zoom buttons and transient notices.
+- **Signboard** (`box-shadow: 0 20px 52px rgba(11, 31, 42, .28)`): desktop briefing sign floating over the map.
+- **Map Key** (`box-shadow: 0 16px 38px rgba(11, 31, 42, .24)`): desktop map key at bottom right.
+- **Detail Sign** (`box-shadow: 0 18px 44px rgba(11, 31, 42, .25)`): selected-district sign.
+- **Metric Rail** (`box-shadow: 0 10px 28px rgba(11, 31, 42, .16)`): indicator tabs at top right.
+- **Map Control** (`box-shadow: 0 8px 20px rgba(11, 31, 42, .16)`): zoom buttons and Leaflet tooltips; `.2` opacity for chart tooltip and Leaflet tooltip.
+- **Legend Chip** (`box-shadow: 0 8px 20px rgba(11, 31, 42, .24)`): collapsed mobile "Legenda" sign and mobile menu item states.
+- **Notice** (`box-shadow: 0 10px 26px rgba(11, 31, 42, .18)`): map error and no-script notices; touch hint uses `0 6px 18px rgba(11, 31, 42, .12)`.
 
 ### Named Rules
 
-**The Floating Paper Rule.** If it lies on the page, it is flat. If it floats over the map, it gets one offset shadow and a sharp edge. No in-flow section ever receives a shadow.
+**The Sign-Only Shadow Rule.** If it lies in the page flow, it is flat. Only signage or controls floating over the map or chart receive a shadow, and that shadow always carries a downward offset and soft blur.
 
 ## Shapes
 
-Everything is square. Corners are 0px, with no rounded containers, chips, or buttons. The recurring forms are the 1px map neatline, the 5px paper mat, 4–6px registration squares, and circles used only for data points, map markers, and the 29% dot grid. Checkboxes are 14–15px squares with a solid teal fill; table coverage bars are 4px rectangles. There is no pill, no badge, and no rounded card.
+Every surface is square: 0px border radius on buttons, tabs, signs, panels, table bars, checkboxes, and map controls. The recurring forms are the rectangular sign panel, 1–2px horizontal rules on the table and method summary, the 4px yellow top edge on the district sign, 6–9px square registration markers and CSS-border arrows/chevrons, and 15–16px square checkboxes. Circles appear only as data: 100 dot-grid circles, chart points, clinic markers, and the facility legend key. The hospital marker is a white medical cross with ink stroke; the doctor marker is a small ink-outlined diamond; the buffer is a 2px dashed coral line with 14% fill. No pills, rounded cards, or soft decorative blobs exist.
 
 ## Components
 
-### Buttons
-- **Shape:** square, no radius (0px).
-- **Primary:** teal ground, raised-surface text, Barlow Semi Condensed 12.5px/600 uppercase, 48px tall, 20px side padding. A CSS-drawn down arrow sits at the end.
-- **Hover / Focus:** the ground becomes Teal Tint with ink text; the arrow shifts forward. Focus is a 2px teal outline with 3px offset.
-- **Secondary:** a text link in label caps with a teal underline that grows on hover; no box.
+### Header and Navigation
+- **Style:** fixed 64px navy bar (58px on phones) with a 22×26px sharp pin mark and a yellow cross; brand set in Archivo Black uppercase 21px with `Sehat` in yellow. Desktop links are Public Sans 12px/600 uppercase with a 6px square that fills yellow for active/hover; focus outline is yellow.
+- **Mobile:** below 980px, desktop links are replaced by a `<details>` menu. Its summary reads "Menu" (or "Tutup" when open) with a CSS two-line icon; the open navigation is a fixed full-height ink sheet with 32px Archivo Black uppercase links.
 
-### Map Key
-- **Style:** sheet-surface paper, no border, one offset shadow, 244px wide on desktop and full-width above the mobile map base.
-- **Contents:** a 5px teal square + uppercase title, a "Sembunyikan" control, an 8px five-step ramp, tabular min/max, and five square checkboxes split into two labelled groups: "Fasilitas kesehatan" (Rumah sakit, Klinik, Praktik dokter) and "Layer peta" (Buffer 1 km, Nama). On phones the scale and note disappear, the checks sit in two columns, and the layers take the full row.
-- **Collapse:** the control hides the key body and shrinks the key to a small "Legenda" button; `aria-expanded` and the accessible label follow the state, and no map control is lost.
-- **State:** checkboxes fill solid teal when checked; the key hides when a district detail is open on a phone.
+### Briefing Sign (`hero-brief`)
+- **Shape:** 340px wide (328px at 1180px), 24px padding (22px at 1180px), ink navy ground, square corners, signboard shadow, 24px from top and left over the map so the map remains the dominant surface.
+- **Content:** three-line Archivo Black display headline (`clamp(32px, 2.75vw, 38px)`), one short Public Sans 14px context line in `on-dark-muted`, a three-column stat row on a `1.12fr .74fr 1.14fr` grid with 11px uppercase labels and Archivo Black values, and the yellow "Baca temuan" button beside the "Metode & data" text link.
+- **Mobile:** becomes a static full-width ink block above the map with `var(--pad)` padding; labels and values keep the same alignment and wrap rules.
 
-### Map Markers
-- **Hospital:** a 16px medical cross, sheet-surface fill with an ink stroke, sitting above the choropleth.
-- **Clinic:** the existing small sheet-surface circle, kept light for the 216 points.
-- **Doctor practice:** a 7px ink-outlined diamond.
-- **Interaction:** all markers keep tooltips, click-to-select, keyboard focus, and the three type filters; the filters never remove the district or buffer layers.
-- **Buffer 1 km:** a dashed slate line (`#787D88`, weight 1.8, 4/4 dash) with a 12% slate fill, drawn below the markers; it is non-interactive so clicks pass through to districts.
-- **District borders:** muted slate (`#8F949E`) at 0.6 opacity for base polygons; selected and hovered districts switch to ink with a heavier solid outline.
+### Primary Button and Links
+- **Primary Button:** square, no radius, yellow ground, ink uppercase 11px/700 Public Sans, 44px height, 18px side padding, CSS chevron after. Hover swaps to Sign White with ink text and nudges the chevron; focus outline is yellow on dark grounds and teal on light grounds.
+- **Secondary Link:** underlined text link or uppercase label with growing yellow underline (`.link-arrow`); text-link actions ("Lihat di peta") are teal uppercase 11px with a CSS diagonal arrow that nudges on hover.
 
-### Brand Mark
-- **Shape:** a sharp-sided map pin with a teal medical cross, drawn as inline SVG at 23px in the header and 32px in the footer.
-- **Rules:** stroke stays ink on paper and on-night in the footer; the cross is the mark's teal accent. It replaces the old grid-and-dot mark.
+### Map Stage and Indicator Rail
+- **Stage:** `.hero` fills the viewport below the header (`calc(100svh - var(--head))`, min 520px desktop / 620px stacked) and holds a 12px ink navy gutter at desktop and a 12px fog-paper gutter on stacked layouts, so the framed map never touches the viewport edge and the next section never leaks into the hero. The map flexes to fill the stage above the gutter and carries a 1px `--rule` border. Wheel over the gutter or header scrolls the page; wheel inside `#map` still zooms the map. Tile layer is greyscale (`grayscale(.9) contrast(.94) brightness(1.04)`); districts render at 0.86–0.94 fill opacity with 0.8px `#8FA1AA` borders; hover/selected switches to `#0B1F2A` outline at 1.6–2.2px.
+- **Indicator Rail:** white square rail 20px from top/right with three `.metric-tab` buttons; active tab uses ink ground and yellow text. Hides the hint below 1180px; on phones the rail spans 10px margins with 11px tabs, and below 360px tightens padding so all three remain visible.
+- **Overlays:** Buffer 1 km is a dashed coral layer; labels use 11px uppercase Public Sans with paper text-shadow; Leaflet attribution sits bottom-left at 10px; zoom controls are white 36px squares (42px on phones).
+- **Default state:** Semarang Timur is outlined on load. Instrument switching re-colors districts, updates the legend ramp/range/note, and keeps selection.
 
-### Plate Caption and Field Note
-- **Plate caption:** a 11px label row below the map canvas: analysis/place, 16 kecamatan, and BPS/OSM source, each led by a 4px teal square. No rule; space separates the items.
-- **Field note:** a small sheet-surface slip at the map's top-left, with a teal label, the district name, the highest-density figure, and its facility ratio. It is hidden on phones; it disappears once the reader selects any district.
+### Map Key and Detail Sign
+- **Map Key:** dark ink square, 248px wide (238px at 1180px), 14px padding, 16px offset shadow, bottom-right 20px. Header shows an 11px uppercase title with yellow square and a "Sembunyikan" toggle; body carries a 5-step 8px ramp, min/max row, note, and checkboxes for Rumah sakit/Klinik/Praktik dokter and Buffer 1 km/Nama. Collapses to a compact "Legenda" button via `is-collapsed`.
+- **Mobile key:** starts collapsed as a compact dark "Legenda" chip at bottom-left of the map; expanding opens a full-width dark key above the attribution with only the ramp and layer checks. When a district detail opens, the key hides.
+- **Detail Sign:** white square, 322px wide, 20px padding, yellow 4px top edge, 18px shadow, bottom-right 20px; Archivo Black 28px name, coral "Perlu perhatian" flag when priority, uppercase class line, 2-column stat grid (11px labels, 17px values), breakdown, and note. Escape/click close resets selection. On phones it spans the map width minus 20px at bottom, max-height 68–72%, scrolls internally, and its close target is 44px.
 
-### Detail Panel
-- **Corner Style:** square.
-- **Background:** sheet surface with a field-note shadow.
-- **Internal Padding:** 18px (15px on phones).
-- **Content:** Barlow Condensed name at 32px, a density/coverage class line, a 2×4 stat grid (including "Butuh faskes" and "Prioritas"), a one-line breakdown, and a muted method note. Priority 1–4 numbers carry a teal square. It is scrollable inside the map; on phones it may take 68% of the map height.
+### Findings and Moment
+- **Findings:** three columns on fog paper, each with an Archivo Black figure 58–82px, coral unit suffix, 17–20px bold heading, 13.5px muted line, and teal "Lihat di peta" action. On phones each finding becomes a two-column row with a 98px figure column (84px under 420px).
+- **Moment:** full-bleed ink band; estimate in yellow Archivo Black `clamp(74px, 8.5vw, 122px)`, 23–34px Public Sans sentence in `on-dark`, muted note, and a 10×10 circle grid where 29 dots animate to yellow with an 18ms stagger when scrolled into view. The count animates to 500. Reduced motion shows final values immediately.
 
-### Navigation
-- **Style:** Barlow Semi Condensed 12px uppercase, muted; a 5px teal square appears before the active/hovered item. The fixed bar is solid survey paper with no bottom rule.
-- **Mobile:** a full-height survey-paper sheet under the 58px header; 30px condensed links, no rules, "Tutup" replaces "Menu".
+### Data Console
+- **Tabs:** white square buttons with 1.5px ink border and 11px uppercase labels; active tab is ink with yellow text. On phones they form a 2×2 grid. Arrow keys, Home, End move between tabs; only one panel is visible.
+- **Priority Bars:** 16 ranked rows; each row is a button with rank, kecamatan name, stacked sky/teal bar scaled to the 18-unit maximum, and Archivo Black value. Ranks 1–4 show a coral square and coral rank. Zero-need rows sit muted with "Tidak memerlukan tambahan".
+- **Charts:** SVG on a transparent mint ground, axes and grid in ink/muted/rule, points sized by population; priority points are coral; high-density low-coverage quadrant in gap chart uses the empty-cell yellow tint (#FFC53D at 35% opacity) and is labelled "Tidak ada kecamatan". Every point is a keyboard-focusable button with tooltip; chart tip is ink with white text.
+- **Table:** full-width with 11px uppercase sortable headers, 42px rows, coral-tinted priority rows, sky coverage tracks, and 2px ink top/bottom rules; footer totals 1.722.421 residents, 259 facilities, 60% coverage, 122 additional units. Header buttons expose `aria-sort` and sort all columns. On phones the table scrolls horizontally inside its wrapper while the page does not overflow.
 
-### Field Note (finding row)
-- **Shape:** no row rule; a 154px figure column, reading column, and action column separated by space.
-- **Figure:** Barlow Condensed 58–84px, tabular, with the unit/suffix in teal at 42% size.
-- **Reading:** Literata 18–21px/600 heading, 14px/1.65 muted body, 60ch max.
-- **Action:** label caps with a CSS-drawn right arrow; no underline until hover.
-
-### Data Table
-- **Style:** Barlow Semi Condensed 12.5px, right-aligned tabular numerals; only the header bottom and footer top carry a 1px ink rule.
-- **Rows:** 47px, no row rules, subtle even-row paper tint; priority rows take a teal tint and a teal dot.
-- **Coverage:** 48px track with a sky-deep fill.
-- **Need:** a sortable "Butuh" column with the estimated number of additional facilities; the city footer shows the 122-unit total.
-- **Sort:** small CSS triangle pair; active column goes ink and the active direction is solid.
-
-### Gap Section
-- **Quadrant:** the existing scatter grammar—dashed class lines, ink points sized by population, teal points for priorities 1–4, hover/focus tooltip, click-to-map. The high-density + low-coverage cell is a teal-tinted field labelled "Tidak ada kecamatan"; it is the section's key reading.
-- **Reading columns:** two numbered Literata blocks (01 reach, 02 load) with a condensed data line; no cards or rules.
-- **Priority bars:** a ranked list of full-width rows. Rank, name, and value sit in a condensed frame; the track carries a bar whose length is the need and whose two segments are sky (spatial approach) and sky-deep (ratio approach). The zero-need districts close the list with a muted note. Every row is a button that opens the district on the map.
+### Method Disclosure and Footer
+- **Method:** details/summary panel between 2px ink rules; summary row holds the title, a right-aligned "Buka detail"/"Tutup detail" hint, and a CSS chevron; navigating to `#metode` opens it. Body holds a two-column definitions and sources/limits grid, plus a four-item download list with teal format tags. On phones it stacks to one column.
+- **Footer:** night asphalt ground, Archivo Black uppercase brand with yellow `Sehat`, report title, navigation links, attribution to OpenStreetMap contributors, BPS Kota Semarang, QGIS, and Leaflet, and a "Kembali ke atas" link. Focus outlines are yellow.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the clinical-paper ground and navy ink as the default surface; use the dark navy field only for the estimate and footer.
-- **Do** set display and labels in Barlow Condensed/Semi Condensed and prose in Literata.
-- **Do** reserve teal for the finding, selection, priority, and primary action; let sky and sky-deep carry data.
-- **Do** carry healthcare identity through the cross pin, hospital cross markers, and clinical copy; keep every marker in the ink/paper palette.
-- **Do** use space and tonal grounds to separate sections; use 1px rules only for the map neatline, table header/footer, and chart axes.
-- **Do** keep the map plate mounted with its 5px mat and neatline; keep the legend and detail as floating paper.
-- **Do** preserve tabular numerals, keyboard selection, focus rings, and reduced-motion behavior.
+- **Do** let the framed map fill the first viewport below the header inside its 12px scroll gutter, keeping the briefing sign compact (340px, three-line headline, one-line context) and the indicator rail, key, and detail sign as floating wayfinding furniture.
+- **Do** keep Archivo Black for display, headlines, and figures and Public Sans for every reading, control, caption, and chart label at 11px or larger.
+- **Do** keep 0px corners and flat in-flow sections; reserve downward-offset soft shadows for map furniture, signs, and tooltips.
+- **Do** reserve yellow for primary action, active indicator, focus on dark grounds, and the estimate highlight; reserve coral for priority and status; let teal and sky carry data.
+- **Do** let the map fill the remaining phone viewport height inside its frame, start the legend collapsed there, and preserve the 2×2 mobile data tabs.
+- **Do** preserve tabular numerals, WCAG AA contrast, keyboard access to districts/tabs/sort buttons, `prefers-reduced-motion`, and truthful numbers/limitations/downloads.
 
 ### Don't:
-- **Don't** return to the old warm cream/rust/sage editorial palette, Newsreader/IBM Plex, italic wordmark, or broadsheet hairline rows.
-- **Don't** wrap sections, findings, or the method in cards, or add rounded corners to any container.
-- **Don't** use teal as a decorative fill, gradient, or glow; no gradient text or glass blur.
-- **Don't** add kickers or eyebrows above headings; the heading carries its own weight.
-- **Don't** use shadows on in-flow sections, only on furniture floating over the map.
-- **Don't** let body copy run in the display face or exceed 68 characters.
-- **Don't** use Unicode arrows or glyphs as icons; arrows are drawn with CSS borders or SVG.
+- **Don't** return to the old Clinical Trust survey-sheet world: no `#0F766E`/`#0284C7`/`#F8FAFC` slate-clinical palette, no Barlow Condensed/Literata, no map neatline, paper mat, plate caption, or field-note annotation.
+- **Don't** shrink the map into a small card beside long copy, add a separate introductory hero above it on desktop, or let the map fill the viewport edge to edge without a scroll gutter.
+- **Don't** add rounded corners, pill buttons, dashboard card grids, gradients, gradient text, glass blur, or decorative hairlines.
+- **Don't** use yellow or coral for body copy or large decorative fills, and don't add kickers or eyebrows above headings.
+- **Don't** use Unicode glyphs or emoji as icons; arrows, chevrons, and markers are CSS borders or authored SVG.
+- **Don't** set paragraphs in Archivo Black, drop functional labels below 11px, or fabricate, round away, or hide data and method limits.
